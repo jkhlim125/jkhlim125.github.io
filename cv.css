@@ -1,0 +1,11 @@
+.cv-page{width:min(100% - 96px,1224px);margin:0 auto 80px}
+.cv-heading{padding:45px 0 30px}
+.cv-heading h1{font-size:clamp(3rem,6vw,5rem)}
+.cv-heading .lede{margin-top:12px;font-size:1.08rem;color:var(--muted)}
+.cv-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.cv-actions a{display:inline-block;padding:9px 17px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.95rem}
+.cv-actions a:hover,.cv-actions a:focus-visible{border-color:var(--blue);color:var(--blue)}
+.cv-actions .cv-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.cv-actions .cv-primary:hover,.cv-actions .cv-primary:focus-visible{color:#fff;background:#183d98}
+.cv-preview{display:block;width:min(100%,860px);height:1100px;border:1px solid var(--line);background:#fff}
+@media(max-width:620px){.cv-page{width:min(100% - 40px,1224px)}.cv-heading{padding:35px 0 24px}.cv-preview{height:690px}}
