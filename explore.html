@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore the areas, topics and project evidence behind Kiheon Lim’s engineering work.">
-<title>Explore the work | Kiheon Lim</title>
+<meta name="description" content="A map of the skills behind Kiheon Lim’s engineering work, each linked to its evidence.">
+<title>Skill map | Kiheon Lim</title>
 <link rel="stylesheet" href="work.css"><link rel="stylesheet" href="explore.css">
 <script src="topics.js" defer></script><script src="explore.js" defer></script>
 </head>
@@ -11,16 +11,16 @@
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="work-nav" aria-label="Main navigation"><a class="name" href="index.html">Kiheon Lim</a><div><a href="index.html#projects">Work</a><a href="explore.html" aria-current="page">Explore</a><a href="index.html#about">About / CV</a></div></nav>
 <main id="main" class="explore-page">
-<header class="explore-heading"><div><p class="context">Explore</p><h1>Follow the connections.</h1><p>Three areas connect the work, methods, and tools behind each project. Select any point to see the evidence and its scope.</p></div></header>
+<header class="explore-heading"><div><p class="context">Explore</p><h1>Skill map</h1><p>Four areas of what I have built, measured and studied. Filled points were used in a project or a course lab; open points were studied. Select any point to see its evidence.</p></div></header>
 <div class="explore-layout">
-<section class="atlas" aria-label="Map of work areas, topics, methods, and tools">
-<div class="atlas-toolbar"><p id="mapHelp">Hover or focus to trace connections. Select a point to see supported work and project evidence.</p><div class="atlas-tools"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><output id="zoomLabel" aria-live="polite">100%</output><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="fitMap" type="button" title="Show the whole map">Fit</button><button id="clearMap" type="button">Clear</button></div></div>
-<div class="atlas-viewport" id="atlasViewport" tabindex="0" role="region" aria-label="Scrollable topic map" aria-describedby="mapHelp">
-<div id="atlasSpace"><div id="atlasStage" class="atlas-stage"><svg id="atlasEdges" viewBox="0 0 1500 1400" aria-hidden="true"></svg><div id="atlasNodes"></div></div></div>
+<section class="atlas" aria-label="Map of skill areas, topics and skills">
+<div class="atlas-toolbar"><p id="mapHelp">Hover or focus to trace a branch. Select a point to keep it highlighted and open its evidence.</p><div class="atlas-tools"><button id="zoomOut" type="button" aria-label="Zoom out">−</button><output id="zoomLabel" aria-live="polite">100%</output><button id="zoomIn" type="button" aria-label="Zoom in">+</button><button id="fitMap" type="button" title="Show the whole map">Fit</button><button id="clearMap" type="button">Clear</button></div></div>
+<div class="atlas-viewport" id="atlasViewport" tabindex="0" role="region" aria-label="Scrollable skill map" aria-describedby="mapHelp">
+<div id="atlasSpace"><div id="atlasStage" class="atlas-stage"><svg id="atlasEdges" viewBox="0 0 1400 1400" aria-hidden="true"></svg><div id="atlasNodes"></div></div></div>
 </div>
-<div class="atlas-bottom"><p id="selectionStatus" class="selection-status" aria-live="polite">All connections</p><p>Areas → topics → methods. Outer nodes show tools and where they were used.</p></div>
+<div class="atlas-bottom"><p id="selectionStatus" class="selection-status" aria-live="polite">All skills</p><p class="map-legend"><span class="legend-dot"></span>Used in a project or course lab <span class="legend-dot is-open"></span>Studied <span id="mapCount"></span></p></div>
 </section>
-<aside id="detailPanel" class="atlas-detail" aria-label="Selected topic and evidence" hidden><button id="closeDetail" type="button" aria-label="Close topic details">Close</button><div id="atlasDetail"></div></aside>
+<aside id="detailPanel" class="atlas-detail" aria-label="Selected skill and evidence" hidden><button id="closeDetail" type="button" aria-label="Close skill details">Close</button><div id="atlasDetail"></div></aside>
 </div>
 <noscript><p>This map needs JavaScript. <a href="index.html#projects">Browse the projects instead.</a></p></noscript>
 </main>
