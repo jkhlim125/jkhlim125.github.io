@@ -100,3 +100,4 @@ p{max-width:var(--measure)}
 @media(min-width:901px){.part>.fig figcaption,.part>.artifact figcaption{margin-left:calc((100% - 48px)/2.55 + 48px)}}
 .work-heading .lede{max-width:60ch}
 @media(min-width:901px){.part>.artifact{margin-left:calc((100% - 48px)/2.55 + 48px)}.part>.artifact figcaption{margin-left:0}}
+.home-introduction .lede{max-width:none;width:min(100%,40rem);text-wrap:balance}
