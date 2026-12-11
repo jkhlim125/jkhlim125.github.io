@@ -157,30 +157,44 @@
   // ---------- Design-space tool ----------
   (() => {
     const d = setup('conceptTool', 600, 220);
-    const cands = window.TOOL_CANDIDATES;
-    if (!d || !cands) return;
+    const data = window.HWNAS_CIFAR10;
+    const core = window.DASH_CORE;
+    if (!d || !data || !core) return;
     const {svg, part} = d;
     const ah = arrowDefs(svg);
-    const A = 90, L = 1500;
-    const ok = cands.filter((c) => c.accuracy >= A && c.latency_cycles <= L);
-    const pick = [...ok].sort((a, b) => b.accuracy - a.accuracy)[0];
-    const col = (x, title, list, msg, highlight) => {
+    const c = data.cols;
+    const L = 3, A = 90;
+    const cells = [];
+    for (let i = 0; i < data.arch.length; i++) if (data.connected[i]) cells.push(i);
+    const ok = cells.filter((i) => c.fpga_latency[i] <= L && c.acc[i] >= A);
+    const front = Array.from(core.pareto(ok, c, 'fpga_latency', 'min', 'acc', 'max')).map(Number);
+    const fmt = (n) => n.toLocaleString('en-US');
+    const col = (x, title, msg, body) => {
       const g = part(el('g', {}, svg), msg);
       text(g, x + 70, 20, title, {'text-anchor': 'middle', class: 'fig-legend', 'font-weight': 600});
       el('rect', {x, y: 32, width: 140, height: 170, rx: 6, fill: C.canvas}, g);
-      list.forEach((c, i) => {
-        const y = 52 + i * 25;
-        el('circle', {cx: x + 18, cy: y, r: 6, fill: highlight(c) ? C.blue : '#fff', stroke: C.blue, 'stroke-width': 1.4}, g);
-        text(g, x + 32, y + 4, c.config_id, {class: 'fig-tick', fill: C.ink});
-      });
+      body(g, x);
     };
-    col(10, `${cands.length} candidates`, cands, 'Candidate designs with accuracy, latency and resource estimates; here, the six synthetic samples bundled with the application.', () => true);
+    const dots = (g, x, n, filled) => {
+      for (let k = 0; k < n; k++) {
+        const cx = x + 16 + (k % 9) * 13.5, cy = 50 + Math.floor(k / 9) * 13.5;
+        el('circle', {cx, cy, r: 4, fill: filled(k) ? C.blue : '#fff', stroke: C.blue, 'stroke-width': 1.1}, g);
+      }
+    };
+    col(10, `${fmt(cells.length)} cells`, `NAS-Bench-201 cells with a working output, each with CIFAR-10 accuracy and latency or energy on six devices (HW-NAS-Bench).`, (g, x) => dots(g, x, 99, () => true));
     line(svg, 158, 117, 222, 117, {stroke: C.muted, 'marker-end': ah});
-    text(svg, 190, 104, 'constraints', {'text-anchor': 'middle', class: 'fig-tick'});
-    col(230, `${ok.length} meet the budget`, cands, `Hard constraints exclude candidates: here accuracy ≥ ${A}% and latency ≤ ${L.toLocaleString('en-US')} cycles leave ${ok.map((c) => c.config_id).join(', ')}.`, (c) => ok.includes(c));
+    text(svg, 190, 104, 'budget', {'text-anchor': 'middle', class: 'fig-tick'});
+    const share = Math.round(99 * ok.length / cells.length);
+    col(230, `${fmt(ok.length)} meet it`, `Hard constraints exclude cells: FPGA latency at most ${L} ms (an estimate) and accuracy at least ${A}% leave ${fmt(ok.length)} cells, about ${Math.round(100 * ok.length / cells.length)}%.`, (g, x) => dots(g, x, 99, (k) => k < share));
     line(svg, 378, 117, 442, 117, {stroke: C.muted, 'marker-end': ah});
-    text(svg, 410, 104, 'rule', {'text-anchor': 'middle', class: 'fig-tick'});
-    col(450, '1 recommended', [pick], `A decision rule picks one feasible design and states its trade-off: by accuracy, ${pick.config_id}. Both steps can be changed in the interactive chart below.`, () => true);
+    text(svg, 410, 104, 'Pareto', {'text-anchor': 'middle', class: 'fig-tick'});
+    col(450, `${front.length} on the front`, `Among those, ${front.length} cells are not beaten on both latency and accuracy by any other. The dashboard below lets you change every budget and device.`, (g, x) => {
+      front.forEach((i, k) => {
+        const y = 56 + k * 25;
+        el('circle', {cx: x + 18, cy: y, r: 6, fill: C.blue}, g);
+        text(g, x + 32, y + 4, `#${i}  ${c.fpga_latency[i].toFixed(2)} ms · ${c.acc[i].toFixed(1)}%`, {class: 'fig-tick', fill: C.ink});
+      });
+    });
   })();
 
   // ---------- Digital IC flow ----------
