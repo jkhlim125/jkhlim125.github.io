@@ -28,6 +28,6 @@
     document.getElementById('traceNext').disabled = index === frames.length - 1;
   }
   slider.addEventListener('input',render);
-  document.getElementById('traceNext').addEventListener('click',() => {slider.value = Math.min(Number(slider.value)+1,frames.length-1); render();});
+  document.getElementById('traceNext').addEventListener('click',() => {slider.value = Math.min(Number(slider.value)+1,frames.length-1); slider.dispatchEvent(new Event('input'));});
   slider.value = Math.min(5,frames.length-1); render();
 })();
