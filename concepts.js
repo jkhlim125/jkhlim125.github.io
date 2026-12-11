@@ -63,7 +63,7 @@
     line(g, 180, 120, 205, 120); el('circle', {cx: 208, cy: 120, r: 3, fill: C.ink}, g);
     text(g, 120, 205, '6 inputs → 64 entries', {'text-anchor': 'middle', class: 'fig-tick'});
     // Panel 2
-    g = part(el('g', {}, svg), 'Sensitivity pruning cuts the inputs that matter least. Each pruned input is one fewer pin wired into the table: this is the pin reduction on the chart below.');
+    g = part(el('g', {}, svg), 'Sensitivity pruning removes the least important inputs. Each pruned input is one fewer pin wired into the table: this is the pin reduction on the chart below.');
     text(g, 232, 22, '2  Pruning removes inputs', {class: 'fig-legend', 'font-weight': 600});
     inputs(g, 290, 60, 120, 6, [1, 4]);
     table(g, 290, 60, 120);
@@ -112,7 +112,7 @@
     // PE grid
     for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
       const x = x0 + j * (s + gap), y = y0 + i * (s + gap);
-      const g = part(el('g', {}, svg), `PE (${i},${j}) multiplies the A value from its left by the B value from above, adds the product to its own running sum c${i}${j}, then passes A right and B down. After the drain, it holds one entry of the product matrix.`);
+      const g = part(el('g', {}, svg), `PE (${i},${j}) multiplies the A value from its left by the B value from above, adds the product to its partial sum c${i}${j}, then passes A right and B down. After the drain, it holds one entry of the product matrix.`);
       box(g, x, y, s, s, {fill: C.canvas, stroke: C.faint});
       text(g, x + s / 2, y + 19, '×+', {'text-anchor': 'middle', class: 'fig-legend', 'font-weight': 600});
       text(g, x + s / 2, y + 35, `c${i}${j}`, {'text-anchor': 'middle', class: 'fig-tick'});
@@ -174,13 +174,13 @@
         text(g, x + 32, y + 4, c.config_id, {class: 'fig-tick', fill: C.ink});
       });
     };
-    col(10, `${cands.length} candidates`, cands, 'Load candidate designs with accuracy, latency and resource estimates. Here: the six synthetic samples bundled with the app.', () => true);
+    col(10, `${cands.length} candidates`, cands, 'Candidate designs with accuracy, latency and resource estimates; here, the six synthetic samples bundled with the application.', () => true);
     line(svg, 158, 117, 222, 117, {stroke: C.muted, 'marker-end': ah});
     text(svg, 190, 104, 'constraints', {'text-anchor': 'middle', class: 'fig-tick'});
-    col(230, `${ok.length} meet the budget`, cands, `Hard constraints remove candidates outright: here accuracy ≥ ${A}% and latency ≤ ${L.toLocaleString('en-US')} cycles leave ${ok.map((c) => c.config_id).join(', ')}.`, (c) => ok.includes(c));
+    col(230, `${ok.length} meet the budget`, cands, `Hard constraints exclude candidates: here accuracy ≥ ${A}% and latency ≤ ${L.toLocaleString('en-US')} cycles leave ${ok.map((c) => c.config_id).join(', ')}.`, (c) => ok.includes(c));
     line(svg, 378, 117, 442, 117, {stroke: C.muted, 'marker-end': ah});
     text(svg, 410, 104, 'rule', {'text-anchor': 'middle', class: 'fig-tick'});
-    col(450, '1 recommended', [pick], `A decision rule picks one feasible design and states its trade-off: by accuracy, ${pick.config_id}. The interactive chart below lets you change both steps.`, () => true);
+    col(450, '1 recommended', [pick], `A decision rule picks one feasible design and states its trade-off: by accuracy, ${pick.config_id}. Both steps can be changed in the interactive chart below.`, () => true);
   })();
 
   // ---------- Digital IC flow ----------
@@ -190,10 +190,10 @@
     const {svg, part} = d;
     const ah = arrowDefs(svg);
     const stages = [
-      {name: 'RTL', done: true, msg: 'RTL: describe registers and logic in Verilog, then check behaviour with a testbench and waveforms. This is the stage I wrote in UROP1000.'},
-      {name: 'Synthesis', msg: 'Synthesis maps the RTL to standard-cell gates. Studied through the Tiny Tapeout flow; not run in this project.'},
-      {name: 'Place and route', msg: 'Place and route positions the gates and draws the wires between them. Studied, not run.'},
-      {name: 'GDS', msg: 'GDS is the final layout file sent for fabrication. Studied, not run; no chip was made.'},
+      {name: 'RTL', done: true, msg: 'RTL: registers and logic are described in Verilog and checked with a testbench and waveforms. This stage was carried out in UROP1000.'},
+      {name: 'Synthesis', msg: 'Synthesis maps the RTL to standard-cell gates. Studied through the Tiny Tapeout flow; not carried out in this project.'},
+      {name: 'Place and route', msg: 'Place and route positions the gates and routes the wires between them. Studied; not carried out.'},
+      {name: 'GDS', msg: 'GDS is the final layout file sent for fabrication. Studied; not carried out, and no chip was fabricated.'},
     ];
     const w = 120, gap = 46;
     stages.forEach((st, i) => {
