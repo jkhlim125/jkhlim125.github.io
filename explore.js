@@ -56,9 +56,13 @@
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
   function renderDetail(id) {
-    const panel = document.querySelector('#detailPanel'); panel.hidden = !id || id === 'root';
-    if (lastDetail === id) return; lastDetail = id; detail.replaceChildren();
-    if (!id || id === 'root') return;
+    const panel = document.querySelector('#detailPanel'), wide = window.matchMedia('(min-width: 1100px)').matches;
+    const none = !id || id === 'root';
+    panel.hidden = none && !wide;
+    document.querySelector('#closeDetail').hidden = none;
+    const key = none ? (wide ? 'overview' : null) : id;
+    if (lastDetail === key) return; lastDetail = key; detail.replaceChildren();
+    if (none) { if (wide) renderOverview(); return; }
     const s = byId.get(id);
     detail.append(el('h2', null, s.title));
     let keys;
@@ -87,6 +91,20 @@
       if (illustrated) { const img = document.createElement('img'); img.src = illustrated.image; img.alt = illustrated.alt; detail.append(img); }
     }
   }
+
+  function renderOverview() {
+    detail.append(el('h2', null, 'Four areas'));
+    const list = el('ul', 'overview-list');
+    nodes.filter(n => n.kind === 'area').forEach(a => {
+      const under = skillsUnder(a.id), used = under.filter(n => n.evidence !== 'studied').length;
+      const li = el('li'), b = el('button', null, a.title); b.type = 'button';
+      b.addEventListener('click', () => { toggle(a.id); a.element.focus(); });
+      li.append(b, el('p', null, `${under.length} skills, ${used} used in projects or labs`));
+      list.append(li);
+    });
+    detail.append(list, el('p', 'overview-hint', 'Select an area here or any point on the map to see the projects behind it.'));
+  }
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', () => { lastDetail = undefined; renderDetail(pinned); });
 
   function render() {
     const id = preview || focused || pinned, active = activeNodes(id);

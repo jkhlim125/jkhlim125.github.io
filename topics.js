@@ -2,8 +2,8 @@
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
-    urop: { title: 'LUT neural networks', href: 'project-lut.html', image: 'assets/cifar-pareto.jpg', alt: 'CIFAR-10 accuracy versus estimated input-pin reduction', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
-    systolic: { title: 'Systolic array', href: 'project-systolic.html', image: 'assets/systolic-wave.jpg', alt: 'Cycle trace of a 4 by 4 systolic array', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
+    urop: { title: 'LUT neural networks', href: 'project-lut.html', image: 'assets/thumb-lut.png', alt: 'CIFAR-10 accuracy versus estimated input-pin reduction', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
+    systolic: { title: 'Systolic array', href: 'project-systolic.html', image: 'assets/thumb-systolic.png', alt: 'Cycle trace of a 4 by 4 systolic array', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
     pipeline: { title: 'LUT vs MAC', href: 'project-pipeline.html', description: 'A controlled RTL comparison of LUT and MAC inference pipelines.' },
     tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A decision tool for feasibility checks, Pareto reduction and recommendations. Its displayed example uses synthetic data.' },
     foundation: { title: 'Digital IC flow', href: 'project-ic.html', description: 'UROP1000 Verilog exercises and study of the Tiny Tapeout workflow.' }

@@ -1,0 +1,102 @@
+/* Shared page template, loaded last. One text measure, one section rhythm. */
+:root{--measure:66ch;--gap-section:80px}
+p,dd,li,figcaption,.fig-readout,.concept-note{text-wrap:pretty}
+h1,h2,h3,.lede{text-wrap:balance}
+p{max-width:var(--measure)}
+.nb{white-space:nowrap}
+
+/* Heading */
+.work-heading{padding:64px 0 36px}
+.work-heading .lede{max-width:52ch}
+.scope-line{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted);max-width:none}
+.scope-line b{color:var(--ink);font-weight:600;margin-right:6px}
+
+/* At a glance */
+.glance{margin:0 0 var(--gap-section)}
+
+/* Sections: heading left, copy right, then full-width figures */
+.part{margin:var(--gap-section) 0;scroll-margin-top:24px}
+.part-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;align-items:start;margin-bottom:32px}
+.part-head h2{font-size:clamp(1.6rem,2.4vw,2.1rem)}
+.part-copy p{max-width:var(--measure)}
+.part .fig,.part .artifact,.part .trace-work,.part .duo{margin-top:28px}
+.part>.fig:first-of-type,.part>.trace-work{margin-top:0}
+.inline-details{margin:0 0 20px}
+.inline-details summary{padding:4px 0}
+.inline-details p{max-width:var(--measure)}
+.fig figcaption,.artifact figcaption{max-width:var(--measure);margin-top:12px}
+.part>.artifact .figure-open{border:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.duo>.artifact,.duo>.fig{margin-top:0}
+.duo .artifact .figure-open{background:#252525;padding:20px}
+
+/* Systolic replay panel */
+.trace-work{gap:48px;padding:32px}
+.trace-intro .trace-source{margin-top:0}
+
+/* Notes and limits */
+.notes .part-head{margin-bottom:0}
+.notes-list{margin:0;display:grid;gap:0}
+.notes-list>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px 0;border-top:1px solid var(--line)}
+.notes-list>div:last-child{border-bottom:1px solid var(--line)}
+.notes-list dt{font-weight:600;font-size:.95rem}
+.notes-list dd{margin:0;max-width:var(--measure)}
+
+/* End of page: sources and original figures side by side */
+.page-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;margin:var(--gap-section) 0 0;padding-top:28px;border-top:1px solid var(--line)}
+.page-end h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.end-links{list-style:none;margin:0;padding:0}
+.end-links li{padding:4px 0}
+.page-end .topic-links{margin-top:18px;color:var(--muted)}
+.page-end .figure-details{margin:0;border-top:1px solid var(--line)}
+.page-end .figure-details:last-child{border-bottom:1px solid var(--line)}
+.page-end .figure-details summary{padding:10px 0}
+.page-end .figure-details[open]{padding-bottom:20px}
+.other-work{margin:56px 0 48px}
+
+@media(max-width:900px){
+  :root{--gap-section:64px}
+  .part-head,.page-end{grid-template-columns:1fr;gap:16px}
+  .duo{grid-template-columns:1fr}
+  .trace-work{gap:28px;padding:24px}
+}
+@media(max-width:620px){
+  :root{--gap-section:52px}
+  .work-heading{padding:38px 0 28px}
+  .scope-line{gap:8px;flex-direction:column}
+  .notes-list>div{grid-template-columns:1fr;gap:4px}
+  .trace-work{padding:18px}
+}
+
+/* Home: two-column card grid, images fill their frame */
+.home-introduction{padding:80px 0 64px}
+.home-introduction .lede{max-width:44ch}
+.home-page .work-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px;align-items:start}
+.home-page .work-gallery>h2{grid-column:1/-1;margin:0 0 -24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.home-page .work-gallery .work-item{display:block;padding:0;border:0}
+.home-page .work-gallery .work-item img{width:100%;height:auto;max-height:none;aspect-ratio:16/10;object-fit:cover;padding:0;background:#fff;border:1px solid var(--line)}
+.home-page .work-gallery .work-item .work-type{margin:18px 0 6px}
+.home-page .work-gallery .work-item h3{margin-top:0;font-size:1.45rem}
+.home-page .work-gallery .work-item p{max-width:46ch;margin-top:8px}
+.about-block{margin:104px 0 72px}
+@media(max-width:620px){.home-page .work-gallery{grid-template-columns:1fr;gap:44px}.home-page .work-gallery>h2{margin-bottom:-12px}}
+
+/* Explore: map with a side panel on wide screens */
+@media(min-width:1100px){
+  .explore-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  .atlas-detail,.atlas-detail[hidden]{display:block;position:sticky;top:20px;right:auto;width:auto;max-height:calc(100vh - 40px);box-shadow:none}
+  .atlas-viewport{height:min(80vh,900px)}
+}
+.atlas-detail .overview-list{list-style:none;margin:0;padding:0}
+.atlas-detail .overview-list button{all:unset;cursor:pointer;color:var(--blue);font-weight:600}
+.atlas-detail .overview-list button:hover{text-decoration:underline}
+.atlas-detail .overview-list button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.atlas-detail .overview-hint{color:var(--muted);font-size:.9rem;margin-top:16px}
+#closeDetail[hidden]{display:none}
+.inline-details{margin:16px 0 0}
+.trace-work{align-items:start}
+.home-introduction .lede{max-width:52ch}
+.home-page .work-gallery .work-item p{max-width:none}
+@media(min-width:901px){.part>.fig figcaption,.part>.artifact figcaption{margin-left:calc((100% - 48px)/2.55 + 48px)}}
+.work-heading .lede{max-width:60ch}
+@media(min-width:901px){.part>.artifact{margin-left:calc((100% - 48px)/2.55 + 48px)}.part>.artifact figcaption{margin-left:0}}
