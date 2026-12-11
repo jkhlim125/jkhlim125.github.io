@@ -102,7 +102,7 @@
       li.append(b, el('p', null, `${under.length} skills, ${used} used in projects or labs`));
       list.append(li);
     });
-    detail.append(list, el('p', 'overview-hint', 'Select an area here or any point on the map to see the projects behind it.'));
+    detail.append(list, el('p', 'overview-hint', 'Select an area or a point on the map to see the supporting projects.'));
   }
   window.matchMedia('(min-width: 1100px)').addEventListener('change', () => { lastDetail = undefined; renderDetail(pinned); });
 
