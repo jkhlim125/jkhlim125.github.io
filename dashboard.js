@@ -252,15 +252,15 @@
   })();
   const DS = {hw: hwDs, urop: urDs};
   for (const d of Object.values(DS)) {
-    d.byKey = Object.fromEntries(d.metrics.map((m) => [m.key, m]));
+    d.byKey = Object.assign(Object.create(null), Object.fromEntries(d.metrics.map((m) => [m.key, m])));
     d.visCache = {};
   }
-  const devByKey = Object.fromEntries(hwDs.devices.map((d) => [d.key, d]));
+  const devByKey = Object.assign(Object.create(null), Object.fromEntries(hwDs.devices.map((d) => [d.key, d])));
 
   /* ---------- state ---------- */
   const defaults = (id) => {
-    if (id === 'hw') return {x: 'fpga_latency', y: 'acc', c: {}, sel: -1};
-    return {x: 'slice_reduction', y: 'acc', c: {}, sel: -1};
+    if (id === 'hw') return {x: 'fpga_latency', y: 'acc', c: Object.create(null), sel: -1};
+    return {x: 'slice_reduction', y: 'acc', c: Object.create(null), sel: -1};
   };
   const store = {hw: defaults('hw'), urop: defaults('urop')};
   const S = {d: 'hw', dev: 'fpga', dev2: 'edgegpu', hide: true};
@@ -314,6 +314,7 @@
           <p class="dash-legend" aria-hidden="true">
             <span><i class="sw sw-par"></i>Pareto set</span><span><i class="sw sw-ok"></i>Meets constraints</span><span><i class="sw sw-no"></i>Outside constraints</span><span><i class="sw sw-sel"></i>Selected</span>
           </p>
+          <p class="dash-note dash-hwonly">Accuracy is a single training run; differences of a few tenths of a point are within run-to-run noise.</p>
         </section>
         <section class="dash-block" aria-labelledby="dashConsTitle" id="dashCons">
           <div class="dash-bhead"><h4 id="dashConsTitle">Constraints</h4><p class="dash-count" id="dashCount"></p></div>
@@ -356,7 +357,7 @@
       host.append(this.canvas, this.svg, this.tip);
       this.last = null;
       this.pending = null;
-      const near = (e, r) => this.find(e.clientX - host.getBoundingClientRect().left, e.clientY - host.getBoundingClientRect().top, r);
+      const near = (e, r) => { const b = host.getBoundingClientRect(); return this.find(e.clientX - b.left - host.clientLeft, e.clientY - b.top - host.clientTop, r); };
       host.addEventListener('mousemove', (e) => {
         const i = near(e, 8);
         if (i < 0) { this.tip.hidden = true; host.style.cursor = ''; return; }
@@ -365,8 +366,9 @@
         this.tip.innerHTML = o.tip(i);
         this.tip.hidden = false;
         const tw = this.tip.offsetWidth;
-        this.tip.style.left = `${Math.min(Math.max(e.clientX - rect.left - tw / 2, 0), rect.width - tw)}px`;
-        this.tip.style.top = `${Math.max(e.clientY - rect.top - this.tip.offsetHeight - 12, 0)}px`;
+        const cw = host.clientWidth;
+        this.tip.style.left = `${Math.max(Math.min(e.clientX - rect.left - host.clientLeft - tw / 2, cw - tw), 0)}px`;
+        this.tip.style.top = `${Math.max(e.clientY - rect.top - host.clientTop - this.tip.offsetHeight - 12, 0)}px`;
       });
       host.addEventListener('mouseleave', () => { this.tip.hidden = true; });
       host.addEventListener('click', (e) => { const i = near(e, 12); if (i >= 0) o.onPick(i); });
@@ -385,25 +387,27 @@
       const g = this.grid;
       if (!g) return -1;
       const cx = Math.floor(px / g.cell), cy = Math.floor(py / g.cell);
-      let best = -1, bd = radius * radius + 1, bestAny = -1, bdAny = radius * radius + 1;
+      const r2 = radius * radius, sel = this.spec.sel;
+      let best = -1, bRank = -1, bd = Infinity;
       for (let gy = cy - 1; gy <= cy + 1; gy++) {
         if (gy < 0 || gy >= g.rows) continue;
         for (let gx = cx - 1; gx <= cx + 1; gx++) {
           if (gx < 0 || gx >= g.cols) continue;
           for (let i = g.head[gy * g.cols + gx]; i >= 0; i = g.next[i]) {
             const dx = g.px[i] - px, dy = g.py[i] - py, d = dx * dx + dy * dy;
-            if (this.spec.status[i] > 0) { if (d < bd) { bd = d; best = i; } }
-            else if (d < bdAny) { bdAny = d; bestAny = i; }
+            if (d > r2) continue;
+            const rank = i === sel ? 3 : this.spec.status[i] === 2 ? 2 : this.spec.status[i] === 1 ? 1 : 0;
+            if (rank > bRank || (rank === bRank && (d < bd || (d === bd && i < best)))) { bRank = rank; bd = d; best = i; }
           }
         }
       }
-      return best >= 0 ? best : bestAny;
+      return best;
     }
 
     render(spec) {
       this.spec = spec;
       const {host, canvas, svg} = this;
-      const w = Math.max(280, Math.round(host.clientWidth)), hgt = this.o.height();
+      const w = Math.max(1, Math.round(host.clientWidth)), hgt = this.o.height();
       const m = this.o.margin;
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(hgt * dpr);
@@ -497,7 +501,7 @@
         }
         el('path', {d, fill: 'none', stroke: '#16327f', 'stroke-width': 1.2, 'stroke-opacity': 0.75}, svg);
       }
-      if (spec.sel >= 0 && xs[spec.sel] !== null && ys[spec.sel] !== null && true) {
+      if (spec.sel >= 0 && grid_has(this, spec.sel)) {
         el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: small ? 9 : 7, fill: 'none', stroke: C.accent, 'stroke-width': 2.2}, svg);
         el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: 2, fill: C.accent}, svg);
       }
@@ -505,6 +509,8 @@
     }
   }
 
+  // A ring is drawn only for a point that is visible (not hidden) and has a value on both axes.
+  function grid_has(sc, i) { const sp = sc.spec; return sp.vmask[i] === 1 && sp.xs[i] !== null && sp.ys[i] !== null; }
   const isNarrow = () => window.matchMedia('(max-width: 620px)').matches;
   const main = new Scatter($('dashMain'), {
     height: () => (isNarrow() ? 320 : 420),
@@ -559,11 +565,18 @@
     const par = CORE.pareto(feasVis, D.cols, st.x, mx.better, st.y, my.better);
     for (const i of par) status[i] = 2;
     const excl = CORE.excludedCounts(D.cols, D.n, cons, vis.mask);
-    V = {vis, feasVis, status, pareto: par, excl, cons, ms: performance.now() - t0};
+    if (st.sel >= 0 && !vis.mask[st.sel]) st.sel = -1;
+    let undrawn = 0;
+    for (const i of feasVis) if (D.cols[st.x][i] === null || D.cols[st.y][i] === null) undrawn++;
+    V = {vis, feasVis, status, pareto: par, excl, cons, undrawn, ms: performance.now() - t0};
   }
 
   /* ---------- tooltips ---------- */
-  function metricLabel(m) { return m.unit ? `${m.label} (${m.unit})` : m.label; }
+  const est = (kind) => (kind === 'estimated' ? ' (est.)' : '');
+  const lab = (m) => m.label + est(m.kind);
+  function metricLabel(m) { return m.unit ? `${lab(m)} (${m.unit})` : lab(m); }
+  const fv = (v, unit) => (v === null || v === undefined || v !== v ? 'no value' : fmt(v) + (unit ? ' ' + unit : ''));
+  const KINDS = {measured: 'measured', estimated: 'estimated', trained: 'trained', computed: 'computed', 'model-computed': 'model-computed'};
   function tipHtml(i, which) {
     const D = ds(), st = cur();
     const status = V.status[i];
@@ -571,13 +584,13 @@
     let a, b;
     if (which === 'mini') {
       const dx = devByKey[S.dev], dy = devByKey[S.dev2];
-      a = [dx.label + ' latency', D.cols[dx.latency][i], 'ms']; b = [dy.label + ' latency', D.cols[dy.latency][i], 'ms'];
+      a = [dx.label + ' latency' + est(dx.kind), D.cols[dx.latency][i], 'ms']; b = [dy.label + ' latency' + est(dy.kind), D.cols[dy.latency][i], 'ms'];
     } else {
       const mx = D.byKey[st.x], my = D.byKey[st.y];
-      a = [mx.label, D.cols[st.x][i], mx.unit]; b = [my.label, D.cols[st.y][i], my.unit];
+      a = [lab(mx), D.cols[st.x][i], mx.unit]; b = [lab(my), D.cols[st.y][i], my.unit];
     }
     const id = D.id === 'hw' ? `Cell #${i} (${HW.arch[i]})` : `Sweep #${i} (pack ${D.rows[i].pack_ratio}, sparsity ${D.rows[i].global_sparsity})`;
-    return `<b>${id}</b><br>${a[0]}: ${fmt(a[1])} ${a[2]}<br>${b[0]}: ${fmt(b[1])} ${b[2]}<br><span style="opacity:.8">${tag}</span>`;
+    return `<b>${id}</b><br>${a[0]}: ${fv(a[1], a[2])}<br>${b[0]}: ${fv(b[1], b[2])}<br><span style="opacity:.8">${tag}</span>`;
   }
 
   /* ---------- rendering ---------- */
@@ -588,11 +601,12 @@
     const narrow = isNarrow();
     const xl = narrow ? metricLabel(mx) : `${metricLabel(mx)}, ${hint(mx)}`;
     const yl = narrow ? metricLabel(my) : `${metricLabel(my)}, ${hint(my)}`;
+    $('dashScatterTitle').textContent = S.d === 'hw' ? `Accuracy and cost across ${int(V.vis.idx.length)} cells` : 'Accuracy and resources across LUT-network sweeps';
     const missing = V.vis.idx.reduce((c, i) => c + (D.cols[st.x][i] === null || D.cols[st.y][i] === null ? 1 : 0), 0);
     main.render({
-      xs: D.cols[st.x], ys: D.cols[st.y], idx: V.vis.idx, status: V.status, pareto: V.pareto, sel: st.sel,
+      xs: D.cols[st.x], ys: D.cols[st.y], idx: V.vis.idx, vmask: V.vis.mask, status: V.status, pareto: V.pareto, sel: st.sel,
       xLabel: xl, yLabel: yl,
-      aria: `Scatter plot of ${my.label} against ${mx.label} for ${int(V.vis.idx.length)} candidates. ${int(V.feasVis.length)} meet the constraints and ${int(V.pareto.length)} form the Pareto set.${missing ? ` ${int(missing)} candidates lack a value on one axis and are not drawn.` : ''} Use the left and right arrow keys to step along the Pareto set. The status line above the plot summarizes the result.`,
+      aria: `Scatter plot of ${lab(my)} against ${lab(mx)} for ${int(V.vis.idx.length)} candidates. ${int(V.feasVis.length)} meet the constraints and ${int(V.pareto.length)} form the Pareto set.${missing ? ` ${int(missing)} candidates lack a value on one axis and are not drawn.` : ''} Use the left and right arrow keys to step along the Pareto set. The status line above the plot summarizes the result.`,
     });
   }
   function renderMini() {
@@ -601,8 +615,8 @@
     const dx = devByKey[S.dev], dy = devByKey[S.dev2];
     const sel = cur().sel;
     mini.render({
-      xs: D.cols[dx.latency], ys: D.cols[dy.latency], idx: V.vis.idx, status: V.status, pareto: V.pareto, sel, line: false,
-      xLabel: `${dx.label} latency (ms)`, yLabel: `${dy.label} latency (ms)`,
+      xs: D.cols[dx.latency], ys: D.cols[dy.latency], idx: V.vis.idx, vmask: V.vis.mask, status: V.status, pareto: V.pareto, sel, line: false,
+      xLabel: `${dx.label} latency${est(dx.kind)} (ms)`, yLabel: `${dy.label} latency${est(dy.kind)} (ms)`,
       aria: `Scatter plot of ${dy.label} latency against ${dx.label} latency. Dark points are the Pareto set of the main plot.`,
     });
     const onP = V.pareto.filter((i) => D.cols[dy.latency][i] !== null).length;
@@ -627,7 +641,7 @@
       row.innerHTML = `
         <div class="dash-chead"><span class="dash-cname">${m.label}${m.unit ? ` <span class="dash-unit">(${m.unit})</span>` : ''}</span>
           <span class="${kindCls}" title="${m.source}">${m.kind}</span>
-          <span class="dash-cex" aria-hidden="true"></span></div>
+          <span class="dash-cex"></span></div>
         <div class="dash-range">
           <output class="dash-lo"></output>
           <div class="dash-dual"><div class="dash-track"></div><div class="dash-fill"></div>
@@ -658,6 +672,9 @@
     const [a, b] = st.c[ref.m.key];
     ref.outLo.textContent = fmtRange(ref.m, posToValue(ref.m, a));
     ref.outHi.textContent = fmtRange(ref.m, posToValue(ref.m, b));
+    const u = ref.m.unit ? ' ' + ref.m.unit : '';
+    ref.lo.setAttribute('aria-valuetext', fmt(posToValue(ref.m, a)) + u);
+    ref.hi.setAttribute('aria-valuetext', fmt(posToValue(ref.m, b)) + u);
     ref.fill.style.left = `${a / STEPS * 100}%`;
     ref.fill.style.right = `${(1 - b / STEPS) * 100}%`;
     ref.row.classList.toggle('is-narrowed', a > 0 || b < STEPS);
@@ -701,19 +718,28 @@
     return `<svg class="dash-cell" viewBox="0 0 220 144" role="img" aria-label="Cell structure, edge operations ${edges.map(([a, b], k) => `${a} to ${b} ${OP_SHORT[+code[k]]}`).join(', ')}">${parts.join('')}</svg>`;
   }
   function sparkline(r) {
-    const W = 260, H = 70, pad = 4;
+    const W = 260, H = 84, padX = 6, padT = 16, padB = 6;
     const ep = r.curve_epochs, ac = r.acc_curve;
     const e0 = ep[0], e1 = ep[ep.length - 1];
     let lo = Math.min(...ac), hi = Math.max(...ac);
     if (hi === lo) { lo -= 1; hi += 1; }
-    const X = (e) => pad + (e - e0) / (e1 - e0 || 1) * (W - 2 * pad);
-    const Y = (v) => H - pad - (v - lo) / (hi - lo) * (H - 2 * pad);
-    let d = '';
+    const X = (e) => padX + (e - e0) / (e1 - e0 || 1) * (W - 2 * padX);
+    const Y = (v) => H - padB - (v - lo) / (hi - lo) * (H - padT - padB);
+    // Split into logged spans at every jump in epoch numbers.
+    const spans = [];
     for (let k = 0; k < ep.length; k++) {
-      const gap = k > 0 && ep[k] - ep[k - 1] > 1;
-      d += `${k === 0 || gap ? 'M' : 'L'}${X(ep[k]).toFixed(1)} ${Y(ac[k]).toFixed(1)}`;
+      if (k === 0 || ep[k] - ep[k - 1] > 1) spans.push([]);
+      spans[spans.length - 1].push(k);
     }
-    return `<svg class="dash-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Test accuracy per logged epoch, ${ep.length} epochs from ${e0} to ${e1}, range ${lo} to ${hi} percent"><path d="${d}" fill="none" stroke="${C.blue}" stroke-width="1.2"/></svg><div class="dash-spark-axis"><span>epoch ${e0}</span><span>${lo}–${hi}% accuracy</span><span>epoch ${e1}</span></div>`;
+    const paths = spans.map((sp) => `<path d="${sp.map((k, j) => `${j ? 'L' : 'M'}${X(ep[k]).toFixed(1)} ${Y(ac[k]).toFixed(1)}`).join('')}" fill="none" stroke="${C.blue}" stroke-width="1.4"/>`).join('');
+    const later = spans[spans.length - 1];
+    let bk = later[0];
+    for (const k of later) if (ac[k] > ac[bk]) bk = k;
+    const bx = X(ep[bk]), by = Y(ac[bk]);
+    const anchor = bx > W - 80 ? 'end' : 'start', tx = anchor === 'end' ? bx - 6 : bx + 6;
+    const mark = `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${C.accent}" stroke="#fff" stroke-width="1"/><text x="${tx.toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="${C.accent}">best ${ac[bk]}%</text>`;
+    const spanTxt = spans.map((sp) => `${ep[sp[0]]}\u2013${ep[sp[sp.length - 1]]}`).join(' and ');
+    return `<svg class="dash-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Logged test accuracy in ${spans.length} spans, epochs ${spanTxt}, whole percents, range ${lo} to ${hi} percent. Best of the later span ${ac[bk]} percent at epoch ${ep[bk]}.">${paths}${mark}</svg><div class="dash-spark-axis"><span>epoch ${e0}</span><span>${lo}\u2013${hi}% accuracy</span><span>epoch ${e1}</span></div><p class="dash-note">Logged test accuracy in two spans (epochs 80\u2013110 and 211 onward, whole percents). The headline value is the best of the later span.</p>`;
   }
   const kindTag = (m) => `<span class="${m.kind === 'estimated' || m.kind === 'model-computed' ? 'dash-kind is-est' : 'dash-kind'}">${m.kind}</span>`;
 
@@ -749,18 +775,19 @@
     } else {
       const r = D.rows[i];
       html += `<div class="dash-top dash-top-urop"><div><p class="dash-id">Sweep #${i}</p><p class="dash-sub">pack ratio ${r.pack_ratio}, global sparsity ${r.global_sparsity}<br>${r.source_log}, lines ${r.lines[0]}–${r.lines[1]}</p></div></div>`;
-      html += `<div class="dash-spark-wrap"><p class="dash-sub">Test accuracy per logged epoch</p>${sparkline(r)}</div>`;
+      html += `<div class="dash-spark-wrap"><p class="dash-sub">Logged test accuracy</p>${sparkline(r)}</div>`;
     }
     html += `<p class="dash-verdict">${failed.size ? `Fails ${failed.size} constraint${failed.size > 1 ? 's' : ''}: ${[...failed].map((k) => D.byKey[k].label).join(', ')}.` : narrowedKeys().length ? 'Meets every constraint.' : 'No constraint is set.'}</p>`;
     if (missingAxis) html += `<p class="dash-verdict">Has no value on one of the current axes, so dominance is not defined.</p>`;
-    else html += `<p class="dash-verdict">${onPareto ? 'On the Pareto set.' : ''} ${int(dom.length)} feasible candidate${dom.length === 1 ? '' : 's'} dominate${dom.length === 1 ? 's' : ''} it on ${mx.label} and ${my.label}.</p>`;
-    if (top.length) {
-      html += `<ul class="dash-dom">${top.map((j) => `<li><button type="button" class="dash-link" data-idx="${j}">#${j}</button> ${fmt(D.cols[st.x][j])} ${mx.unit}, ${fmt(D.cols[st.y][j])} ${my.unit}</li>`).join('')}</ul><p class="dash-note">Largest gains first (sum of axis improvements over each axis range).</p>`;
+    else if (st.x === st.y) html += `<p class="dash-verdict">X and Y are the same metric, so there is no trade-off to compare. Pick two different axes to see dominance.</p>`;
+    else html += `<p class="dash-verdict">${onPareto ? 'On the Pareto set.' : ''} ${int(dom.length)} feasible candidate${dom.length === 1 ? '' : 's'} dominate${dom.length === 1 ? 's' : ''} it on ${lab(mx)} and ${lab(my)}.</p>`;
+    if (top.length && st.x !== st.y && !missingAxis) {
+      html += `<ul class="dash-dom">${top.map((j) => `<li><button type="button" class="dash-link" data-idx="${j}">#${j}</button> ${fv(D.cols[st.x][j], mx.unit)}, ${fv(D.cols[st.y][j], my.unit)}</li>`).join('')}</ul><p class="dash-note">Largest gains first (sum of axis improvements over each axis range).</p>`;
     }
     html += `<table class="dash-metrics"><caption class="sr-only">Metrics of cell ${i}</caption><tbody>`;
     for (const m of D.metrics) {
       const v = D.cols[m.key][i];
-      html += `<tr class="${failed.has(m.key) ? 'is-fail' : ''}"><th scope="row">${m.label}</th><td>${v === null ? 'no value' : fmt(v) + (m.unit ? ' ' + m.unit : '')}</td><td>${kindTag(m)}</td><td>${failed.has(m.key) ? 'outside range' : ''}</td></tr>`;
+      html += `<tr class="${failed.has(m.key) ? 'is-fail' : ''}"><th scope="row">${lab(m)}</th><td>${fv(v, m.unit)}</td><td>${kindTag(m)}</td><td>${failed.has(m.key) ? 'outside range' : ''}</td></tr>`;
     }
     html += `</tbody></table>`;
     if (D.id === 'hw') {
@@ -780,17 +807,20 @@
   function renderReadout() {
     const D = ds(), st = cur();
     const mx = D.byKey[st.x], my = D.byKey[st.y];
-    let head;
-    if (D.id === 'hw') head = `${devByKey[S.dev].label}, ${devByKey[S.dev].kind}.`;
-    else head = 'UROP1100 LUT sweep, resource metrics are model-computed, not synthesized.';
+    const ax = (tag, m) => `${tag}: ${m.label}, ${m.kind}`;
+    let head = `${ax('x', mx)}; ${ax('y', my)}.`;
+    if (D.id !== 'hw') head = `UROP1100 LUT sweep, resource metrics are model-computed, not synthesized. ${head}`;
     const total = V.vis.idx.length, f = V.feasVis.length;
     const unit = D.id === 'hw' ? 'cells' : 'sweep runs';
     let s = `${head} ${int(f)} of ${int(total)} ${unit} meet the budget${narrowedKeys().length ? '' : ' (no constraint set)'}. `;
-    s += f ? `Pareto set on ${mx.label} (${mx.better === 'min' ? 'lower' : 'higher'} is better) and ${my.label} (${my.better === 'min' ? 'lower' : 'higher'} is better): ${int(V.pareto.length)} ${unit}.` : 'No candidate meets the budget.';
+    if (!f) s += 'No candidate meets the budget.';
+    else if (st.x === st.y) s += 'X and Y are the same metric, so there is no trade-off to compare. Pick two different axes.';
+    else s += `Pareto set on ${mx.label} (${mx.better === 'min' ? 'lower' : 'higher'} is better) and ${my.label} (${my.better === 'min' ? 'lower' : 'higher'} is better): ${int(V.pareto.length)} ${unit}.`;
+    if (V.undrawn > 0) s += ` ${int(V.undrawn)} lack a value on an axis and are not drawn.`;
     if (st.sel >= 0) {
       const i = st.sel;
       const stt = V.status[i] === 2 ? 'on the Pareto set' : V.status[i] === 1 ? 'meets the budget' : 'outside the budget';
-      s += ` Selected: #${i}, ${fmt(D.cols[st.x][i])} ${mx.unit}, ${fmt(D.cols[st.y][i])} ${my.unit}, ${stt}.`;
+      s += ` Selected: #${i}, ${fv(D.cols[st.x][i], mx.unit)}, ${fv(D.cols[st.y][i], my.unit)}, ${stt}.`;
     }
     clearTimeout(readoutTimer);
     readoutTimer = setTimeout(() => { readout.textContent = s; }, 250);
@@ -808,18 +838,17 @@
     $('dashX').value = st.x; $('dashY').value = st.y;
     $('dashDev').value = S.dev; $('dashDev2').value = S.dev2;
     updateBadge();
-    $('dashScatterTitle').textContent = S.d === 'hw' ? 'Accuracy and cost across 15,625 cells' : 'Accuracy and resources across LUT-network sweeps';
   }
   function updateBadge() {
-    const b = $('dashBadge');
-    if (S.d === 'hw') {
-      const k = devByKey[S.dev].kind;
-      b.textContent = k; b.className = 'dash-kind' + (k === 'estimated' ? ' is-est' : '');
-      b.title = k === 'estimated' ? 'Estimated by a simulator or HLS model, not measured on hardware.' : 'Measured on the physical device.';
-    } else {
-      b.textContent = 'model-computed'; b.className = 'dash-kind is-est';
-      b.title = 'Resource metrics come from the training script packing model, not FPGA synthesis.';
-    }
+    const bd = $('dashBadge'), D = ds(), st = cur();
+    const kx = D.byKey[st.x].kind, ky = D.byKey[st.y].kind;
+    const isEst = (k) => k === 'estimated' || k === 'model-computed';
+    bd.textContent = kx === ky ? kx : `x: ${kx}, y: ${ky}`;
+    bd.className = 'dash-kind' + (isEst(kx) || isEst(ky) ? ' is-est' : '');
+    const why = (k) => (k === 'estimated' ? 'estimated by a simulator or HLS model, not measured on hardware'
+      : k === 'model-computed' ? 'computed by the training script packing model, not FPGA synthesis'
+        : k === 'measured' ? 'measured on the physical device' : k === 'trained' ? 'from a training run' : 'computed from the architecture');
+    bd.title = kx === ky ? `Both axes: ${why(kx)}.` : `X axis: ${why(kx)}. Y axis: ${why(ky)}.`;
   }
 
   /* ---------- actions ---------- */
@@ -844,7 +873,7 @@
   function refresh() {
     const t0 = performance.now();
     compute();
-    renderMain(); renderMini(); renderRows(); renderDetail(); renderReadout();
+    updateBadge(); renderMain(); renderMini(); renderRows(); renderDetail(); renderReadout();
     window.DASH_PERF = {computeMs: +V.ms.toFixed(1), totalMs: +(performance.now() - t0).toFixed(1)};
     if (userTouched) { clearTimeout(saveTimer); saveTimer = setTimeout(saveHash, 200); }
   }
@@ -877,8 +906,10 @@
     if (p.get('dev2') && devByKey[p.get('dev2')]) S.dev2 = p.get('dev2');
     if (S.dev2 === S.dev) S.dev2 = hwDs.devices.find((x) => x.key !== S.dev).key;
     if (p.get('hide') !== null) S.hide = p.get('hide') !== '0';
-    if (D.byKey[p.get('x')]) st.x = p.get('x');
-    if (D.byKey[p.get('y')]) st.y = p.get('y');
+    const hx = p.get('x'), hy = p.get('y');
+    if (hx !== null && D.byKey[hx]) st.x = hx;
+    else if (d === 'hw' && p.get('dev') && devByKey[p.get('dev')]) st.x = devByKey[S.dev].latency;
+    if (hy !== null && D.byKey[hy]) st.y = hy;
     for (const part of (p.get('c') || '').split(',')) {
       const m = /^([a-z0-9_]+):(\d+)-(\d+)$/.exec(part);
       if (!m || !D.byKey[m[1]]) continue;
@@ -886,7 +917,7 @@
       if (a <= b) st.c[m[1]] = [a, b];
     }
     const s = p.get('s');
-    if (s !== null && /^\d+$/.test(s) && +s < D.n) st.sel = +s;
+    if (s !== null && /^\d+$/.test(s) && +s < D.n && !(d === 'hw' && S.hide && !HW.connected[+s])) st.sel = +s;
     return true;
   }
 
@@ -904,17 +935,23 @@
     const l = e.target.closest('.dash-link');
     if (l) select(+l.dataset.idx);
   });
+  function followDevice(prev) {
+    const pd = devByKey[prev];
+    if (pd && (store.hw.x === pd.latency || store.hw.x === pd.energy)) store.hw.x = devByKey[S.dev].latency;
+  }
   $('dashDev').addEventListener('change', (e) => {
+    const prev = S.dev;
     S.dev = e.target.value;
     if (S.dev2 === S.dev) S.dev2 = hwDs.devices.find((x) => x.key !== S.dev).key;
-    store.hw.x = devByKey[S.dev].latency;
+    followDevice(prev);
     syncControls(); schedule();
   });
   $('dashDev2').addEventListener('change', (e) => {
     S.dev2 = e.target.value;
     if (S.dev2 === S.dev) {
+      const prev = S.dev;
       S.dev = hwDs.devices.find((x) => x.key !== S.dev2).key;
-      store.hw.x = devByKey[S.dev].latency;
+      followDevice(prev);
     }
     syncControls(); schedule();
   });
