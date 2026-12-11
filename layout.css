@@ -101,3 +101,13 @@ p{max-width:var(--measure)}
 .work-heading .lede{max-width:60ch}
 @media(min-width:901px){.part>.artifact{margin-left:calc((100% - 48px)/2.55 + 48px)}.part>.artifact figcaption{margin-left:0}}
 .home-introduction .lede{max-width:none;width:min(100%,40rem);text-wrap:balance}
+/* Size pass: smaller PE grid, lock diagram in the copy column, three-column home grid */
+.part .trace-work{grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px}
+.part .trace-work .pe-grid{gap:6px}
+.part .trace-work .pe strong{font-size:1.25rem}
+@media(min-width:901px){#lockFig{margin-left:calc((100% - 48px)/2.55 + 48px)}#lockFig figcaption{margin-left:0}}
+.home-page .work-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 32px}
+.home-page .work-gallery .work-item h3{font-size:1.3rem}
+.home-page .work-gallery .work-item p{font-size:.95rem}
+@media(max-width:900px){.home-page .work-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.part .trace-work{grid-template-columns:1fr}.part .trace-work .pe-grid{max-width:380px}}
+@media(max-width:620px){.home-page .work-gallery{grid-template-columns:1fr}}
