@@ -4,7 +4,7 @@
 <div>
 <p class="work-type">Explore</p>
 <h2>Skill map</h2>
-<p>Each skill links to the project or course lab where I used it. Open points were only studied.</p>
+<p>Skills, and the projects that used them.</p>
 </div>
 </a>
 <section class="work-list" id="projects" aria-labelledby="research-title">
@@ -12,10 +12,10 @@
 <a class="work-card featured" href="project-lut.html">
 <img src="assets/thumb-lut.png" alt="CIFAR-10 accuracy against estimated pin reduction, with and without packing" loading="lazy">
 <div>
-<p class="work-type">UROP1100, HKUST, supervised by Prof. Wei Zhang</p>
+<p class="work-type">UROP1100 · Prof. Wei Zhang</p>
 <h3>LUT neural networks</h3>
 <p>Can FPGA lookup tables replace multipliers in a neural network, and what does shrinking them cost?</p>
-<p class="work-result">A threshold-tie fix made pruning hit its target (682 to 691). On RadioML, pruning first ended at 40% test accuracy against 29% without pruning, in one pair of runs.</p>
+<p class="work-result">Pruning fix: 682 → 691. RadioML: 40% with pruning first, 29% without (one pair of runs).</p>
 <p class="work-tools">Python · PyTorch · pandas</p>
 </div>
 </a>
@@ -24,7 +24,7 @@
 <div>
 <p class="work-type">UROP1000</p>
 <h3>First steps in digital IC design</h3>
-<p>A clocked adder and a digital-lock state machine in Verilog, and the flow from RTL to chip layout.</p>
+<p>Clocked RTL design and the flow from RTL to chip layout.</p>
 <p class="work-tools">Verilog · Tiny Tapeout</p>
 </div>
 </a>
@@ -35,7 +35,7 @@
 <p class="work-type">RTL implementation</p>
 <h3>Inside a systolic array</h3>
 <p>How a grid of multiply&#8211;accumulate cells computes a matrix product.</p>
-<p class="work-result">The saved trace shows 13 cycles per 4 &#215; 4 product, against a 12-cycle baseline of 3N.</p>
+<p class="work-result">13 cycles per product; 3N baseline is 12.</p>
 <p class="work-tools">Verilog · Icarus Verilog · Python</p>
 </a>
 <a class="work-card" href="project-pipeline.html">
@@ -43,7 +43,7 @@
 <p class="work-type">Controlled comparison</p>
 <h3>LUT vs MAC</h3>
 <p>What happens to latency if only the scoring stage switches from lookup to multiply&#8211;accumulate?</p>
-<p class="work-result">LUT 4 cycles, MAC 5, in all 18 runs with the same inputs and control.</p>
+<p class="work-result">LUT 4 cycles, MAC 5, in all 18 runs.</p>
 <p class="work-tools">Verilog · Icarus Verilog</p>
 </a>
 <a class="work-card" href="project-tool.html">
@@ -51,7 +51,7 @@
 <p class="work-type">Interactive tool</p>
 <h3>Choosing within constraints</h3>
 <p>Which network designs fit a hardware budget, and is the best one on one device still the best on another?</p>
-<p class="work-result">15,625 network cells on six devices; the browser results match a tested Python engine.</p>
+<p class="work-result">15,625 cells on six devices.</p>
 <p class="work-tools">JavaScript · Python · HW-NAS-Bench</p>
 </a>
 </div>
