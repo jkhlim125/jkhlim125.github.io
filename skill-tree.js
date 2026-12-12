@@ -124,6 +124,14 @@ window.SkillTree = function (svg, opts = {}) {
         n.text.setAttribute('y', side === 'middle' ? (s > 0 ? r + 14 / k : -r - 10 / k) : 0);
         return;
       }
+      // Small view (Home): topic names sit level, just outside the ring of skills, like labels around a dial.
+      if (n.kind === 'topic' && opts.topicsOutside) {
+        const c = Math.cos(rad(n.angle)), sn = Math.sin(rad(n.angle)), out = R.leaf + 16 / k;
+        n.tag.setAttribute('transform', `translate(${c * out} ${sn * out})`);
+        n.text.setAttribute('text-anchor', Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end');
+        n.text.setAttribute('x', 0); n.text.setAttribute('y', Math.abs(c) < .3 ? (sn > 0 ? 8 / k : -4 / k) : 0);
+        return;
+      }
       // Topic and skill names run along their spoke, flipped on the left so they read left to right.
       const left = Math.cos(rad(n.angle)) < 0;
       n.tag.setAttribute('transform', `translate(${n.x} ${n.y}) rotate(${left ? n.angle + 180 : n.angle})`);

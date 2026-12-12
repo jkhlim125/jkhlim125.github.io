@@ -5,7 +5,7 @@
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'band-graph'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', band.alt);
   band.replaceWith(svg);
-  const G = window.SkillTree(svg, { interactive: false, pad: 10, maxFit: 1.1, skillLabels: false });
+  const G = window.SkillTree(svg, { interactive: false, pad: 8, maxFit: 1.1, skillLabels: false, topicsOutside: true });
   let current = null;
   svg.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
