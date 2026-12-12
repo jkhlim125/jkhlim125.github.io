@@ -117,6 +117,7 @@
     });
     status.textContent = id ? `${id === pinned && !preview && !focused ? 'Selected' : 'Tracing'}: ${byId.get(id).title}` : 'All skills';
     renderDetail(pinned);
+    syncIndex(id, active);
   }
   function toggle(id) {
     pinned = pinned === id ? null : id; preview = null; focused = null; render();
@@ -201,5 +202,69 @@
   const legacy = { compression: 'lut-nn', signals: 'rf', radioml: 'rf', cifar: 'lut-nn', models: 'ml', digital: 'hardware', evidence: 'diagnosis', 'model-diagnosis': 'diagnosis', 'rtl-checks': 'verification', 'cycle-trace': 'trace-export', 'systolic-dataflow': 'systolic-array', 'ic-workflow': 'ic-circuits', 'design-decisions': 'design-space', 'weight-sensitivity': 'weight-sweep', classification: 'training' };
   const query = new URLSearchParams(location.search).get('topic'), requested = legacy[query] || query;
   if (byId.has(requested)) pinned = requested;
+
+  // ---------- index, search and area filters ----------
+  const tree = document.querySelector('#indexTree'), search = document.querySelector('#skillSearch'), filters = document.querySelector('#areaFilters');
+  const indexItems = new Map();
+  function indexButton(n, count) {
+    const b = el('button', `index-item index-${n.kind}${n.evidence ? ' evidence-' + n.evidence : ''}`);
+    b.type = 'button'; b.style.setProperty('--branch', n.color); b.dataset.node = n.id;
+    if (n.kind === 'skill') b.append(el('span', 'node-dot'));
+    b.append(el('span', 'index-label', n.title));
+    if (count !== undefined) b.append(el('span', 'index-count', String(count)));
+    b.addEventListener('click', () => { toggle(n.id); if (pinned) centerOn(n); });
+    b.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { preview = n.id; render(); } });
+    b.addEventListener('pointerleave', () => { preview = null; render(); });
+    indexItems.set(n.id, b);
+    return b;
+  }
+  nodes.filter(n => n.kind === 'area').forEach(area => {
+    const group = el('div', 'index-group');
+    group.append(indexButton(area, skillsUnder(area.id).length));
+    const list = el('ul');
+    childrenOf(area.id).forEach(child => {
+      const li = el('li');
+      if (child.kind === 'topic') {
+        li.append(indexButton(child, skillsUnder(child.id).length));
+        const sub = el('ul');
+        childrenOf(child.id).forEach(s => { const sl = el('li'); sl.append(indexButton(s)); sub.append(sl); });
+        li.append(sub);
+      } else li.append(indexButton(child));
+      list.append(li);
+    });
+    group.append(list); tree.append(group);
+    const chip = el('button', 'area-chip', area.title); chip.type = 'button'; chip.dataset.node = area.id; chip.style.setProperty('--branch', area.color);
+    chip.addEventListener('click', () => toggle(area.id));
+    filters.append(chip);
+  });
+  const allChip = el('button', 'area-chip', 'All'); allChip.type = 'button'; allChip.dataset.node = '';
+  allChip.addEventListener('click', clear); filters.prepend(allChip);
+
+  function centerOn(n) { viewport.scrollTo({ left: n.x * scale - viewport.clientWidth / 2, top: n.y * scale - viewport.clientHeight / 2, behavior: 'smooth' }); }
+  function syncIndex(id, active) {
+    indexItems.forEach((b, key) => {
+      b.classList.toggle('is-active', Boolean(id) && active.has(key));
+      b.setAttribute('aria-pressed', String(pinned === key));
+    });
+    filters.querySelectorAll('.area-chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.node ? pinned === c.dataset.node : !pinned)));
+  }
+
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    const hit = new Set();
+    if (q) nodes.forEach(n => { if (n.kind !== 'root' && [n.title, n.source || '', n.description || ''].join(' ').toLowerCase().includes(q)) { let c = n; while (c) { hit.add(c.id); c = byId.get(c.parent); } } });
+    stage.classList.toggle('is-searching', Boolean(q));
+    nodes.forEach(n => n.element.classList.toggle('is-match', hit.has(n.id)));
+    indexItems.forEach((b, key) => { b.closest('li, .index-group').hidden = Boolean(q) && !hit.has(key); });
+    const matched = nodes.filter(n => n.kind === 'skill' && hit.has(n.id)).length;
+    status.textContent = q ? `${matched} skill${matched === 1 ? '' : 's'} match “${search.value.trim()}”` : 'All skills';
+  });
+  search.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const first = nodes.find(n => n.kind === 'skill' && n.element.classList.contains('is-match'));
+    if (first) { pinned = null; toggle(first.id); centerOn(first); }
+  });
+  if (window.matchMedia('(max-width: 1099px)').matches) document.querySelector('#indexDetails').open = false;
+
   render(); fit();
 })();

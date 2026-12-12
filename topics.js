@@ -5,7 +5,7 @@ window.PORTFOLIO_TOPICS = {
     urop: { title: 'LUT neural networks', href: 'project-lut.html', image: 'assets/thumb-lut.png', alt: 'CIFAR-10 accuracy versus estimated input-pin reduction', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
     systolic: { title: 'Systolic array', href: 'project-systolic.html', image: 'assets/thumb-systolic.png', alt: 'Cycle trace of a 4 by 4 systolic array', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
     pipeline: { title: 'LUT vs MAC', href: 'project-pipeline.html', description: 'A controlled RTL comparison of LUT and MAC inference pipelines.' },
-    tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A decision tool for feasibility checks, Pareto reduction and recommendations. Its displayed example uses synthetic data.' },
+    tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A design-space dashboard for feasibility checks and Pareto fronts across devices. It runs on HW-NAS-Bench (15,625 cells, six devices), the UROP runs, or your own CSV.' },
     foundation: { title: 'Digital IC flow', href: 'project-ic.html', description: 'UROP1000 Verilog exercises and study of the Tiny Tapeout workflow.' }
   },
   branches: [
@@ -17,7 +17,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'lut-pipeline', title: 'LUT-CNN training pipeline', evidence: 'project', source: 'Analyzed the inherited PyTorch training and pruning pipeline.', scope: 'The framework existed before the project; this is analysis and extension, not a new framework.', projects: ['urop'] },
           { id: 'pairing', title: 'Similarity-based pairing', evidence: 'project', source: 'Analyzed and ran the existing pairing step of the pipeline.', projects: ['urop'] },
           { id: 'bib', title: 'BIB regularization', evidence: 'project', source: 'Analyzed and ran the existing regularizer across configurations.', projects: ['urop'] },
-          { id: 'sensitivity-pruning', title: 'Sensitivity pruning', evidence: 'project', source: 'Ran pruning across sparsity settings in 40+ training runs.', projects: ['urop'] },
+          { id: 'sensitivity-pruning', title: 'Sensitivity pruning', evidence: 'project', source: 'Ran pruning across sparsity settings in 40 logged training runs.', projects: ['urop'] },
           { id: 'pruning-fix', title: 'Pruning correctness fix', evidence: 'project', source: 'Fixed a threshold-tie bug so pruning met the exact target (682 → 691).', projects: ['urop'] },
           { id: 'packing', title: 'LUT packing', evidence: 'project', source: 'Compared packing settings against accuracy and estimated pin and slice reduction.', scope: 'Pin and slice figures are analytical estimates, not synthesis or board results.', projects: ['urop'] },
           { id: 'hardening', title: 'Hardening schedule', evidence: 'project', source: 'Separated conv-LUT hardening from activation hardening in the RadioML port.', projects: ['urop'] },
@@ -28,7 +28,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
           { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
           { id: 'ablation', title: 'Ablation design', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
-          { id: 'sweeps', title: 'Training sweeps', evidence: 'project', source: 'Ran 40+ training runs across sparsity and packing configurations.', projects: ['urop'] }
+          { id: 'sweeps', title: 'Training sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each.', projects: ['urop'] }
         ] },
         { id: 'diagnosis', title: 'Model diagnosis', description: 'Finding where and why a trained model fails.', children: [
           { id: 'confusion', title: 'Confusion analysis', evidence: 'project', source: 'Traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
@@ -106,15 +106,17 @@ window.PORTFOLIO_TOPICS = {
           { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures.', projects: ['urop'] },
           { id: 'seaborn', title: 'seaborn', evidence: 'project', source: 'UROP heatmaps.', projects: ['urop'] },
           { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts and systolic trace plots.', projects: ['tool', 'systolic'] },
-          { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Interface of the design-space tool.', projects: ['tool'] },
+          { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Local interface of the tested Python engine; the public version is a browser dashboard.', projects: ['tool'] },
           { id: 'git', title: 'Git', evidence: 'project', source: 'Every project is published as a Git repository.', projects: ['urop', 'systolic', 'pipeline', 'tool'] },
           { id: 'linux', title: 'Linux', evidence: 'project', source: 'UROP training ran on the lab’s Linux GPU server.', projects: ['urop'] }
         ] },
         { id: 'design-space', title: 'Design-space analysis', description: 'Choosing among design candidates under constraints.', children: [
-          { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'The displayed example uses synthetic data.', projects: ['tool'] },
-          { id: 'pareto-dominance', title: 'Pareto dominance', evidence: 'project', source: 'Computes the Pareto frontier and dominance strength.', scope: 'The displayed example uses synthetic data.', projects: ['tool'] },
-          { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'The displayed example uses synthetic data.', projects: ['tool'] },
-          { id: 'weight-sweep', title: 'Weight sensitivity sweep', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'The displayed example uses synthetic data.', projects: ['tool'] }
+          { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'Same results in the browser dashboard and the Python engine.', projects: ['tool'] },
+          { id: 'pareto-dominance', title: 'Pareto dominance', evidence: 'project', source: 'Computes the Pareto frontier and dominance strength.', scope: 'Checked against the Python engine on the full benchmark set.', projects: ['tool'] },
+          { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
+          { id: 'weight-sweep', title: 'Weight sensitivity sweep', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
+          { id: 'js-dashboard', title: 'Browser dashboard (JavaScript)', evidence: 'project', source: 'Feasibility, Pareto fronts and CSV parsing run in the browser, with no server.', projects: ['tool'] },
+          { id: 'benchmark-join', title: 'Benchmark data join', evidence: 'project', source: 'Joined HW-NAS-Bench device costs with NASLib accuracy for 15,625 cells.', projects: ['tool'] }
         ] },
         { id: 'cpp', title: 'C++', evidence: 'studied', source: 'COMP2011 course.' },
         { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'COMP1021 course.' },
