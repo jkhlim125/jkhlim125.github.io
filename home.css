@@ -41,7 +41,8 @@
 .band-graph{width:100%;aspect-ratio:1.6;display:block}
 .band-graph .g-node{cursor:inherit}
 .explore-band{position:relative}
-/* Second research card: same size as the first, image on the other side. */
-.work-card.featured.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);margin-top:44px;padding-top:44px;border-top:1px solid var(--line)}
-.work-card.featured.flip img{order:2}
-@media(max-width:900px){.work-card.featured.flip{grid-template-columns:1fr;gap:20px}.work-card.featured.flip img{order:0}}
+/* UROP1000: smaller than the main research card, larger than a thumbnail. */
+.work-card.compact.medium{grid-template-columns:340px minmax(0,1fr);gap:36px;margin-top:44px;padding-top:40px}
+.work-card.compact.medium img{aspect-ratio:16/10}
+.work-card.compact.medium h3{font-size:1.4rem}
+@media(max-width:900px){.work-card.compact.medium{grid-template-columns:1fr;gap:20px}}

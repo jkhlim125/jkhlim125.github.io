@@ -5,7 +5,7 @@
   const detail = document.querySelector('#atlasDetail'), status = document.querySelector('#selectionStatus');
   let pinned = null, preview = null, zoom = 1;
   const G = window.SkillTree(document.querySelector('#graph'), {
-    interactive: true,
+    interactive: true, startZoom: 1.45,
     onHover: id => { preview = id; render(); },
     onClick: id => (id ? toggle(id) : clear()),
     onZoom: k => { zoom = k; document.querySelector('#zoomLabel').textContent = `${Math.round(k * 100)}%`; }
@@ -114,7 +114,7 @@
   }
   // Index toggle: hides the column and gives the graph the room.
   const layout = document.querySelector('.explore-layout'), indexToggle = document.querySelector('#indexToggle');
-  const setIndex = open => { layout.classList.toggle('index-closed', !open); indexToggle.setAttribute('aria-expanded', String(open)); indexToggle.textContent = open ? 'Hide index' : 'Show index'; requestAnimationFrame(() => G.fit()); };
+  const setIndex = open => { layout.classList.toggle('index-closed', !open); indexToggle.setAttribute('aria-expanded', String(open)); indexToggle.textContent = open ? 'Hide index' : 'Show index'; requestAnimationFrame(() => G.reset()); };
   indexToggle.addEventListener('click', () => setIndex(layout.classList.contains('index-closed')));
   setIndex(true);
 

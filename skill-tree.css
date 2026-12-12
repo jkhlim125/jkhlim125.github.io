@@ -10,10 +10,10 @@
 .g-node circle{fill:var(--c);stroke:#fff;stroke-width:calc(1.5px / var(--k,1));transition:stroke .2s,stroke-width .2s}
 .g-node.ev-studied circle{fill:#fff;stroke:var(--c);stroke-width:calc(1.8px / var(--k,1))}
 .g-root circle{fill:var(--ink)}
-.g-node text{font-size:calc(11.5px / var(--k,1));fill:#3d4651;paint-order:stroke;stroke:#fbfcfd;stroke-width:calc(3.5px / var(--k,1));stroke-linejoin:round;pointer-events:none;transition:opacity .2s,fill .2s}
+.g-node text{font-size:calc(12.5px / var(--k,1));fill:#3d4651;paint-order:stroke;stroke:#fbfcfd;stroke-width:calc(3.5px / var(--k,1));stroke-linejoin:round;pointer-events:none;transition:opacity .2s,fill .2s}
 .g-skill.ev-studied text{fill:#6b7580}
-.g-topic text{font-size:calc(12px / var(--k,1));font-weight:600;fill:var(--c)}
-.g-area text{font-size:calc(15px / var(--k,1));font-weight:700;fill:var(--c)}
+.g-topic text{font-size:calc(13.5px / var(--k,1));font-weight:600;fill:var(--c)}
+.g-area text{font-size:calc(17px / var(--k,1));font-weight:700;fill:var(--c)}
 .skill-tree.is-far .g-skill text{opacity:0}
 .skill-tree.is-tracing .g-node{opacity:.22}
 .skill-tree.is-tracing .g-node.is-active{opacity:1}
