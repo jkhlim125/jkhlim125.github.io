@@ -1,5 +1,5 @@
 /* Explore page around the skill tree: viewport, index, panel. Shares base styles with explore.css. */
-.graph-viewport{position:relative;height:min(78vh,860px);min-height:560px;background:#fbfcfd;overflow:hidden}
+.graph-viewport{position:relative;height:min(78vh,860px);min-height:560px;background:#ffffff;overflow:hidden}
 #graph{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 
 
@@ -39,7 +39,7 @@
 .fold-row>.index-item,.fold-row>.index-heading{flex:1;min-width:0}
 .fold-row>.index-heading{margin:0}
 .fold-caret{all:unset;box-sizing:border-box;flex:none;width:20px;height:24px;display:grid;place-items:center;cursor:pointer;border-radius:4px}
-.fold-caret:hover{background:#eef1f5}
+.fold-caret:hover{background:#f3f3f3}
 .fold-caret:focus-visible{outline:2px solid var(--blue)}
 .fold-caret span{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #6b7580;transition:transform .15s}
 .index-group.is-folded .fold-caret span{transform:rotate(-90deg)}

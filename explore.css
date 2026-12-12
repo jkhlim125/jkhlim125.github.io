@@ -33,16 +33,16 @@
 .atlas-node:hover,.atlas-node:focus-visible{z-index:3}
 .atlas-stage.is-tracing .atlas-edge{opacity:.08}.atlas-stage.is-tracing .atlas-edge.is-active{opacity:.95;stroke-width:2.7}
 .atlas-stage.is-tracing .atlas-node:not(.is-active) .node-dot{opacity:.23}.atlas-stage.is-tracing .atlas-node:not(.is-active):not(.node-root){color:#89929c}
-.atlas-node.is-active:not(.node-root){color:var(--branch)}.atlas-node.is-active .node-dot{box-shadow:0 0 0 5px #e7edf9}
+.atlas-node.is-active:not(.node-root){color:var(--branch)}.atlas-node.is-active .node-dot{box-shadow:0 0 0 5px #f1f1f1}
 .atlas-node[aria-pressed="true"] .node-dot{box-shadow:0 0 0 4px white,0 0 0 6px var(--branch)}
 .atlas-node:focus-visible{outline:2px solid var(--branch);outline-offset:3px}
-.node-topic.is-preview-label .node-label,.node-skill.is-preview-label .node-label{transform:translateY(-50%) rotate(var(--label-counter-rotation,0deg)) scale(var(--label-focus-scale,1.5));transform-origin:left center;background:var(--paper);padding:2px 4px;box-shadow:0 2px 10px #252a3022}
-.node-area.is-preview-label .node-label{transform:translate(-50%,-100%) scale(var(--label-focus-scale,1.5));transform-origin:center bottom;background:var(--paper);padding:3px 6px;box-shadow:0 2px 10px #252a3022}
+.node-topic.is-preview-label .node-label,.node-skill.is-preview-label .node-label{transform:translateY(-50%) rotate(var(--label-counter-rotation,0deg)) scale(var(--label-focus-scale,1.5));transform-origin:left center;background:var(--paper);padding:2px 4px;box-shadow:0 2px 10px #27272722}
+.node-area.is-preview-label .node-label{transform:translate(-50%,-100%) scale(var(--label-focus-scale,1.5));transform-origin:center bottom;background:var(--paper);padding:3px 6px;box-shadow:0 2px 10px #27272722}
 .node-topic.label-left.is-preview-label .node-label,.node-skill.label-left.is-preview-label .node-label{transform-origin:right center}
 .atlas-node.is-preview-label{z-index:4}
 .atlas-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid var(--line);padding:12px 20px;color:var(--muted);font-size:.88rem;line-height:1.35}
 .atlas-bottom p{margin:0}.selection-status{color:var(--ink);font-weight:600}
-.atlas-detail{position:absolute;top:74px;right:16px;width:min(370px,calc(100% - 32px));max-height:calc(min(84vh,1000px) - 24px);overflow:auto;padding:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px #252a302e;z-index:5}
+.atlas-detail{position:absolute;top:74px;right:16px;width:min(370px,calc(100% - 32px));max-height:calc(min(84vh,1000px) - 24px);overflow:auto;padding:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px #2727272e;z-index:5}
 .atlas-detail[hidden]{display:none}#closeDetail{display:block;margin:0 0 12px auto}
 .atlas-detail h2{font-size:1.75rem;margin-bottom:14px}.atlas-detail h3{font-size:1.1rem;margin:26px 0 8px}
 .atlas-detail p{font-size:.95rem;line-height:1.55}.atlas-detail .detail-copy,.atlas-detail .scope-note{color:var(--muted)}.atlas-detail .work-modes{color:var(--blue);margin-top:15px}
@@ -56,13 +56,13 @@
 .node-skill.depth-2 .node-dot{width:10px;height:10px}
 .evidence-studied .node-dot{background:var(--paper);box-shadow:inset 0 0 0 2px var(--branch)}
 .evidence-studied .node-label{color:#5f6871}
-.atlas-stage.is-tracing .evidence-studied.is-active .node-dot{box-shadow:inset 0 0 0 2px var(--branch),0 0 0 5px #e7edf9}
+.atlas-stage.is-tracing .evidence-studied.is-active .node-dot{box-shadow:inset 0 0 0 2px var(--branch),0 0 0 5px #f1f1f1}
 .node-topic .node-label{white-space:nowrap;max-width:none}
 .map-legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#6b7580;margin-left:10px}.legend-dot:first-child{margin-left:0}
 .legend-dot.is-open{background:transparent;box-shadow:inset 0 0 0 2px #6b7580}
 #mapCount{margin-left:12px}
-.evidence-tag{display:inline-block;margin:0 0 10px;padding:2px 8px;border-radius:3px;font-size:.82rem!important;font-weight:600;color:var(--ink);background:#eef1f4}
+.evidence-tag{display:inline-block;margin:0 0 10px;padding:2px 8px;border-radius:3px;font-size:.82rem!important;font-weight:600;color:var(--ink);background:#f3f3f3}
 .evidence-tag.evidence-studied{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 .node-label{text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 4px var(--paper),0 0 6px var(--paper)}
 .node-root .node-label{text-shadow:none}

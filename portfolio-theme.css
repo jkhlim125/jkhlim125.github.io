@@ -1,0 +1,31 @@
+/* Shared colour and typography: neutral surfaces, colour for evidence and state. */
+:root{--ink:#272727;--muted:#666;--line:#ddd;--canvas:#f3f3f3;--blue:#007f75;--accent:#a04d78}
+body{background:#fff;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+h1,h2,h3,.home-introduction h1,.work-heading h1{font-family:inherit;letter-spacing:-.035em}
+.home-introduction h1{font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.context,.work-type,.index-heading,.index-title{letter-spacing:0;text-transform:none}
+.work-card,.work-card img{transition:none}
+.work-card:hover,.work-card:focus-visible{transform:none}
+.work-card:hover img,.work-card:focus-visible img{box-shadow:none;border-color:#999}
+.work-card .work-result{border-left-color:#b8b8b8}
+.work-card:hover .work-result{border-left-color:var(--blue)}
+.skill-tree,.skill-tree text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.g-node text{fill:#444;stroke:#fff;font-weight:400}
+.g-topic text{fill:#333;font-weight:600}
+.g-area text{fill:#272727;font-weight:600}
+.g-skill.ev-studied text{fill:#737373}
+.g-edge{stroke:#b7b7b7;stroke-opacity:.65}
+.g-edge.to-topic{stroke:#aaa;stroke-opacity:.8}
+.g-edge.to-area{stroke:#8c8c8c}
+.g-node.ev-studied circle{fill:#fff;stroke:var(--c);stroke-width:calc(1.8px / var(--k,1))}
+.skill-tree.is-tracing .g-edge.is-active{stroke:var(--c);stroke-opacity:1}
+.skill-tree.is-tracing .g-node.is-active text{fill:#272727}
+.index-area{color:var(--ink)!important;font-family:inherit;font-weight:600}
+.index-area::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--branch);flex:none}
+.graph-viewport,.atlas,.fig-panel,.dash-plot{background:#fff}
+.graph-tip,.fig-tip{box-shadow:none;border-color:#ccc;border-radius:3px}
+.dash.fig-panel{--accent:#a04d78;--front:#00594f;--grid:#eee}
+.sw-sel{border-color:#a04d78}.sw-no{background:#b8b8b8}
+.fig-panel{border-color:#ddd}
+.concept-part.is-dim{opacity:.3}

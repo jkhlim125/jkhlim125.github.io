@@ -10,9 +10,9 @@ window.SkillTree = function (svg, opts = {}) {
   // ---------- data ----------
   const nodes = [], byId = new Map();
   const add = n => { nodes.push(n); byId.set(n.id, n); return n; };
-  const root = add({ id: 'root', title: 'Skills', kind: 'root', color: '#252a30', depth: 0 });
-  Object.entries(projects).forEach(([key, p]) => add({ ...p, id: 'p:' + key, key, kind: 'project', label: PROJECT_LABEL[key] || p.title, color: '#252a30' }));
-  Object.entries(sources).forEach(([key, src]) => add({ ...src, id: 's:' + key, key, kind: src.kind === 'course' ? 'course' : 'project', sourceKind: src.kind, label: src.title, color: src.kind === 'course' ? '#6b7580' : '#252a30' }));
+  const root = add({ id: 'root', title: 'Skills', kind: 'root', color: '#272727', depth: 0 });
+  Object.entries(projects).forEach(([key, p]) => add({ ...p, id: 'p:' + key, key, kind: 'project', label: PROJECT_LABEL[key] || p.title, color: '#272727' }));
+  Object.entries(sources).forEach(([key, src]) => add({ ...src, id: 's:' + key, key, kind: src.kind === 'course' ? 'course' : 'project', sourceKind: src.kind, label: src.title, color: src.kind === 'course' ? '#6b7580' : '#272727' }));
   const leaves = [];
   branches.forEach(b => {
     add({ id: b.id, title: b.title, description: b.description, kind: 'area', color: b.color, parent: 'root', depth: 1 });

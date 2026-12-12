@@ -2,7 +2,7 @@
    Layout is driven by container queries on the panel itself, so it behaves the same full-width and inside
    a content column: three columns from 1100px, two from 900px, one column below that. Spacing steps: 4 8 16 24 32. */
 .dash [hidden]{display:none!important}
-.dash.fig-panel{--accent:#b0602a;--grid:#e7eaef;--front:#16327f;container:dash/inline-size;padding:24px;font-size:14px;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums}
+.dash.fig-panel{--accent:#a04d78;--grid:#eeeeee;--front:#00594f;container:dash/inline-size;padding:24px;font-size:14px;line-height:1.45;color:var(--ink);font-variant-numeric:tabular-nums}
 .dash p{max-width:none;margin:0;text-wrap:auto}
 .dash p+p{margin-top:0}
 .dash h3,.dash h4{margin:0;text-wrap:auto;letter-spacing:0}
@@ -131,7 +131,7 @@
 .sw-par,.sw-front{background:var(--front)}
 .sw-front{width:11px;height:11px}
 .sw-ok{background:var(--blue);opacity:.45}
-.sw-no{background:#b9c0c9}
+.sw-no{background:#b8b8b8}
 .sw-grey{background:#a4adb9}
 .sw-pale{background:#dde1e6}
 .sw-sel{background:none;border:2px solid var(--accent);width:11px;height:11px}
@@ -187,12 +187,12 @@
 }
 
 /* Your CSV tab (standalone page only) */
-.dash-err{margin:0 0 16px!important;padding:8px 16px;border:1px solid var(--accent);border-left-width:4px;background:#fdf6f1;color:var(--ink);font-size:13px;line-height:1.5}
+.dash-err{margin:0 0 16px!important;padding:8px 16px;border:1px solid var(--accent);border-left-width:4px;background:#f6f6f6;color:var(--ink);font-size:13px;line-height:1.5}
 .dash-seterr{margin:16px 0 0!important}
 .dash-embedlink{margin-top:24px!important}
 .dash-embedlink a{color:var(--blue);text-underline-offset:3px}
 .dash-up{max-width:880px;margin:0 0 24px}
-.dash-upbox,.dash-setup{border:1px dashed var(--faint,#b9c0c9);padding:24px;background:#fff}
+.dash-upbox,.dash-setup{border:1px dashed var(--faint,#b8b8b8);padding:24px;background:#fff}
 .dash-up h4{font-size:15px;font-weight:600;margin-bottom:8px}
 .dash-up h4:focus{outline:none}
 .dash-up h4:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

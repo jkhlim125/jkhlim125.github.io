@@ -93,7 +93,7 @@
     for (let i = 0; i < 4; i++) {
       for (let k = 0; k < 2; k++) {
         const x = x0 - 50 - (k + i) * 30, y = y0 + i * (s + gap) + s / 2;
-        el('rect', {x, y: y - 11, width: 24, height: 22, rx: 3, fill: '#e3e9f7', stroke: C.blue}, ga);
+        el('rect', {x, y: y - 11, width: 24, height: 22, rx: 3, fill: '#fff', stroke: C.muted}, ga);
         text(ga, x + 12, y + 4, `a${i}${k}`, {'text-anchor': 'middle', class: 'fig-tick', fill: C.ink});
       }
       line(ga, x0 - 18, y0 + i * (s + gap) + s / 2, x0 - 4, y0 + i * (s + gap) + s / 2, {stroke: C.muted, 'marker-end': ah});
@@ -104,7 +104,7 @@
     for (let j = 0; j < 4; j++) {
       for (let k = 0; k < 2; k++) {
         const x = x0 + j * (s + gap) + s / 2, y = y0 - 38 - (k + j) * 24;
-        el('rect', {x: x - 13, y, width: 26, height: 20, rx: 3, fill: '#f6eadf', stroke: C.accent}, gb);
+        el('rect', {x: x - 13, y, width: 26, height: 20, rx: 3, fill: '#fff', stroke: C.muted}, gb);
         text(gb, x, y + 14, `b${k}${j}`, {'text-anchor': 'middle', class: 'fig-tick', fill: C.ink});
       }
       line(gb, x0 + j * (s + gap) + s / 2, y0 - 12, x0 + j * (s + gap) + s / 2, y0 - 2, {stroke: C.muted, 'marker-end': ah});
@@ -126,14 +126,14 @@
     if (!d) return;
     const {svg, part} = d;
     const reg = (g, x, y, label, accent) => {
-      el('rect', {x, y, width: 12, height: 44, fill: accent ? C.accent : C.ink, rx: 1}, g);
+      el('rect', {x, y, width: 12, height: 44, fill: accent ? C.blue : C.ink, rx: 1}, g);
       if (label) text(g, x + 6, y + 60, label, {'text-anchor': 'middle', class: 'fig-tick'});
     };
     const comb = (g, x, y, w, label, color) => {
       el('rect', {x, y, width: w, height: 44, rx: 6, fill: '#fff', stroke: color, 'stroke-width': 1.4}, g);
       text(g, x + w / 2, y + 27, label, {'text-anchor': 'middle', class: 'fig-legend'});
     };
-    const rows = [{name: 'LUT', y: 34, color: C.blue}, {name: 'MAC', y: 130, color: C.accent}];
+    const rows = [{name: 'LUT', y: 34, color: C.ink}, {name: 'MAC', y: 130, color: C.ink}];
     rows.forEach((r) => {
       text(svg, 0, r.y + 27, r.name, {class: 'fig-legend', 'font-weight': 600, fill: r.color});
       line(svg, 44, r.y + 22, 600, r.y + 22, {stroke: C.line});
@@ -145,7 +145,7 @@
       } else {
         g = part(el('g', {}, svg), 'MAC scoring: the neuron registers its products first, then accumulates them. That product register is the one extra pipeline stage; the valid flag is delayed to match.');
         comb(g, 190, r.y, 64, 'multiply', r.color); reg(g, 259, r.y, '', true); comb(g, 276, r.y, 64, 'add', r.color);
-        text(g, 265, r.y - 8, 'extra register', {'text-anchor': 'middle', class: 'fig-legend', fill: C.accent, 'font-weight': 600});
+        text(g, 265, r.y - 8, 'extra register', {'text-anchor': 'middle', class: 'fig-legend', fill: C.blue, 'font-weight': 600});
       }
       g = part(el('g', {}, svg), 'Shared: the score register, aggregation with argmax, and the output register are identical in both designs.');
       reg(g, 348, r.y); comb(g, 368, r.y, 120, 'aggregate · argmax', C.ink); reg(g, 496, r.y);
@@ -229,7 +229,7 @@
         el('path', {d: `M${x + 26},${y + 36}v8h44v22h22`, fill: 'none', stroke: C.blue, 'stroke-width': 2}, g);
         el('path', {d: `M${x + 48},${y + 58}v-14h22`, fill: 'none', stroke: C.accent, 'stroke-width': 2}, g);
       } else {
-        [[0, '#c9d6f2'], [8, '#e9d3bf'], [16, '#d5dae1']].forEach(([o, f]) => el('rect', {x: x + 24 + o, y: y + 24 + o, width: 56, height: 44, fill: f, stroke: C.muted, opacity: 0.9}, g));
+        [[0, '#e3e3e3'], [8, '#e3e3e3'], [16, '#dddddd']].forEach(([o, f]) => el('rect', {x: x + 24 + o, y: y + 24 + o, width: 56, height: 44, fill: f, stroke: C.muted, opacity: 0.9}, g));
       }
       el('circle', {cx: x + 16, cy: y + 124 + 22, r: 6, fill: st.done ? C.blue : '#fff', stroke: C.blue, 'stroke-width': 2}, g);
       text(g, x + 28, y + 124 + 26, st.name, {class: 'fig-legend', 'font-weight': st.done ? 600 : 400});

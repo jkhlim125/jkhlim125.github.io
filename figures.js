@@ -1,7 +1,7 @@
 // Interactive project figures. Each block runs only when its container is on the page.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const C = {ink: '#252a30', muted: '#56616d', line: '#d5dae1', grid: '#e7eaef', blue: '#244fbe', accent: '#b0602a', canvas: '#eef1f5', faint: '#b9c0c9'};
+  const C = {ink: '#272727', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#007f75', accent: '#a04d78', canvas: '#f3f3f3', faint: '#b8b8b8'};
 
   function el(tag, attrs = {}, parent) {
     const node = document.createElementNS(NS, tag);
@@ -85,7 +85,7 @@
     const tip = tooltip(plot);
     let metric = 'pin';
     const ratios = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
-    const shade = (pr) => ['#9db4e6', '#7f9ddd', '#5f83d2', '#4169c6', '#2c55b8', '#1d3f94'][ratios.indexOf(pr)] || C.blue;
+    const shade = (pr) => ['#70afa6', '#579b91', '#3e877d', '#267267', '#105e54', '#00483f'][ratios.indexOf(pr)] || C.blue;
     const label = {pin: 'Estimated pin reduction (%)', slice: 'Estimated slice reduction (%)'};
 
     function bestAtLeast(set, target) {
@@ -314,7 +314,7 @@
       const lutL = latency('out_valid_lut', s0), macL = latency('out_valid_mac', s0);
       rowsDef.forEach((r, j) => {
         const y0 = m.t + j * rowH, hi = y0 + 6, lo = y0 + rowH - 8;
-        const color = r.group === 'MAC' ? C.accent : r.group === 'LUT' ? C.blue : C.ink;
+        const color = C.muted;
         if (j === 0 || rowsDef[j - 1].group !== r.group) {
           if (j) el('line', {x1: 0, x2: w - m.r, y1: y0 - 2, y2: y0 - 2, stroke: C.line}, svg);
           text(svg, 0, y0 + 16, r.group, {class: 'fig-legend', fill: color, 'font-weight': 600});
@@ -326,7 +326,7 @@
           const v = S[r.key][s0 + k] === 1;
           const yy = v ? hi : lo;
           d += `${k === -PRE ? 'M' : 'L'}${cx(k).toFixed(1)},${yy}L${(cx(k) + cw).toFixed(1)},${yy}`;
-          if (v) el('rect', {x: cx(k), y: hi, width: cw, height: lo - hi, fill: color, opacity: k === step ? 0.32 : 0.12}, svg);
+          if (v) el('rect', {x: cx(k), y: hi, width: cw, height: lo - hi, fill: k === step ? C.blue : C.faint, opacity: k === step ? 0.75 : 0.15}, svg);
         }
         el('path', {d, fill: 'none', stroke: color, 'stroke-width': 1.6}, svg);
         if (r.key === 'out_valid_lut' || r.key === 'out_valid_mac') {
@@ -462,7 +462,7 @@
         ['a', 'b', 'c'].forEach((k, j) => {
           const y0 = m.t + 42 * (j + 1);
           const changed = i > 0 && hist[i - 1][k] !== s[k];
-          el('rect', {x: x0 + 1, y: y0, width: cw - 2, height: 24, fill: k === 'c' ? (changed ? C.blue : '#e3e9f7') : C.canvas, rx: 2}, svg);
+          el('rect', {x: x0 + 1, y: y0, width: cw - 2, height: 24, fill: k === 'c' ? (changed ? C.blue : '#f0f0f0') : C.canvas, rx: 2}, svg);
           text(svg, x0 + cw / 2, y0 + 16, String(s[k]), {'text-anchor': 'middle', class: 'fig-tick', fill: k === 'c' && changed ? '#fff' : C.ink});
         });
       });

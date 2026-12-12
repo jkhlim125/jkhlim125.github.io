@@ -32,9 +32,9 @@
 /* Hover: card lifts, result line deepens, and a small map lights the project's skills. */
 .work-card{transition:transform .22s ease}
 .work-card img{transition:border-color .22s,box-shadow .22s}
-.work-card .work-result{border-left-color:#a9b9e3;transition:border-color .22s}
+.work-card .work-result{border-left-color:#c3c3c3;transition:border-color .22s}
 .work-card:hover,.work-card:focus-visible{transform:translateY(-3px)}
-.work-card:hover img,.work-card:focus-visible img{border-color:#b9c2ce;box-shadow:0 10px 24px #252a3014}
+.work-card:hover img,.work-card:focus-visible img{border-color:#b9c2ce;box-shadow:0 10px 24px #27272714}
 .work-card:hover .work-result,.work-card:focus-visible .work-result{border-left-color:var(--blue)}
 @media (prefers-reduced-motion:reduce){.work-card,.work-card img{transition:none}.work-card:hover,.work-card:focus-visible{transform:none}}
 /* Skill graph in the top band. */
