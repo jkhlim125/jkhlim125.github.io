@@ -213,7 +213,7 @@ window.SkillTree = function (svg, opts = {}) {
 
   // First view: a step closer than the whole tree, centred, so names read at a comfortable size.
   // Fit shows the whole tree again.
-  function start() { fit(); if (opts.startZoom) { const k = view.k * opts.startZoom, r = svg.getBoundingClientRect(); view.x = r.width / 2 - (r.width / 2 - view.x) * k / view.k; view.y = r.height / 2 - (r.height / 2 - view.y) * k / view.k; view.k = k; apply(); } }
+  function start() { fit(); if (opts.startZoom || opts.startScale) { const k = opts.startScale || view.k * opts.startZoom, r = svg.getBoundingClientRect(); view.x = r.width / 2 - (r.width / 2 - view.x) * k / view.k; view.y = r.height / 2 - (r.height / 2 - view.y) * k / view.k; view.k = k; apply(); } }
   requestAnimationFrame(start);
   window.addEventListener('resize', () => { if (!touched) start(); });
   return { nodes, byId, skills, projectNodes, hub, hubsOf, skillsOf, showTip, highlight, mark, fit: () => { touched = false; fit(); }, reset: () => { touched = false; start(); }, zoomAt, centerOn, activeSet };

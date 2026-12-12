@@ -5,7 +5,7 @@
   const detail = document.querySelector('#atlasDetail'), status = document.querySelector('#selectionStatus');
   let pinned = null, preview = null, zoom = 1;
   const G = window.SkillTree(document.querySelector('#graph'), {
-    interactive: true, startZoom: 1.45,
+    interactive: true, startScale: .5, farBelow: .3,
     onHover: id => { preview = id; render(); },
     onClick: id => (id ? toggle(id) : clear()),
     onZoom: k => { zoom = k; document.querySelector('#zoomLabel').textContent = `${Math.round(k * 100)}%`; }
