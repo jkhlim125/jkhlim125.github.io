@@ -106,14 +106,13 @@
     });
     svg.append(make('circle', { cx: 0, cy: 0, r: 34, class: 'm-root' }));
     const list = document.createElement('ul'); list.className = 'card-map-list';
-    // Long lists collapse to topics with counts so they fit the figure.
+    // Long lists collapse to their topics so they fit the figure.
     const rows = used.length <= 14 ? used.map(l => [l.title, l.color]) : [...used.reduce((m, l) => {
       const t = byId.get(l.parent), k = t.kind === 'topic' ? t.title : l.title;
       m.set(k, { color: l.color, n: (m.get(k)?.n || 0) + 1 }); return m;
-    }, new Map())].map(([k, v]) => [v.n > 1 ? `${k} (${v.n})` : k, v.color]);
+    }, new Map())].map(([k, v]) => [k, v.color]);
     rows.forEach(([text, color]) => { const li = document.createElement('li'); li.textContent = text; li.style.setProperty('--c', color); list.append(li); });
-    const count = document.createElement('p'); count.className = 'card-map-count'; count.textContent = `${used.length} skills used`;
-    const side = document.createElement('div'); side.className = 'card-map-side'; side.append(count, list);
+    const side = document.createElement('div'); side.className = 'card-map-side'; side.append(list);
     return [svg, side];
   }
   document.querySelectorAll('.work-card').forEach(card => {

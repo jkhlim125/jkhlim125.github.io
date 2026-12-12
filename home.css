@@ -40,7 +40,6 @@
 .card-map{position:absolute;inset:0;display:flex;align-items:center;gap:4%;padding:4%;background:#fff;border:1px solid var(--line);opacity:0;transition:opacity .25s;pointer-events:none;overflow:hidden}
 .card-map svg{height:100%;aspect-ratio:1;flex:none;display:block}
 .card-map-side{min-width:0;flex:1;max-height:100%}
-.card-map-count{font-size:.8rem;color:var(--muted);margin:0 0 6px}
 .card-map-list{list-style:none;margin:0;padding:0;columns:2 150px;column-gap:14px;font-size:.78rem;line-height:1.35;color:var(--ink)}
 .card-map-list li{break-inside:avoid;padding-left:11px;position:relative}
 .card-map-list li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}
