@@ -54,7 +54,7 @@ window.SkillGraph = function (svg, opts = {}) {
         if (d2 > 640000) continue;
         const f = alpha / d2, fa = charge(b) * f, fb = charge(a) * f;
         a.vx += dx * fa * .5; a.vy += dy * fa * .5; b.vx -= dx * fb * .5; b.vy -= dy * fb * .5;
-        const big = k => k === 'project' || k === 'course', min = big(a.kind) && big(b.kind) ? 140 : big(a.kind) || big(b.kind) ? 60 : 42;
+        const big = k => k === 'project' || k === 'course', min = big(a.kind) && big(b.kind) ? 160 : big(a.kind) || big(b.kind) ? 60 : 42;
         if (a.kind !== 'area' && b.kind !== 'area' && d2 < min * min) { const d = Math.sqrt(d2), push = (min - d) / d * .25; a.vx -= dx * push; a.vy -= dy * push; b.vx += dx * push; b.vy += dy * push; }
       }
     }
@@ -162,8 +162,16 @@ window.SkillGraph = function (svg, opts = {}) {
     const shown = [];
     nodes.filter(n => n.el).sort((a, b) => rank(b) - rank(a)).forEach(n => {
       n.tag.classList.remove('is-crowded');
-      const b = n.text.getBoundingClientRect(), pad = 3;
-      const hit = shown.some(o => b.left < o.right + pad && b.right > o.left - pad && b.top < o.bottom + pad && b.bottom > o.top - pad);
+      const pad = 3, k = view.k, r = n.r / k;
+      const clash = b => shown.some(o => b.left < o.right + pad && b.right > o.left - pad && b.top < o.bottom + pad && b.bottom > o.top - pad);
+      // Hub names try below, above, right, then left of their point before giving up.
+      const spots = hub(n) ? [['middle', 0, r + 15 / k], ['middle', 0, -r - 7 / k], ['start', r + 6 / k, 4 / k], ['end', -r - 6 / k, 4 / k]] : [null];
+      let b, hit = true;
+      for (const spot of spots) {
+        if (spot) { n.text.setAttribute('text-anchor', spot[0]); n.text.setAttribute('x', spot[1]); n.text.setAttribute('y', spot[2]); }
+        b = n.text.getBoundingClientRect(); hit = clash(b); if (!hit) break;
+      }
+      if (hit && hub(n)) { n.text.setAttribute('text-anchor', 'middle'); n.text.setAttribute('x', 0); n.text.setAttribute('y', r + 15 / k); b = n.text.getBoundingClientRect(); }
       if (hit && n.kind !== 'project') n.tag.classList.add('is-crowded'); else shown.push(b);
     });
   }
