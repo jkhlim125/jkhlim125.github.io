@@ -93,16 +93,7 @@
   }
 
   function renderOverview() {
-    detail.append(el('h2', null, 'Four areas'));
-    const list = el('ul', 'overview-list');
-    nodes.filter(n => n.kind === 'area').forEach(a => {
-      const under = skillsUnder(a.id), used = under.filter(n => n.evidence !== 'studied').length;
-      const li = el('li'), b = el('button', null, a.title); b.type = 'button';
-      b.addEventListener('click', () => { toggle(a.id); a.element.focus(); });
-      li.append(b, el('p', null, `${under.length} skills, ${used} used in projects or labs`));
-      list.append(li);
-    });
-    detail.append(list, el('p', 'overview-hint', 'Select an area or a point on the map to see the supporting projects.'));
+    detail.append(el('p', 'overview-hint', 'Select a point to see where it was used.'));
   }
   window.matchMedia('(min-width: 1100px)').addEventListener('change', () => { lastDetail = undefined; renderDetail(pinned); });
 
