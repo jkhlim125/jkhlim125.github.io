@@ -81,6 +81,7 @@
     indexItems.set(n.id, b); return b;
   }
   [['Experience', projectNodes], ['Courses', courses]].forEach(([heading, list]) => {
+    if (!list.length) return;
     const box = el('div', 'index-group'); box.append(el('p', 'index-heading', heading));
     const ul = el('ul'); list.forEach(p => { const li = el('li'); li.append(indexButton(p)); ul.append(li); });
     box.append(ul); tree.append(box);
