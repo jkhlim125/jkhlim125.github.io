@@ -120,40 +120,6 @@
     text(svg, x0 + 2 * (s + gap) - gap / 2, y0 + 4 * (s + gap) + 14, '4 × 4 processing elements', {'text-anchor': 'middle', class: 'fig-tick'});
   })();
 
-  // ---------- LUT vs MAC ----------
-  (() => {
-    const d = setup('conceptLutmac', 620, 210);
-    if (!d) return;
-    const {svg, part} = d;
-    const reg = (g, x, y, label, accent) => {
-      el('rect', {x, y, width: 12, height: 44, fill: accent ? C.blue : C.ink, rx: 1}, g);
-      if (label) text(g, x + 6, y + 60, label, {'text-anchor': 'middle', class: 'fig-tick'});
-    };
-    const comb = (g, x, y, w, label, color) => {
-      el('rect', {x, y, width: w, height: 44, rx: 6, fill: '#fff', stroke: color, 'stroke-width': 1.4}, g);
-      text(g, x + w / 2, y + 27, label, {'text-anchor': 'middle', class: 'fig-legend'});
-    };
-    const rows = [{name: 'LUT', y: 34, color: C.ink}, {name: 'MAC', y: 130, color: C.ink}];
-    rows.forEach((r) => {
-      text(svg, 0, r.y + 27, r.name, {class: 'fig-legend', 'font-weight': 600, fill: r.color});
-      line(svg, 44, r.y + 22, 600, r.y + 22, {stroke: C.line});
-      let g = part(el('g', {}, svg), 'Shared: the input register and the LUT feature layer are identical in both designs and receive the same input under the same control.');
-      reg(g, 50, r.y); comb(g, 70, r.y, 92, 'features', C.ink); reg(g, 170, r.y);
-      if (r.name === 'LUT') {
-        g = part(el('g', {}, svg), 'LUT scoring: class scores come from table lookups, combinationally, between the feature register and the score register.');
-        comb(g, 190, r.y, 150, 'LUT scoring', r.color);
-      } else {
-        g = part(el('g', {}, svg), 'MAC scoring: the neuron registers its products first, then accumulates them. That product register is the one extra pipeline stage; the valid flag is delayed to match.');
-        comb(g, 190, r.y, 64, 'multiply', r.color); reg(g, 259, r.y, '', true); comb(g, 276, r.y, 64, 'add', r.color);
-        text(g, 265, r.y - 8, 'extra register', {'text-anchor': 'middle', class: 'fig-legend', fill: C.blue, 'font-weight': 600});
-      }
-      g = part(el('g', {}, svg), 'Shared: the score register, aggregation with argmax, and the output register are identical in both designs.');
-      reg(g, 348, r.y); comb(g, 368, r.y, 120, 'aggregate · argmax', C.ink); reg(g, 496, r.y);
-      text(svg, 520, r.y + 27, r.name === 'LUT' ? '4 cycles' : '5 cycles', {class: 'fig-legend', 'font-weight': 600, fill: r.color});
-    });
-    text(svg, 50, 202, 'Dark bars are registers. Latency is measured from in_valid to out_valid.', {class: 'fig-tick'});
-  })();
-
   // ---------- Design-space tool ----------
   (() => {
     const d = setup('conceptTool', 600, 220);
