@@ -1,4 +1,4 @@
-/* Explore as a graph (sample). Shares the index, search and panel styles of explore.css. */
+/* Explore page around the skill tree: viewport, index, panel. Shares base styles with explore.css. */
 .graph-viewport{position:relative;height:min(78vh,860px);min-height:560px;background:#fbfcfd;overflow:hidden}
 #graph{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 

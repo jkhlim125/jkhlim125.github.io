@@ -57,10 +57,13 @@ window.PORTFOLIO_TOPICS = {
       items: [
         { id: 'rtl', title: 'RTL design', description: 'Small digital designs written in Verilog.', children: [
           { id: 'verilog', title: 'Verilog', evidence: 'project', source: 'Used for the systolic array, the LUT/MAC comparison and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
+          { id: 'systemverilog', title: 'SystemVerilog', evidence: 'project', source: 'The UROP1000 digital lock and its testbench use always_ff and logic.', projects: ['foundation'] },
           { id: 'fsm', title: 'FSM design', evidence: 'project', source: 'A digital-lock FSM in UROP1000 and the systolic array controller.', projects: ['foundation', 'systolic'] },
           { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a 4 × 4 array from processing elements.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
           { id: 'operand-skewing', title: 'Operand skewing', evidence: 'project', source: 'The input loader staggers operands to match the array timing.', projects: ['systolic'] },
           { id: 'lut-mac-datapath', title: 'Datapath design', evidence: 'project', source: 'LUT and MAC inference paths under the same input and control, and a clocked adder in UROP1000.', scope: 'No general speed claim beyond these compact designs.', projects: ['pipeline', 'foundation'] },
+          { id: 'shift-registers', title: 'Shift registers', evidence: 'project', source: 'UROP1000: a 4-bit pattern generator that shifts its pattern each clock and flags a match, with a testbench.', projects: ['foundation'] },
+          { id: 'control-logic', title: 'Sensor-driven control', evidence: 'project', source: 'UROP1000: an LED controller that picks a brightness level from two light-sensor inputs through a feedback counter, with a testbench.', projects: ['foundation'] },
           { id: 'valid-pipelines', title: 'Pipelining', evidence: 'project', source: 'Latency follows out_valid; one extra register stage makes MAC one cycle later.', projects: ['pipeline'] }
         ] },
         { id: 'verification', title: 'Verification', description: 'Checking RTL behavior cycle by cycle.', children: [
@@ -84,6 +87,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'tiny-tapeout', title: 'Tiny Tapeout', evidence: 'studied', source: 'The open-source tapeout route chosen in UROP1000.', projects: ['foundation'] }
         ] },
         { id: 'logic-basics', title: 'Logic design', evidence: 'studied', source: 'Logic gates, Karnaugh maps and flip-flops, studied in UROP1000.', projects: ['foundation'] },
+        { id: 'low-power', title: 'Low-power design', evidence: 'studied', source: 'UROP1000 report: proposed DVFS, clock and power gating, and duty cycling for a smart-home energy manager, and drafted a DVFS level selector in Verilog.', scope: 'The DVFS draft was not simulated.', projects: ['foundation'] },
         { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
         { id: 'ic-devices', title: 'Semiconductor devices', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
         { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] }
