@@ -26,9 +26,7 @@
 .skill-graph.is-searching .g-node.is-match{opacity:1}
 .skill-graph.is-searching .g-node.is-match text{opacity:1}
 @media(prefers-reduced-motion:reduce){.g-edge,.g-node,.g-node circle,.g-node text,.g-area{transition:none}}
-.g-lab rect{fill:#fff;stroke:var(--c);stroke-width:2.5}
-.g-lab text{font-size:calc(13px / var(--k,1));font-weight:600;fill:#56616d}
-.g-lab{--c:#6b7580}
-.g-lab-edge,.g-lab.g-edge{stroke:#9aa3ad;stroke-opacity:.5;stroke-dasharray:none}
-line.g-lab{stroke:#9aa3ad;stroke-opacity:.55}
+.g-course rect{fill:#fff;stroke:var(--c);stroke-width:2}
+.g-course text{font-size:calc(11.5px / var(--k,1));font-weight:600;fill:#56616d}
+line.g-course{stroke:#9aa3ad;stroke-opacity:.55}
 line.g-studied{stroke:var(--c);stroke-opacity:.5;stroke-dasharray:4 4}

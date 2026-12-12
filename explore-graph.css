@@ -31,3 +31,5 @@
   .explore-layout.index-closed .atlas-index{visibility:hidden;overflow:hidden}
   .explore-layout.index-closed .atlas{margin-left:0}
 }
+
+.detail-name{font-size:.95rem!important;color:var(--ink);margin:-6px 0 10px}

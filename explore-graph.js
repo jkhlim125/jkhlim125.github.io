@@ -1,6 +1,7 @@
 // Explore page: the skill graph with an index, search, area chips and a detail panel.
 (() => {
-  const EVIDENCE = { project: 'Used in a project', lab: 'Course lab', studied: 'Studied' };
+  const EVIDENCE = { project: 'Used in a project', lab: 'Course lab', work: 'Internship', exercise: 'Job simulation', studied: 'Studied' };
+  const HUB_KIND = { course: 'Course', work: 'Internship', exercise: 'Job simulation' };
   const detail = document.querySelector('#atlasDetail'), status = document.querySelector('#selectionStatus');
   let pinned = null, preview = null, zoom = 1;
   const G = window.SkillGraph(document.querySelector('#graph'), {
@@ -9,7 +10,9 @@
     onClick: id => (id ? toggle(id) : clear()),
     onZoom: k => { zoom = k; document.querySelector('#zoomLabel').textContent = `${Math.round(k * 100)}%`; }
   });
-  const { byId, skills, projectNodes, lab, skillsOf } = G;
+  const { byId, skills, projectNodes, hub, skillsOf } = G;
+  const courses = G.nodes.filter(n => n.kind === 'course');
+  const hubsOf = s => [...(s.projects || []).map(k => 'p:' + k), ...(s.sources || []).map(k => 's:' + k)].map(id => byId.get(id)).filter(Boolean);
   const title = n => n.label || n.title;
 
   function render() {
@@ -31,7 +34,7 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const jump = n => {
     const b = el('button', 'detail-jump'); b.type = 'button'; b.style.setProperty('--c', n.color);
-    b.append(el('span', `jump-dot${n.evidence === 'studied' ? ' is-open' : ''}${n.kind === 'lab' ? ' is-lab' : ''}`), el('span', null, title(n)));
+    b.append(el('span', `jump-dot${n.evidence === 'studied' ? ' is-open' : ''}${n.kind === 'course' ? ' is-lab' : ''}`), el('span', null, title(n)));
     b.addEventListener('click', () => select(n.id)); return b;
   };
   const group = (heading, list) => { if (!list.length) return; detail.append(el('h3', null, heading)); const box = el('div', 'jump-list'); list.forEach(n => box.append(jump(n))); detail.append(box); };
@@ -42,25 +45,24 @@
     if (lastDetail === id) return; lastDetail = id; detail.replaceChildren();
     if (!id) { detail.append(el('p', 'overview-hint', 'Select a point to see where it was used.')); return; }
     const n = byId.get(id);
-    const kind = { project: 'Project', lab: 'Course lab', area: 'Area' }[n.kind] || (n.kind === 'topic' ? `Topic · ${byId.get(n.area).title}` : byId.get(n.area).title);
+    const kind = n.sourceKind ? HUB_KIND[n.sourceKind] : { project: 'Project', area: 'Area' }[n.kind] || (n.kind === 'topic' ? `Topic · ${byId.get(n.area).title}` : byId.get(n.area).title);
     detail.append(el('p', 'detail-kind', kind), el('h2', null, title(n)));
     if (n.kind === 'skill') {
       detail.append(el('p', `evidence-tag evidence-${n.evidence}`, EVIDENCE[n.evidence]), el('p', 'detail-copy', n.source));
       if (n.scope) detail.append(el('p', 'scope-note', 'Scope: ' + n.scope));
-      const hubs = (n.projects || []).map(k => byId.get('p:' + k)).filter(Boolean);
-      group(n.evidence === 'studied' ? 'Studied for' : 'Used in', n.evidence === 'lab' ? [lab] : hubs);
+      group(n.evidence === 'studied' ? 'Studied in' : 'Used in', hubsOf(n));
       const topic = byId.get(n.parent); if (topic.kind === 'topic') group('Topic', [topic]);
-    } else if (n.kind === 'project' || n.kind === 'lab') {
-      detail.append(el('p', 'detail-copy', n.description));
+    } else if (hub(n)) {
+      if (n.name && n.name !== n.title) detail.append(el('p', 'detail-name', n.name));
+      if (n.description) detail.append(el('p', 'detail-copy', n.description));
       if (n.href) { const a = el('a', 'detail-link', 'View project'); a.href = n.href; detail.append(a); }
-      group('Used', skillsOf(id, ['used', 'lab']));
-      group('Studied for this project', skillsOf(id, ['studied']));
+      if (n.kind === 'course') group('Skills', skillsOf(id, ['course']));
+      else { group('Used', skillsOf(id, ['used'])); group('Studied for this project', skillsOf(id, ['studied'])); }
       if (n.image) { const img = document.createElement('img'); img.src = n.image; img.alt = n.alt; detail.append(img); }
     } else {
       detail.append(el('p', 'detail-copy', n.description));
       const under = skills.filter(s => s.parent === id || (n.kind === 'area' && s.area === id));
-      const hubs = [...new Set(under.flatMap(s => s.evidence === 'lab' ? ['lab'] : (s.projects || []).map(k => 'p:' + k)))].map(h => byId.get(h));
-      group('Projects', hubs);
+      group('Experience', [...new Set(under.flatMap(hubsOf))]);
       group('Skills', under);
     }
   }
@@ -69,7 +71,7 @@
   const tree = document.querySelector('#indexTree'), search = document.querySelector('#skillSearch'), filters = document.querySelector('#areaFilters');
   const indexItems = new Map();
   function indexButton(n) {
-    const b = el('button', `index-item index-${n.kind === 'project' || n.kind === 'lab' ? 'topic' : n.kind}${n.evidence ? ' evidence-' + n.evidence : ''}`);
+    const b = el('button', `index-item index-${hub(n) ? 'topic' : n.kind}${n.evidence ? ' evidence-' + n.evidence : ''}`);
     b.type = 'button'; b.style.setProperty('--branch', n.color); b.dataset.node = n.id;
     if (n.kind === 'skill') b.append(el('span', 'node-dot'));
     b.append(el('span', 'index-label', title(n)));
@@ -78,9 +80,11 @@
     b.addEventListener('pointerleave', () => { preview = null; render(); });
     indexItems.set(n.id, b); return b;
   }
-  const hubGroup = el('div', 'index-group'); hubGroup.append(el('p', 'index-heading', 'Projects'));
-  const hubList = el('ul'); [...projectNodes, lab].forEach(p => { const li = el('li'); li.append(indexButton(p)); hubList.append(li); });
-  hubGroup.append(hubList); tree.append(hubGroup);
+  [['Experience', projectNodes], ['Courses', courses]].forEach(([heading, list]) => {
+    const box = el('div', 'index-group'); box.append(el('p', 'index-heading', heading));
+    const ul = el('ul'); list.forEach(p => { const li = el('li'); li.append(indexButton(p)); ul.append(li); });
+    box.append(ul); tree.append(box);
+  });
   window.PORTFOLIO_TOPICS.branches.forEach(b => {
     const area = byId.get(b.id), box = el('div', 'index-group'); box.append(indexButton(area));
     const list = el('ul');

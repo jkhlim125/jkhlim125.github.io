@@ -8,6 +8,21 @@ window.PORTFOLIO_TOPICS = {
     tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A design-space dashboard for feasibility checks and Pareto fronts across devices. It runs on HW-NAS-Bench (15,625 cells, six devices), the UROP runs, or your own CSV.' },
     foundation: { title: 'Digital IC flow', href: 'project-ic.html', description: 'UROP1000 Verilog exercises and study of the Tiny Tapeout workflow.' }
   },
+  // Courses, the internship and other experience that skills also come from (no page of their own).
+  sources: {
+    COMP1021: { kind: 'course', title: 'COMP1021', name: 'Introduction to Computer Science' },
+    COMP2011: { kind: 'course', title: 'COMP2011', name: 'Programming with C++' },
+    ELEC1100: { kind: 'course', title: 'ELEC1100', name: 'Introduction to Electro-Robot Design' },
+    ELEC1200: { kind: 'course', title: 'ELEC1200', name: 'A System View of Communications' },
+    ELEC2100: { kind: 'course', title: 'ELEC2100', name: 'Signals and Systems' },
+    ELEC2350: { kind: 'course', title: 'ELEC2350', name: 'Introduction to Computer Organization and Design' },
+    ELEC2400: { kind: 'course', title: 'ELEC2400', name: 'Electronic Circuits' },
+    ELEC3310: { kind: 'course', title: 'ELEC3310', name: 'Digital Fundamentals and System Design', description: 'Course with FPGA labs on an Artix-7 board.' },
+    ELEC3500: { kind: 'course', title: 'ELEC3500', name: 'Integrated Circuit Devices' },
+    MATH2111: { kind: 'course', title: 'MATH2111', name: 'Matrix Algebra and Applications' },
+    rlwrld: { kind: 'work', title: 'RLWRLD internship', name: 'Technical Strategist intern, RLWRLD (Jun to Dec 2026)', description: 'Robot foundation-model company. Worked on human demonstration data for robot learning.' },
+    ge: { kind: 'exercise', title: 'GE Aerospace job simulation', name: 'GE Aerospace job simulation on Forage (Jan 2026)', description: 'Virtual job simulation on electrical distribution systems.' }
+  },
   branches: [
     {
       id: 'ml', title: 'Machine learning', color: '#3E6F9E',
@@ -38,7 +53,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] },
           { id: 'log-parsing', title: 'Run log parsing', evidence: 'project', source: 'Wrote scripts to parse training logs and check pruning consistency.', projects: ['urop'] }
         ] },
-        { id: 'matrix-algebra', title: 'Matrix algebra', evidence: 'studied', source: 'MATH2111 course.' }
+        { id: 'matrix-algebra', title: 'Matrix algebra', evidence: 'studied', source: 'MATH2111 course.', sources: ['MATH2111'] }
       ]
     },
     {
@@ -51,8 +66,8 @@ window.PORTFOLIO_TOPICS = {
           { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ.', projects: ['urop'] },
           { id: 'input-representation', title: 'Input representation comparison', evidence: 'project', source: 'Compared raw IQ, instantaneous frequency and two-branch inputs.', projects: ['urop'] }
         ] },
-        { id: 'signals-systems', title: 'Signals and systems', evidence: 'studied', source: 'ELEC2100 course.' },
-        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'ELEC1200 course.' }
+        { id: 'signals-systems', title: 'Signals and systems', evidence: 'studied', source: 'ELEC2100 course.', sources: ['ELEC2100'] },
+        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'ELEC1200 course.', sources: ['ELEC1200'] }
       ]
     },
     {
@@ -78,21 +93,22 @@ window.PORTFOLIO_TOPICS = {
           { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Plotted the systolic trace with Python and Plotly.', projects: ['systolic'] }
         ] },
         { id: 'fpga-lab', title: 'FPGA lab', description: 'Hands-on FPGA work in the ELEC3310 course lab.', children: [
-          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'ELEC3310 lab: wrote an LED control circuit and its testbench in VHDL.' },
-          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'ELEC3310 lab: built and ran the design as a Vivado project.' },
-          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'ELEC3310 lab: synthesized and placed-and-routed for an Artix-7 FPGA.' },
-          { id: 'board-test', title: 'Bitstream & board test', evidence: 'lab', source: 'ELEC3310 lab: generated the bitstream and checked each lab on the board.' },
-          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'ELEC3310 mini project: minimized a state table and simulated the FSM.' }
+          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'ELEC3310 lab: wrote an LED control circuit and its testbench in VHDL.', sources: ['ELEC3310'] },
+          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'ELEC3310 lab: built and ran the design as a Vivado project.', sources: ['ELEC3310'] },
+          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'ELEC3310 lab: synthesized and placed-and-routed for an Artix-7 FPGA.', sources: ['ELEC3310'] },
+          { id: 'board-test', title: 'Bitstream & board test', evidence: 'lab', source: 'ELEC3310 lab: generated the bitstream and checked each lab on the board.', sources: ['ELEC3310'] },
+          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'ELEC3310 mini project: minimized a state table and simulated the FSM.', sources: ['ELEC3310'] }
         ] },
         { id: 'ic-circuits', title: 'IC & circuits', description: 'Studied in courses and in the UROP1000 report.', children: [
           { id: 'rtl-to-gds', title: 'RTL-to-GDS flow', evidence: 'studied', source: 'Studied in UROP1000; synthesis and place-and-route were planned as next steps.', projects: ['foundation'] },
           { id: 'tiny-tapeout', title: 'Tiny Tapeout', evidence: 'studied', source: 'The open-source tapeout route chosen in UROP1000.', projects: ['foundation'] },
           { id: 'logic-basics', title: 'Logic design basics', evidence: 'studied', source: 'Logic gates, Karnaugh maps and flip-flops, studied in UROP1000.', projects: ['foundation'] },
-          { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'ELEC2400 course.' },
-          { id: 'ic-devices', title: 'IC devices', evidence: 'studied', source: 'ELEC3500 course.' },
-          { id: 'electro-robot', title: 'Electro-robot design', evidence: 'studied', source: 'ELEC1100 course.' }
+          { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'ELEC2400 course.', sources: ['ELEC2400'] },
+          { id: 'ic-devices', title: 'IC devices', evidence: 'studied', source: 'ELEC3500 course.', sources: ['ELEC3500'] },
+          { id: 'electro-robot', title: 'Electro-robot design', evidence: 'studied', source: 'ELEC1100 course.', sources: ['ELEC1100'] }
         ] },
-        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'ELEC2350 course.' }
+        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'ELEC2350 course.', sources: ['ELEC2350'] },
+        { id: 'troubleshooting', title: 'Verification & troubleshooting procedures', evidence: 'exercise', source: 'GE Aerospace job simulation: wrote verification and troubleshooting procedures for electrical distribution systems.', sources: ['ge'] }
       ]
     },
     {
@@ -118,9 +134,23 @@ window.PORTFOLIO_TOPICS = {
           { id: 'js-dashboard', title: 'Browser dashboard (JavaScript)', evidence: 'project', source: 'Feasibility, Pareto fronts and CSV parsing run in the browser, with no server.', projects: ['tool'] },
           { id: 'benchmark-join', title: 'Benchmark data join', evidence: 'project', source: 'Joined HW-NAS-Bench device costs with NASLib accuracy for 15,625 cells.', projects: ['tool'] }
         ] },
-        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'COMP2011 course.' },
-        { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'COMP1021 course.' },
+        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'COMP2011 course.', sources: ['COMP2011'] },
+        { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'COMP1021 course.', sources: ['COMP1021'] },
         { id: 'ml-self-study', title: 'ML fundamentals', evidence: 'studied', source: 'Self-study through AI Engineering from Scratch, started November 2026.' }
+      ]
+    },
+    {
+      id: 'robotics', title: 'Robot learning data', color: '#B4536A',
+      description: 'Human demonstration data for robot learning, from the RLWRLD internship.',
+      items: [
+        { id: 'human-data', title: 'Human demonstration data', description: 'Turning human hand data into robot training data, and sourcing it.', children: [
+          { id: 'video-to-robot', title: 'Video-to-robot pipeline', evidence: 'work', source: 'Ran a public video-to-4D hand-object pipeline on company GPUs and traced its size error to the focal-length estimate.', sources: ['rlwrld'] },
+          { id: 'hand-retargeting', title: 'Hand retargeting', evidence: 'work', source: 'Broke down a teleoperation hand-retargeting pipeline stage by stage.', sources: ['rlwrld'] },
+          { id: 'capture-spec', title: 'Capture specification', evidence: 'work', source: 'Wrote the capture specification, collection SOP and acceptance criteria for multi-view hand-object data from external vendors.', sources: ['rlwrld'] },
+          { id: 'data-qa', title: 'Data QA pipeline', evidence: 'work', source: 'Designed staged quality checks for delivered capture data.', sources: ['rlwrld'] },
+          { id: 'format-validator', title: 'Delivery format validator', evidence: 'work', source: 'Built a validator for the delivery file format.', sources: ['rlwrld'] },
+          { id: 'vendor-evaluation', title: 'Vendor evaluation', evidence: 'work', source: 'Compared data vendors against common criteria and evaluated inbound offers.', sources: ['rlwrld'] }
+        ] }
       ]
     }
   ]

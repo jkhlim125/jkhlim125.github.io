@@ -1,16 +1,17 @@
 // Skill graph shared by Home and Explore.
-// Skills hang off their topics and link to the projects (or the course lab) that used them.
+// Skills hang off their topics and link to the projects, courses and other experience they came from.
 // Areas are not drawn; they only pull their topics together and give the colour.
 window.SkillGraph = function (svg, opts = {}) {
-  const { projects, branches } = window.PORTFOLIO_TOPICS;
-  const INK = '#252a30', LAB = '#6b7580';
+  const { projects, branches, sources = {} } = window.PORTFOLIO_TOPICS;
+  const INK = '#252a30', GREY = '#6b7580';
   const PROJECT_LABEL = { urop: 'UROP: LUT neural networks', foundation: 'UROP: Digital IC flow' };
 
   // ---------- data ----------
   const nodes = [], links = [], byId = new Map();
   const add = n => { nodes.push(n); byId.set(n.id, n); return n; };
   Object.entries(projects).forEach(([key, p]) => add({ ...p, id: 'p:' + key, key, kind: 'project', label: PROJECT_LABEL[key] || p.title, color: INK }));
-  const lab = add({ id: 'lab', kind: 'lab', title: 'Course lab', label: 'Course lab', color: LAB, description: 'Hands-on work in course labs, outside the portfolio projects.' });
+  // Courses, the internship and the job simulation: hubs like projects, but without a page.
+  Object.entries(sources).forEach(([key, src]) => add({ ...src, id: 's:' + key, key, kind: src.kind === 'course' ? 'course' : 'project', sourceKind: src.kind, label: src.title, color: src.kind === 'course' ? GREY : INK }));
   branches.forEach(b => {
     const area = add({ id: b.id, title: b.title, description: b.description, kind: 'area', color: b.color });
     b.items.forEach(item => {
@@ -28,22 +29,22 @@ window.SkillGraph = function (svg, opts = {}) {
   skills.forEach(n => {
     // A studied skill can still belong to a project (read for it, not used in it): drawn dashed.
     (n.projects || []).forEach(key => { const p = byId.get('p:' + key); if (p) links.push({ s: n, t: p, kind: n.evidence === 'studied' ? 'studied' : 'used', len: 75, k: .06 }); });
-    if (n.evidence === 'lab') links.push({ s: n, t: lab, kind: 'lab', len: 105, k: .06 });
+    (n.sources || []).forEach(key => { const h = byId.get('s:' + key); if (h) links.push({ s: n, t: h, kind: h.kind === 'course' ? 'course' : 'used', len: h.kind === 'course' ? 55 : 75, k: .06 }); });
   });
   const neighbours = new Map(nodes.map(n => [n.id, new Set()]));
   links.filter(l => l.kind !== 'area').forEach(l => { neighbours.get(l.s.id).add(l.t.id); neighbours.get(l.t.id).add(l.s.id); });
   const projectNodes = nodes.filter(n => n.kind === 'project');
-  const skillsOf = (id, kinds = ['used', 'studied', 'lab']) => links.filter(l => l.t.id === id && kinds.includes(l.kind)).map(l => l.s);
+  const skillsOf = (id, kinds = ['used', 'studied', 'course']) => links.filter(l => l.t.id === id && kinds.includes(l.kind)).map(l => l.s);
 
   // ---------- layout: each area starts in its own direction, then a force simulation ----------
   let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   branches.forEach((b, i) => { const a = byId.get(b.id), ang = i / branches.length * 2 * Math.PI - Math.PI / 4; a.x = Math.cos(ang) * 260; a.y = Math.sin(ang) * 200; });
   nodes.forEach(n => { if (n.area) { const a = byId.get(n.area); n.x = a.x + (rand() - .5) * 160; n.y = a.y + (rand() - .5) * 160; } });
-  [...projectNodes, lab].forEach(p => {
-    const used = skillsOf(p.id); p.x = used.reduce((t, s) => t + s.x, 0) / used.length * .6; p.y = used.reduce((t, s) => t + s.y, 0) / used.length * .6;
+  nodes.filter(n => n.kind === 'project' || n.kind === 'course').forEach(p => {
+    const used = skillsOf(p.id); if (!used.length) { p.x = 0; p.y = 0; return; } p.x = used.reduce((t, s) => t + s.x, 0) / used.length * .6; p.y = used.reduce((t, s) => t + s.y, 0) / used.length * .6;
   });
   nodes.forEach(n => { n.vx = 0; n.vy = 0; });
-  const charge = n => n.kind === 'project' || n.kind === 'lab' ? -1100 : n.kind === 'area' ? 0 : n.kind === 'topic' ? -420 : -150;
+  const charge = n => n.kind === 'project' ? -1100 : n.kind === 'course' ? -500 : n.kind === 'area' ? 0 : n.kind === 'topic' ? -420 : -150;
   let alpha = 1, dragging = null;
   function tick() {
     for (let i = 0; i < nodes.length; i++) {
@@ -54,7 +55,7 @@ window.SkillGraph = function (svg, opts = {}) {
         if (d2 > 160000) continue;
         const f = alpha / d2, fa = charge(b) * f, fb = charge(a) * f;
         a.vx += dx * fa * .5; a.vy += dy * fa * .5; b.vx -= dx * fb * .5; b.vy -= dy * fb * .5;
-        const big = k => k === 'project' || k === 'lab', min = big(a.kind) || big(b.kind) ? 34 : 14;
+        const big = k => k === 'project' || k === 'course', min = big(a.kind) || big(b.kind) ? 34 : 14;
         if (a.kind !== 'area' && b.kind !== 'area' && d2 < min * min) { const d = Math.sqrt(d2), push = (min - d) / d * .25; a.vx -= dx * push; a.vy -= dy * push; b.vx += dx * push; b.vy += dy * push; }
       }
     }
@@ -83,13 +84,13 @@ window.SkillGraph = function (svg, opts = {}) {
     if (l.kind === 'used' || l.kind === 'studied') l.el.style.setProperty('--c', l.s.color);
     edgeLayer.append(l.el);
   });
-  const hub = n => n.kind === 'project' || n.kind === 'lab';
+  const hub = n => n.kind === 'project' || n.kind === 'course';
   nodes.forEach(n => {
     if (n.kind === 'area') return;
     const g = svgEl('g', { class: `g-node g-${n.kind}${n.evidence ? ' ev-' + n.evidence : ''}` });
     g.style.setProperty('--c', n.color);
-    n.r = n.kind === 'project' ? 13 : n.kind === 'lab' ? 10 : n.kind === 'topic' ? 7 : 4.6;
-    n.shape = n.kind === 'lab' ? svgEl('rect') : svgEl('circle'); g.append(n.shape);
+    n.r = n.kind === 'project' ? 13 : n.kind === 'course' ? 7 : n.kind === 'topic' ? 7 : 4.6;
+    n.shape = n.kind === 'course' ? svgEl('rect') : svgEl('circle'); g.append(n.shape);
     n.text = svgEl('text', { dy: '.35em' }); n.text.textContent = n.label || n.title; g.append(n.text);
     if (hub(n)) n.text.setAttribute('text-anchor', 'middle');
     g.dataset.node = n.id; n.el = g; nodeLayer.append(g);
@@ -107,7 +108,7 @@ window.SkillGraph = function (svg, opts = {}) {
   const sized = () => nodes.forEach(n => {
     if (!n.el) return;
     const r = n.r / Math.pow(view.k, .6);
-    if (n.kind === 'lab') { n.shape.setAttribute('x', -r); n.shape.setAttribute('y', -r); n.shape.setAttribute('width', 2 * r); n.shape.setAttribute('height', 2 * r); n.shape.setAttribute('rx', r * .25); }
+    if (n.kind === 'course') { n.shape.setAttribute('x', -r); n.shape.setAttribute('y', -r); n.shape.setAttribute('width', 2 * r); n.shape.setAttribute('height', 2 * r); n.shape.setAttribute('rx', r * .25); }
     else n.shape.setAttribute('r', r);
     if (hub(n)) { n.text.setAttribute('x', 0); n.text.setAttribute('y', r + 15 / view.k); n.text.removeAttribute('dy'); }
     else n.text.setAttribute('x', r + 5 / view.k);
@@ -155,7 +156,7 @@ window.SkillGraph = function (svg, opts = {}) {
   function activeSet(id) {
     const s = new Set(); if (!id) return s;
     const n = byId.get(id); s.add(id);
-    if (n.kind === 'area') { nodes.filter(m => m.area === id).forEach(m => { s.add(m.id); neighbours.get(m.id).forEach(x => { if (byId.get(x).kind === 'project' || x === 'lab') s.add(x); }); }); return s; }
+    if (n.kind === 'area') { nodes.filter(m => m.area === id).forEach(m => { s.add(m.id); neighbours.get(m.id).forEach(x => { if (hub(byId.get(x))) s.add(x); }); }); return s; }
     neighbours.get(id).forEach(m => s.add(m));
     if (n.kind === 'topic') skills.filter(m => m.parent === id).forEach(m => neighbours.get(m.id).forEach(x => s.add(x)));
     return s;
@@ -171,5 +172,5 @@ window.SkillGraph = function (svg, opts = {}) {
 
   draw(); requestAnimationFrame(() => { fit(); reheat(.08); });
   window.addEventListener('resize', () => { if (!touched) fit(); });
-  return { nodes, links, byId, skills, projectNodes, lab, skillsOf, highlight, mark, fit: () => { touched = false; fit(); }, zoomAt, centerOn, activeSet };
+  return { nodes, links, byId, skills, projectNodes, hub, skillsOf, highlight, mark, fit: () => { touched = false; fit(); }, zoomAt, centerOn, activeSet };
 };
