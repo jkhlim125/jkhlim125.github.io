@@ -44,3 +44,13 @@
 .fold-caret span{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #6b7580;transition:transform .15s}
 .index-group.is-folded .fold-caret span{transform:rotate(-90deg)}
 .index-group.is-folded>ul{display:none}
+
+/* Wider centre: narrower panel and index, a wider page and a taller tree. */
+.explore-page{width:min(100% - 64px,1440px)}
+.graph-viewport{height:min(84vh,940px)}
+@media(min-width:1100px){
+  .explore-layout{grid-template-columns:200px minmax(0,1fr) 260px!important;column-gap:20px}
+  .explore-layout.index-closed{grid-template-columns:0 minmax(0,1fr) 260px!important}
+  .atlas-detail{padding:20px}
+  .atlas-detail h2{font-size:1.5rem}
+}
