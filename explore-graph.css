@@ -1,0 +1,49 @@
+/* Explore as a graph (sample). Shares the index, search and panel styles of explore.css. */
+.graph-viewport{position:relative;height:min(78vh,860px);min-height:560px;background:#fbfcfd;overflow:hidden}
+#graph{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#graph.is-panning{cursor:grabbing}
+
+/* Area names: large and faint, behind the clusters, instead of four drawn spokes. */
+.g-area{font-size:calc(24px / var(--k,1));font-weight:600;letter-spacing:-.02em;fill:var(--c);opacity:.1;pointer-events:none;transition:opacity .2s}
+#graph.is-tracing .g-area{opacity:.06}
+
+.g-edge{vector-effect:non-scaling-stroke;stroke:#cfd5dd;stroke-width:1;transition:stroke .2s,opacity .2s,stroke-width .2s}
+.g-used{stroke:var(--c);stroke-opacity:.38;stroke-width:1.2}
+#graph.is-tracing .g-edge{opacity:.18}
+#graph.is-tracing .g-edge.is-active{opacity:1;stroke-width:2}
+#graph.is-tracing .g-used.is-active{stroke-opacity:.9}
+
+.g-node{cursor:pointer;transition:opacity .2s}
+.g-node circle{fill:var(--c);stroke:#fff;stroke-width:1.5;transition:r .2s,stroke .2s,stroke-width .2s}
+.g-node.ev-studied circle{fill:#fff;stroke:var(--c);stroke-width:1.8}
+.g-node text{font-size:calc(11.5px / var(--k,1));fill:#3d4651;paint-order:stroke;stroke:#fbfcfd;stroke-width:calc(3.5px / var(--k,1));stroke-linejoin:round;pointer-events:none;transition:opacity .2s,fill .2s}
+.g-skill text{opacity:0}
+#graph.is-close .g-skill text{opacity:.85}
+.g-topic text{font-size:calc(12.5px / var(--k,1));font-weight:600;fill:var(--c)}
+.g-project circle{fill:var(--ink);stroke:#fff;stroke-width:3}
+.g-project text{font-size:calc(14px / var(--k,1));font-weight:600;fill:var(--ink)}
+
+#graph.is-tracing .g-node{opacity:.2}
+#graph.is-tracing .g-node.is-active{opacity:1}
+#graph.is-tracing .g-node.is-active text{opacity:1}
+.g-node.is-focus text{font-weight:700;font-size:calc(13.5px / var(--k,1))}
+.g-project.is-focus text{font-size:calc(15.5px / var(--k,1))}
+.g-node.is-pinned circle{stroke:var(--c);stroke-width:3}
+.g-project.is-pinned circle{stroke:var(--blue);stroke-width:4}
+
+#graph.is-searching .g-node{opacity:.15}
+#graph.is-searching .g-node.is-match{opacity:1}
+#graph.is-searching .g-node.is-match text{opacity:1}
+
+/* Panel additions */
+.index-heading{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 4px}
+.detail-kind{font-size:.82rem!important;color:var(--muted);margin-bottom:4px}
+.detail-link{display:inline-block;margin-top:12px;font-size:.95rem}
+.jump-list{display:flex;flex-wrap:wrap;gap:6px}
+.detail-jump{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.85rem;color:var(--ink);line-height:1.3}
+.detail-jump:hover{border-color:var(--c)}
+.jump-dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.jump-dot.is-open{background:#fff;box-shadow:inset 0 0 0 2px var(--c)}
+.atlas-detail img{margin-top:18px;border:1px solid var(--line)}
+.legend-dot.is-project{width:12px;height:12px;background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.g-edge,.g-node,.g-node circle,.g-node text,.g-area{transition:none}}
