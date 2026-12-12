@@ -32,4 +32,4 @@
 .scope-line{display:flex;flex-wrap:wrap;gap:8px 28px;max-width:1120px;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;line-height:1.5;color:var(--muted)}
 .scope-line span{max-width:36ch}
 .scope-line b{color:var(--ink);font-weight:600;margin-right:5px}
-@media(max-width:620px){.scope-line{display:grid;gap:8px;margin-top:19px;padding-top:13px}.scope-line span{max-width:55ch}}.contact-list a{display:inline-flex;align-items:center;gap:8px}.contact-list svg{width:18px;height:18px;flex:none}
+@media(max-width:620px){.scope-line{display:grid;gap:8px;margin-top:19px;padding-top:13px}.scope-line span{max-width:55ch}}.contact-list a{display:inline-flex;align-items:center;gap:7px;line-height:1;text-decoration:none;color:var(--blue)}.contact-list a span{text-decoration:underline;text-underline-offset:4px}.contact-list a:hover span{text-decoration-thickness:2px}.contact-list svg{width:16px;height:16px;flex:none;display:block}.contact-list svg.ic-line{width:18px;height:18px;margin:-1px}
