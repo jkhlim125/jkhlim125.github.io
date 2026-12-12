@@ -15,7 +15,7 @@
       const b = n.el.firstChild.getBoundingClientRect(), d = Math.hypot(b.x + b.width / 2 - e.clientX, b.y + b.height / 2 - e.clientY);
       if (d < bestD) { bestD = d; best = n.id; }
     });
-    if (best !== current) { current = best; G.highlight(best); }
+    if (best !== current) { current = best; G.highlight(best); G.showTip(best && G.byId.get(best)); }
   });
-  svg.addEventListener('pointerleave', () => { current = null; G.highlight(null); });
+  svg.addEventListener('pointerleave', () => { current = null; G.highlight(null); G.showTip(null); });
 })();

@@ -2,16 +2,15 @@
 .skill-graph{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 .skill-graph.is-panning{cursor:grabbing}
 .g-edge{vector-effect:non-scaling-stroke;stroke:#cfd5dd;stroke-width:1;transition:stroke .2s,opacity .2s,stroke-width .2s}
-.g-used{stroke:var(--c);stroke-opacity:.38;stroke-width:1.2}
+.g-used{stroke:#c3cad3;stroke-width:1}
 .skill-graph.is-tracing .g-edge{opacity:.18}
 .skill-graph.is-tracing .g-edge.is-active{opacity:1;stroke-width:2}
-.skill-graph.is-tracing .g-used.is-active{stroke-opacity:.9}
+.skill-graph.is-tracing .g-used.is-active{stroke:var(--c);stroke-opacity:.9}
 .g-node{cursor:pointer;transition:opacity .2s}
 .g-node circle{fill:var(--c);stroke:#fff;stroke-width:1.5;transition:r .2s,stroke .2s,stroke-width .2s}
 .g-node.ev-studied circle{fill:#fff;stroke:var(--c);stroke-width:1.8}
 .g-node text{font-size:calc(11.5px / var(--k,1));fill:#3d4651;paint-order:stroke;stroke:#fbfcfd;stroke-width:calc(3.5px / var(--k,1));stroke-linejoin:round;pointer-events:none;transition:opacity .2s,fill .2s}
-.g-skill text{opacity:0}
-.skill-graph.is-close .g-skill text{opacity:.85}
+.g-skill text{fill:#56616d}
 .g-topic text{font-size:calc(12.5px / var(--k,1));font-weight:600;fill:var(--c)}
 .g-project circle{fill:var(--ink);stroke:#fff;stroke-width:3}
 .g-project text{font-size:calc(14px / var(--k,1));font-weight:600;fill:var(--ink)}
@@ -29,6 +28,14 @@
 .g-course rect{fill:#fff;stroke:var(--c);stroke-width:2}
 .g-course text{font-size:calc(11.5px / var(--k,1));font-weight:600;fill:#56616d}
 line.g-course{stroke:#9aa3ad;stroke-opacity:.55}
-line.g-studied{stroke:var(--c);stroke-opacity:.5;stroke-dasharray:4 4}
+line.g-studied{stroke:#c3cad3;stroke-dasharray:4 4}
+.skill-graph.is-tracing line.g-studied.is-active{stroke:var(--c)}
 .g-node.is-crowded text{opacity:0}
 .skill-graph.is-tracing .g-node.is-crowded.is-active text,.g-node.is-crowded.is-focus text{opacity:1}
+.skill-graph.is-tracing .g-node:not(.is-active) text{opacity:0}
+/* Hover card */
+.graph-tip{position:absolute;z-index:5;max-width:260px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px #252a301f;pointer-events:none;display:flex;flex-direction:column;gap:2px;font-size:.82rem;line-height:1.35;color:var(--ink)}
+.graph-tip[hidden]{display:none}
+.graph-tip strong{font-size:.92rem;font-weight:600}
+.graph-tip .tip-kind{color:var(--c,#6b7580);font-weight:600;font-size:.76rem}
+.graph-tip .tip-line{color:var(--muted)}

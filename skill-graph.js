@@ -17,11 +17,11 @@ window.SkillGraph = function (svg, opts = {}) {
     b.items.forEach(item => {
       if (item.children) {
         const topic = add({ ...item, kind: 'topic', area: b.id, color: b.color, children: undefined });
-        links.push({ s: topic, t: area, kind: 'area', len: 140, k: .03 });
+        links.push({ s: topic, t: area, kind: 'area', len: 140, k: 0 });
         item.children.forEach(c => { const n = add({ ...c, kind: 'skill', area: b.id, parent: item.id, color: b.color }); links.push({ s: n, t: topic, kind: 'tree', len: 52, k: .25 }); });
       } else {
         const n = add({ ...item, kind: 'skill', area: b.id, parent: b.id, color: b.color });
-        links.push({ s: n, t: area, kind: 'area', len: 110, k: .05 });
+        links.push({ s: n, t: area, kind: 'area', len: 110, k: 0 });
       }
     });
   });
@@ -38,8 +38,7 @@ window.SkillGraph = function (svg, opts = {}) {
 
   // ---------- layout: each area starts in its own direction, then a force simulation ----------
   let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  branches.forEach((b, i) => { const a = byId.get(b.id), ang = i / branches.length * 2 * Math.PI - Math.PI / 4; a.x = Math.cos(ang) * 260; a.y = Math.sin(ang) * 200; });
-  nodes.forEach(n => { if (n.area) { const a = byId.get(n.area); n.x = a.x + (rand() - .5) * 160; n.y = a.y + (rand() - .5) * 160; } });
+  nodes.forEach(n => { n.x = (rand() - .5) * 700; n.y = (rand() - .5) * 500; });
   nodes.filter(n => n.kind === 'project' || n.kind === 'course').forEach(p => {
     const used = skillsOf(p.id); if (!used.length) { p.x = 0; p.y = 0; return; } p.x = used.reduce((t, s) => t + s.x, 0) / used.length * .6; p.y = used.reduce((t, s) => t + s.y, 0) / used.length * .6;
   });
@@ -94,10 +93,32 @@ window.SkillGraph = function (svg, opts = {}) {
     n.text = svgEl('text', { dy: '.35em' }); n.text.textContent = n.label || n.title; g.append(n.text);
     if (hub(n)) n.text.setAttribute('text-anchor', 'middle');
     g.dataset.node = n.id; n.el = g; nodeLayer.append(g);
-    g.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && !dragging) opts.onHover?.(n.id); });
-    g.addEventListener('pointerleave', () => { if (!dragging) opts.onHover?.(null); });
+    g.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch' && !dragging) { opts.onHover?.(n.id); showTip(n); } });
+    g.addEventListener('pointerleave', () => { if (!dragging) { opts.onHover?.(null); showTip(null); } });
     g.addEventListener('pointerdown', e => startDrag(e, n));
   });
+  // Hover card: name, what it is, and where it was used.
+  const tip = document.createElement('div'); tip.className = 'graph-tip'; tip.hidden = true;
+  (opts.tipHost || svg.parentElement).append(tip);
+  const hubTitle = h => h.label || h.title;
+  function showTip(n) {
+    if (!n) { tip.hidden = true; return; }
+    const area = n.area ? byId.get(n.area).title : '';
+    const kind = n.kind === 'project' ? ({ work: 'Internship', exercise: 'Job simulation' }[n.sourceKind] || 'Project') : n.kind === 'course' ? 'Coursework' : n.kind === 'topic' ? `Topic · ${area}` : area;
+    const linked = n.kind === 'skill' ? [...neighbours.get(n.id)].map(id => byId.get(id)).filter(h => hub(h)).map(hubTitle)
+      : hub(n) ? [] : skills.filter(s => s.parent === n.id).map(s => s.title);
+    const line = n.kind === 'skill' ? (linked.length ? (n.evidence === 'studied' ? 'Studied in ' : 'Used in ') + linked.join(', ') : 'Studied') : n.kind === 'topic' ? linked.join(', ') : (n.name && n.name !== n.title ? n.name : '');
+    tip.replaceChildren();
+    const t = document.createElement('strong'); t.textContent = n.label || n.title;
+    const k = document.createElement('span'); k.className = 'tip-kind'; k.textContent = kind; k.style.setProperty('--c', n.color);
+    tip.append(t, k);
+    if (line) { const l = document.createElement('span'); l.className = 'tip-line'; l.textContent = line; tip.append(l); }
+    const host = tip.parentElement.getBoundingClientRect(), b = n.shape.getBoundingClientRect();
+    tip.hidden = false;
+    let x = b.right - host.left + 12, y = b.top - host.top - 8;
+    if (x + tip.offsetWidth > host.width - 8) x = b.left - host.left - tip.offsetWidth - 12;
+    tip.style.left = `${Math.max(8, x)}px`; tip.style.top = `${Math.max(8, Math.min(y, host.height - tip.offsetHeight - 8))}px`;
+  }
   function draw() {
     links.forEach(l => { if (l.el) { l.el.setAttribute('x1', l.s.x); l.el.setAttribute('y1', l.s.y); l.el.setAttribute('x2', l.t.x); l.el.setAttribute('y2', l.t.y); } });
     nodes.forEach(n => { if (n.el) n.el.setAttribute('transform', `translate(${n.x} ${n.y})`); });
@@ -137,7 +158,7 @@ window.SkillGraph = function (svg, opts = {}) {
   const rank = n => n.kind === 'project' ? 3 : n.kind === 'course' ? 2 : n.kind === 'topic' ? 1 : 0;
   function declutter() {
     const shown = [];
-    nodes.filter(n => n.el && n.kind !== 'skill').sort((a, b) => rank(b) - rank(a)).forEach(n => {
+    nodes.filter(n => n.el).sort((a, b) => rank(b) - rank(a)).forEach(n => {
       n.el.classList.remove('is-crowded');
       const b = n.text.getBoundingClientRect(), pad = 3;
       const hit = shown.some(o => b.left < o.right + pad && b.right > o.left - pad && b.top < o.bottom + pad && b.bottom > o.top - pad);
@@ -183,5 +204,5 @@ window.SkillGraph = function (svg, opts = {}) {
 
   draw(); requestAnimationFrame(() => { fit(); reheat(.08); });
   window.addEventListener('resize', () => { if (!touched) fit(); });
-  return { nodes, links, byId, skills, projectNodes, hub, skillsOf, highlight, mark, fit: () => { touched = false; fit(); }, zoomAt, centerOn, activeSet };
+  return { nodes, links, byId, skills, projectNodes, hub, skillsOf, showTip, highlight, mark, fit: () => { touched = false; fit(); }, zoomAt, centerOn, activeSet };
 };

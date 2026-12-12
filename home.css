@@ -40,3 +40,4 @@
 /* Skill graph in the top band. */
 .band-graph{width:100%;aspect-ratio:1.6;display:block}
 .band-graph .g-node{cursor:inherit}
+.explore-band{position:relative}
