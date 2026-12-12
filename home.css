@@ -29,3 +29,48 @@
   .work-row{grid-template-columns:1fr;gap:52px}
   .work-card.compact{grid-template-columns:120px minmax(0,1fr);gap:18px}
 }
+/* Hover: card lifts, result line deepens, and a small map lights the project's skills. */
+.work-card{transition:transform .22s ease}
+.work-card img{transition:border-color .22s,box-shadow .22s}
+.work-card .work-result{border-left-color:#a9b9e3;transition:border-color .22s}
+.work-card:hover,.work-card:focus-visible{transform:translateY(-3px)}
+.work-card:hover img,.work-card:focus-visible img{border-color:#b9c2ce;box-shadow:0 10px 24px #252a3014}
+.work-card:hover .work-result,.work-card:focus-visible .work-result{border-left-color:var(--blue)}
+.card-figure{position:relative;display:block}
+.card-map{position:absolute;inset:0;display:flex;align-items:center;gap:4%;padding:4%;background:#fff;border:1px solid var(--line);opacity:0;transition:opacity .25s;pointer-events:none;overflow:hidden}
+.card-map svg{height:100%;aspect-ratio:1;flex:none;display:block}
+.card-map-side{min-width:0;flex:1;max-height:100%}
+.card-map-count{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.card-map-list{list-style:none;margin:0;padding:0;columns:2 150px;column-gap:14px;font-size:.78rem;line-height:1.35;color:var(--ink)}
+.card-map-list li{break-inside:avoid;padding-left:11px;position:relative}
+.card-map-list li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.work-card.compact .card-map{justify-content:center}
+.work-card.compact .card-map-side{display:none}
+.m-edge{stroke:#e3e6eb;stroke-width:5}
+.m-edge.is-lit{stroke-width:7}
+.m-dot{fill:#d3d8df}
+.m-root{fill:#252a30}
+.work-card:hover .card-map,.work-card:focus-visible .card-map{opacity:1}
+@media (hover:none){.card-map{display:none}}
+@media (prefers-reduced-motion:reduce){.work-card,.work-card img,.card-map{transition:none}.work-card:hover,.work-card:focus-visible{transform:none}}
+/* Live skill map in the top band. */
+.band-map{width:100%;aspect-ratio:1960/1380;display:block;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.bm-edge{stroke:var(--c);stroke-opacity:.45;stroke-width:1.4;transition:stroke .2s,stroke-opacity .2s}
+.bm-dot{fill:var(--c);transition:fill .2s,stroke .2s}
+.bm-dot.is-open{fill:#fff;stroke:var(--c);stroke-width:2}
+.bm-label{font-size:15px;fill:#252a30;transition:fill .2s,opacity .2s}
+.bm-label.is-open{fill:#56616d}
+.bm-topic{font-weight:600;font-size:16px}
+.bm-area{font-weight:600;font-size:20px}
+.bm-root{fill:#252a30}
+.bm-root-label{fill:#fff;font-size:15px;font-weight:600}
+.band-map.is-tracing .bm-edge{stroke:#c9ced6;stroke-opacity:.6}
+.band-map.is-tracing .bm-dot{fill:#c9ced6}
+.band-map.is-tracing .bm-dot.is-open{fill:#fff;stroke:#c9ced6}
+.band-map.is-tracing .bm-label{fill:#a3abb5}
+.band-map.is-tracing .is-on.bm-edge{stroke:var(--c);stroke-opacity:1;stroke-width:2.4}
+.band-map.is-tracing .is-on.bm-dot{fill:var(--c)}
+.band-map.is-tracing .is-on.bm-dot.is-open{fill:#fff;stroke:var(--c)}
+.band-map.is-tracing .is-on.bm-label{fill:#252a30}
+.band-map.is-tracing .is-near.bm-label{fill:var(--c);font-weight:700;font-size:19px}
+@media (prefers-reduced-motion:reduce){.bm-edge,.bm-dot,.bm-label{transition:none}}
