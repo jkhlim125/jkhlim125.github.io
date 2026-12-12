@@ -1,4 +1,4 @@
-// Skill map data: four areas, topics, and skills with their evidence.
+// Skill tree data: four areas, topics, and skills with their evidence.
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
@@ -17,132 +17,117 @@ window.PORTFOLIO_TOPICS = {
   branches: [
     {
       id: 'ml', title: 'Machine learning', color: '#3E6F9E',
-      description: 'LUT-based neural networks, model training and the diagnosis of what a trained model gets wrong.',
+      description: 'LUT-based neural networks, training and evaluation, and finding where a trained model fails.',
       items: [
         { id: 'lut-nn', title: 'LUT neural networks', description: 'Networks whose operators map onto FPGA lookup tables, studied in UROP1100.', children: [
-          { id: 'lut-pipeline', title: 'LUT-CNN training pipeline', evidence: 'project', source: 'Analyzed the inherited PyTorch training and pruning pipeline.', scope: 'The framework existed before the project; this is analysis and extension, not a new framework.', projects: ['urop'] },
-          { id: 'pairing', title: 'Similarity-based pairing', evidence: 'project', source: 'Analyzed and ran the existing pairing step of the pipeline.', projects: ['urop'] },
-          { id: 'bib', title: 'BIB regularization', evidence: 'project', source: 'Analyzed and ran the existing regularizer across configurations.', projects: ['urop'] },
-          { id: 'sensitivity-pruning', title: 'Sensitivity pruning', evidence: 'project', source: 'Ran pruning across sparsity settings in 40 logged training runs.', projects: ['urop'] },
-          { id: 'pruning-fix', title: 'Pruning correctness fix', evidence: 'project', source: 'Fixed a threshold-tie bug so pruning met the exact target (682 → 691).', projects: ['urop'] },
-          { id: 'packing', title: 'LUT packing', evidence: 'project', source: 'Compared packing settings against accuracy and estimated pin and slice reduction.', scope: 'Pin and slice figures are analytical estimates, not synthesis or board results.', projects: ['urop'] },
-          { id: 'hardening', title: 'Hardening schedule', evidence: 'project', source: 'Separated conv-LUT hardening from activation hardening in the RadioML port.', projects: ['urop'] },
-          { id: 'lut-operator', title: 'Custom LUT operator', evidence: 'project', source: 'Adapted LUTConv1d to 1-D IQ input for the RadioML port.', projects: ['urop'] }
+          { id: 'lut-operator', title: 'LUT-based layers', evidence: 'project', source: 'Analyzed the inherited LUT-CNN training pipeline and adapted LUTConv1d to 1-D IQ input for the RadioML port.', scope: 'The framework existed before the project; this is analysis and extension, not a new framework.', projects: ['urop'] },
+          { id: 'sensitivity-pruning', title: 'Pruning', evidence: 'project', source: 'Ran sensitivity pruning across sparsity settings, and fixed a threshold-tie bug so pruning met the exact target (682 → 691).', projects: ['urop'] },
+          { id: 'bib', title: 'Regularization', evidence: 'project', source: 'Analyzed and ran the existing BIB regularizer across configurations.', projects: ['urop'] },
+          { id: 'packing', title: 'LUT packing', evidence: 'project', source: 'Compared packing and similarity-based pairing settings against accuracy and estimated pin and slice reduction.', scope: 'Pin and slice figures are analytical estimates, not synthesis or board results.', projects: ['urop'] },
+          { id: 'hardening', title: 'LUT hardening', evidence: 'project', source: 'Separated conv-LUT hardening from activation hardening in the RadioML port.', projects: ['urop'] }
         ] },
-        { id: 'training', title: 'Training & evaluation', description: 'Building, training and comparing models.', children: [
+        { id: 'training', title: 'Training', description: 'Building, training and comparing models.', children: [
           { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop'], sources: ['rlwrld'] },
-          { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
-          { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
-          { id: 'ablation', title: 'Ablation design', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
-          { id: 'sweeps', title: 'Training sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each.', projects: ['urop'] }
+          { id: 'cnn', title: 'CNN architectures', evidence: 'project', source: 'Built the RadioML baseline 1-D CNN (60.36%) and a two-branch variant (61.90%).', projects: ['urop'] },
+          { id: 'ablation', title: 'Ablation studies', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
+          { id: 'sweeps', title: 'Experiment sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each, and wrote scripts to parse the logs.', projects: ['urop'] }
         ] },
         { id: 'diagnosis', title: 'Model diagnosis', description: 'Finding where and why a trained model fails.', children: [
-          { id: 'confusion', title: 'Confusion analysis', evidence: 'project', source: 'Traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
-          { id: 'snr', title: 'Per-SNR breakdown', evidence: 'project', source: 'Compared accuracy by class and signal-to-noise ratio.', projects: ['urop'] },
-          { id: 'confidence', title: 'Confidence margins', evidence: 'project', source: 'Built margin diagnostics for the RadioML failure analysis.', scope: 'Margin diagnostics, not calibrated uncertainty estimates.', projects: ['urop'] },
-          { id: 'pareto', title: 'Pareto frontier', evidence: 'project', source: 'Mapped the frontier between accuracy and estimated hardware cost.', scope: 'Hardware cost is an analytical estimate.', projects: ['urop'] },
-          { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] },
-          { id: 'log-parsing', title: 'Run log parsing', evidence: 'project', source: 'Wrote scripts to parse training logs and check pruning consistency.', projects: ['urop'] }
+          { id: 'confusion', title: 'Error analysis', evidence: 'project', source: 'Broke accuracy down by class and signal-to-noise ratio, and traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
+          { id: 'confidence', title: 'Confidence margins', evidence: 'project', source: 'Built margin diagnostics for the RadioML failure analysis.', scope: 'Margin diagnostics, not calibrated uncertainty estimates.', projects: ['urop'] }
         ] },
-        { id: 'matrix-algebra', title: 'Matrix algebra', evidence: 'studied', source: 'Learned in a matrix algebra course.', sources: ['coursework'] }
-      ]
-    },
-    {
-      id: 'signals', title: 'Signals & communications', color: '#A0662A',
-      description: 'Radio signal data and the input representations a model sees.',
-      items: [
-        { id: 'rf', title: 'RF signal classification', description: 'Modulation classification on RadioML IQ data.', children: [
-          { id: 'iq', title: 'IQ modulation classification', evidence: 'project', source: 'Classified modulation types from RadioML IQ samples.', projects: ['urop'] },
-          { id: 'bitplane', title: 'Bitplane IQ preprocessing', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes ([B,2,128] → [B,16,128]) for LUT layers.', projects: ['urop'] },
-          { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ.', projects: ['urop'] },
-          { id: 'input-representation', title: 'Input representation comparison', evidence: 'project', source: 'Compared raw IQ, instantaneous frequency and two-branch inputs.', projects: ['urop'] }
+        { id: 'rf', title: 'Signal classification', description: 'Modulation classification on RadioML IQ data.', children: [
+          { id: 'iq', title: 'Modulation classification', evidence: 'project', source: 'Classified modulation types from RadioML IQ samples.', projects: ['urop'] },
+          { id: 'bitplane', title: 'Signal preprocessing', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes for LUT layers, added an instantaneous-frequency input, and compared raw IQ, frequency and two-branch inputs.', projects: ['urop'] }
         ] },
-        { id: 'signals-systems', title: 'Signals and systems', evidence: 'studied', source: 'Learned in a signals and systems course.', sources: ['coursework'] },
-        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'Learned in an introductory communications course.', sources: ['coursework'] }
-      ]
-    },
-    {
-      id: 'hardware', title: 'Hardware', color: '#0E7C86',
-      description: 'RTL design and verification, an FPGA course lab, and IC study.',
-      items: [
-        { id: 'rtl', title: 'RTL design', description: 'Small digital designs written in Verilog.', children: [
-          { id: 'verilog', title: 'Verilog HDL', evidence: 'project', source: 'Used for the systolic array, the LUT/MAC comparison and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
-          { id: 'fsm', title: 'FSM design', evidence: 'project', source: 'A digital-lock FSM in UROP1000 and the systolic array controller.', projects: ['foundation', 'systolic'] },
-          { id: 'systolic-array', title: 'Systolic array', evidence: 'project', source: 'Built a 4 × 4 array from processing elements.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
-          { id: 'operand-skewing', title: 'Operand skewing', evidence: 'project', source: 'The input loader staggers operands to match the array timing.', projects: ['systolic'] },
-          { id: 'lut-mac-datapath', title: 'LUT vs MAC datapath', evidence: 'project', source: 'Two inference paths under the same input and control.', scope: 'No general speed claim beyond these compact designs.', projects: ['pipeline'] },
-          { id: 'valid-pipelines', title: 'Valid-signal pipelines', evidence: 'project', source: 'Latency follows out_valid; one extra register stage makes MAC one cycle later.', projects: ['pipeline'] },
-          { id: 'clocked-arithmetic', title: 'Clocked arithmetic', evidence: 'project', source: 'A clocked adder exercise in UROP1000.', projects: ['foundation'] }
-        ] },
-        { id: 'verification', title: 'Simulation & verification', description: 'Checking RTL behavior cycle by cycle.', children: [
-          { id: 'testbenches', title: 'Testbenches', evidence: 'project', source: 'Wrote testbenches for the systolic array, the LUT/MAC pipeline and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
-          { id: 'icarus', title: 'Icarus Verilog', evidence: 'project', source: 'Simulated the RTL projects with iverilog and vvp.', projects: ['systolic', 'pipeline', 'foundation'] },
-          { id: 'vcd', title: 'VCD waveforms', evidence: 'project', source: 'Testbenches dump VCD files for waveform inspection.', projects: ['systolic', 'foundation'] },
-          { id: 'gtkwave', title: 'GTKWave', evidence: 'project', source: 'Inspected VCD waveforms in GTKWave.', projects: ['pipeline', 'foundation'] },
-          { id: 'trace-export', title: 'Cycle trace export', evidence: 'project', source: 'The systolic testbench writes a per-cycle trace CSV.', projects: ['systolic'] },
-          { id: 'event-latency', title: 'Event-based latency', evidence: 'project', source: 'Measured in_valid → out_valid latency across 18 simulations.', projects: ['pipeline'] },
-          { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Plotted the systolic trace with Python and Plotly.', projects: ['systolic'] }
-        ] },
-        { id: 'fpga-lab', title: 'FPGA lab', description: 'Hands-on FPGA work in a course lab.', children: [
-          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'FPGA course lab: wrote an LED control circuit and its testbench in VHDL.', sources: ['coursework'] },
-          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'FPGA course lab: built and ran the design as a Vivado project.', sources: ['coursework'] },
-          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'FPGA course lab: synthesized and placed-and-routed for an Artix-7 FPGA.', sources: ['coursework'] },
-          { id: 'board-test', title: 'Bitstream & board test', evidence: 'lab', source: 'FPGA course lab: generated the bitstream and checked each lab on the board.', sources: ['coursework'] },
-          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'FPGA course mini project: minimized a state table and simulated the FSM.', sources: ['coursework'] }
-        ] },
-        { id: 'ic-circuits', title: 'IC & circuits', description: 'Studied in courses and in the UROP1000 report.', children: [
-          { id: 'rtl-to-gds', title: 'RTL-to-GDS flow', evidence: 'studied', source: 'Studied in UROP1000; synthesis and place-and-route were planned as next steps.', projects: ['foundation'] },
-          { id: 'tiny-tapeout', title: 'Tiny Tapeout', evidence: 'studied', source: 'The open-source tapeout route chosen in UROP1000.', projects: ['foundation'] },
-          { id: 'logic-basics', title: 'Logic design basics', evidence: 'studied', source: 'Logic gates, Karnaugh maps and flip-flops, studied in UROP1000.', projects: ['foundation'] },
-          { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'Learned in an electronic circuits course.', sources: ['coursework'] },
-          { id: 'ic-devices', title: 'IC devices', evidence: 'studied', source: 'Learned in an integrated circuit devices course.', sources: ['coursework'] },
-          { id: 'electro-robot', title: 'Electro-robot design', evidence: 'studied', source: 'Course with a robot-car lab project.', sources: ['coursework'] }
-        ] },
-        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'Learned in a computer organization course.', sources: ['coursework'] },
-        { id: 'troubleshooting', title: 'Verification & troubleshooting procedures', evidence: 'exercise', source: 'GE Aerospace job simulation: wrote verification and troubleshooting procedures for electrical distribution systems.', sources: ['ge'] }
-      ]
-    },
-    {
-      id: 'software', title: 'Software & data', color: '#8A5E9C',
-      description: 'The Python stack behind the analysis, and a design-space decision tool.',
-      items: [
-        { id: 'python-stack', title: 'Python stack', description: 'Libraries used across the projects.', children: [
-          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots and the design-space tool. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool'], sources: ['rlwrld'] },
-          { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
-          { id: 'pandas', title: 'pandas', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
-          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures.', projects: ['urop'] },
-          { id: 'seaborn', title: 'seaborn', evidence: 'project', source: 'UROP heatmaps.', projects: ['urop'] },
-          { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts and systolic trace plots.', projects: ['tool', 'systolic'] },
-          { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Local interface of the tested Python engine; the public version is a browser dashboard.', projects: ['tool'] },
-          { id: 'git', title: 'Git', evidence: 'project', source: 'Every project is published as a Git repository; used daily at the RLWRLD internship.', projects: ['urop', 'systolic', 'pipeline', 'tool'], sources: ['rlwrld'] },
-          { id: 'linux', title: 'Linux', evidence: 'project', source: 'UROP training ran on the lab’s Linux GPU server; Linux was the daily environment at the RLWRLD internship.', projects: ['urop'], sources: ['rlwrld'] },
-          { id: 'gpu-env', title: 'GPU environment setup', evidence: 'work', source: 'Set up the CUDA and PyTorch environment for NVIDIA’s video-to-data pipeline on a 16 GB GPU and resolved conflicts between dependency versions.', sources: ['rlwrld'] }
-        ] },
-        { id: 'design-space', title: 'Design-space analysis', description: 'Choosing among design candidates under constraints.', children: [
-          { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'Same results in the browser dashboard and the Python engine.', projects: ['tool'] },
-          { id: 'pareto-dominance', title: 'Pareto dominance', evidence: 'project', source: 'Computes the Pareto frontier and dominance strength.', scope: 'Checked against the Python engine on the full benchmark set.', projects: ['tool'] },
-          { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
-          { id: 'weight-sweep', title: 'Weight sensitivity sweep', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
-          { id: 'js-dashboard', title: 'Browser dashboard (JavaScript)', evidence: 'project', source: 'Feasibility, Pareto fronts and CSV parsing run in the browser, with no server.', projects: ['tool'] },
-          { id: 'benchmark-join', title: 'Benchmark data join', evidence: 'project', source: 'Joined HW-NAS-Bench device costs with NASLib accuracy for 15,625 cells.', projects: ['tool'] }
-        ] },
-        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'Learned in a C++ programming course.', sources: ['coursework'] },
-        { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'Learned in an introductory computer science course.', sources: ['coursework'] },
+        { id: 'matrix-algebra', title: 'Linear algebra', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
+        { id: 'signals-systems', title: 'Signals & systems', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
+        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
         { id: 'ml-self-study', title: 'ML fundamentals', evidence: 'studied', source: 'Self-study through AI Engineering from Scratch, started November 2026.' }
       ]
     },
     {
-      id: 'robotics', title: 'Robot learning data', color: '#B4536A',
-      description: 'Human demonstration data for robot learning, from the RLWRLD internship.',
+      id: 'hardware', title: 'Hardware', color: '#0E7C86',
+      description: 'RTL design and verification, FPGA work in a course lab, and chip-flow study.',
       items: [
-        { id: 'human-data', title: 'Human demonstration data', description: 'Turning human hand data into robot training data, and sourcing it.', children: [
+        { id: 'rtl', title: 'RTL design', description: 'Small digital designs written in Verilog.', children: [
+          { id: 'verilog', title: 'Verilog', evidence: 'project', source: 'Used for the systolic array, the LUT/MAC comparison and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
+          { id: 'fsm', title: 'FSM design', evidence: 'project', source: 'A digital-lock FSM in UROP1000 and the systolic array controller.', projects: ['foundation', 'systolic'] },
+          { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a 4 × 4 array from processing elements; the input loader staggers operands to match the array timing.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
+          { id: 'lut-mac-datapath', title: 'Datapath design', evidence: 'project', source: 'LUT and MAC inference paths under the same input and control, and a clocked adder in UROP1000.', scope: 'No general speed claim beyond these compact designs.', projects: ['pipeline', 'foundation'] },
+          { id: 'valid-pipelines', title: 'Pipelining', evidence: 'project', source: 'Latency follows out_valid; one extra register stage makes MAC one cycle later.', projects: ['pipeline'] }
+        ] },
+        { id: 'verification', title: 'Verification', description: 'Checking RTL behavior cycle by cycle.', children: [
+          { id: 'testbenches', title: 'Testbenches', evidence: 'project', source: 'Wrote testbenches for the systolic array, the LUT/MAC pipeline and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
+          { id: 'icarus', title: 'Icarus Verilog', evidence: 'project', source: 'Simulated the RTL projects with iverilog and vvp.', projects: ['systolic', 'pipeline', 'foundation'] },
+          { id: 'gtkwave', title: 'Waveform debugging', evidence: 'project', source: 'Dumped VCD files from the testbenches and inspected them in GTKWave.', projects: ['systolic', 'pipeline', 'foundation'] },
+          { id: 'trace-export', title: 'Cycle traces', evidence: 'project', source: 'The systolic testbench writes a per-cycle trace CSV, plotted with Python and Plotly.', projects: ['systolic'] },
+          { id: 'event-latency', title: 'Latency measurement', evidence: 'project', source: 'Measured in_valid → out_valid latency across 18 simulations.', projects: ['pipeline'] }
+        ] },
+        { id: 'fpga-lab', title: 'FPGA', description: 'Hands-on FPGA work in a course lab.', children: [
+          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'Course lab: wrote an LED control circuit and its testbench in VHDL.', sources: ['coursework'] },
+          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'Course lab: built and ran the design as a Vivado project.', sources: ['coursework'] },
+          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'Course lab: synthesized and placed-and-routed for an Artix-7 FPGA.', sources: ['coursework'] },
+          { id: 'board-test', title: 'Board bring-up', evidence: 'lab', source: 'Course lab: generated the bitstream and checked each lab on the board.', sources: ['coursework'] },
+          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'Course mini project: minimized a state table and simulated the FSM.', sources: ['coursework'] }
+        ] },
+        { id: 'ic-circuits', title: 'Chip flow', description: 'How a design becomes a chip, studied in the UROP1000 report.', children: [
+          { id: 'rtl-to-gds', title: 'RTL-to-GDS flow', evidence: 'studied', source: 'Studied in UROP1000; synthesis and place-and-route were planned as next steps.', projects: ['foundation'] },
+          { id: 'tiny-tapeout', title: 'Tiny Tapeout', evidence: 'studied', source: 'The open-source tapeout route chosen in UROP1000.', projects: ['foundation'] }
+        ] },
+        { id: 'logic-basics', title: 'Logic design', evidence: 'studied', source: 'Logic gates, Karnaugh maps and flip-flops, studied in UROP1000.', projects: ['foundation'] },
+        { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
+        { id: 'ic-devices', title: 'Semiconductor devices', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
+        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] }
+      ]
+    },
+    {
+      id: 'software', title: 'Software', color: '#8A5E9C',
+      description: 'The Python stack behind the analysis, the tools and environments around it, and data pipelines.',
+      items: [
+        { id: 'python-stack', title: 'Python & data', description: 'Python and the libraries used across the projects.', children: [
+          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots and the design-space tool. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool'], sources: ['rlwrld'] },
+          { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
+          { id: 'pandas', title: 'pandas', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
+          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures.', projects: ['urop'] },
+          { id: 'seaborn', title: 'seaborn', evidence: 'project', source: 'UROP heatmaps.', projects: ['urop'] }
+        ] },
+        { id: 'apps', title: 'Apps & dashboards', description: 'Interfaces for exploring results.', children: [
+          { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts and systolic trace plots.', projects: ['tool', 'systolic'] },
+          { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Local interface of the tested Python engine; the public version is a browser dashboard.', projects: ['tool'] },
+          { id: 'js-dashboard', title: 'JavaScript', evidence: 'project', source: 'The public dashboard runs feasibility checks, Pareto fronts and CSV parsing in the browser, with no server.', projects: ['tool'] }
+        ] },
+        { id: 'dev-env', title: 'Dev environment', description: 'Where the code runs and how it is kept.', children: [
+          { id: 'git', title: 'Git', evidence: 'project', source: 'Every project is published as a Git repository; used daily at the RLWRLD internship.', projects: ['urop', 'systolic', 'pipeline', 'tool'], sources: ['rlwrld'] },
+          { id: 'linux', title: 'Linux', evidence: 'project', source: 'UROP training ran on the lab’s Linux GPU server; Linux was the daily environment at the RLWRLD internship.', projects: ['urop'], sources: ['rlwrld'] },
+          { id: 'gpu-env', title: 'GPU environment setup', evidence: 'work', source: 'Set up the CUDA and PyTorch environment for NVIDIA’s video-to-data pipeline on a 16 GB GPU and resolved conflicts between dependency versions.', sources: ['rlwrld'] }
+        ] },
+        { id: 'human-data', title: 'Data pipelines', description: 'Getting data into a usable, checked form.', children: [
           { id: 'video-to-robot', title: 'Video-to-robot pipeline', evidence: 'work', source: 'Ran NVIDIA’s public video-to-data pipeline (depth, object tracking, hand and object pose) on our own videos, and traced its 1.5 to 2 times scale error to the focal-length estimate.', sources: ['rlwrld'] },
           { id: 'hand-retargeting', title: 'Hand retargeting', evidence: 'work', source: 'Broke down a teleoperation hand-retargeting pipeline stage by stage.', sources: ['rlwrld'] },
-          { id: 'capture-spec', title: 'Capture specification', evidence: 'work', source: 'Wrote the capture specification, collection SOP and acceptance criteria for multi-view hand-object data from external vendors.', sources: ['rlwrld'] },
-          { id: 'data-qa', title: 'Data QA pipeline', evidence: 'work', source: 'Designed staged quality checks for delivered capture data.', sources: ['rlwrld'] },
-          { id: 'format-validator', title: 'Delivery format validator', evidence: 'work', source: 'Built a validator for the delivery file format.', sources: ['rlwrld'] },
+          { id: 'data-qa', title: 'Data QA', evidence: 'work', source: 'Designed staged quality checks for delivered capture data.', sources: ['rlwrld'] },
+          { id: 'format-validator', title: 'Format validation', evidence: 'work', source: 'Built a validator for the delivery file format.', sources: ['rlwrld'] },
+          { id: 'benchmark-join', title: 'Dataset joining', evidence: 'project', source: 'Joined HW-NAS-Bench device costs with NASLib accuracy for 15,625 cells.', projects: ['tool'] }
+        ] },
+        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
+        { id: 'intro-cs', title: 'Programming fundamentals', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] }
+      ]
+    },
+    {
+      id: 'systems', title: 'Systems', color: '#A0662A',
+      description: 'Specifying what is needed, judging options against it, and checking that it works.',
+      items: [
+        { id: 'design-space', title: 'Trade-off analysis', description: 'Choosing among candidates under constraints.', children: [
+          { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'Same results in the browser dashboard and the Python engine.', projects: ['tool'] },
+          { id: 'pareto', title: 'Pareto analysis', evidence: 'project', source: 'Design-space tool: computes the Pareto frontier and dominance strength. UROP: mapped the frontier between accuracy and estimated hardware cost (Spearman ρ = −0.96).', scope: 'UROP hardware cost is an analytical estimate.', projects: ['tool', 'urop'] },
+          { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
+          { id: 'weight-sweep', title: 'Sensitivity analysis', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] }
+        ] },
+        { id: 'specs', title: 'Specs & sourcing', description: 'Writing down what is needed and comparing who can supply it.', children: [
+          { id: 'capture-spec', title: 'Requirements specification', evidence: 'work', source: 'Wrote the capture specification, collection SOP and acceptance criteria for multi-view hand-object data from external vendors.', sources: ['rlwrld'] },
           { id: 'vendor-evaluation', title: 'Vendor evaluation', evidence: 'work', source: 'Compared data vendors against common criteria and evaluated inbound offers.', sources: ['rlwrld'] }
-        ] }
+        ] },
+        { id: 'troubleshooting', title: 'Test procedures', evidence: 'exercise', source: 'GE Aerospace job simulation: wrote verification and troubleshooting procedures for electrical distribution systems.', sources: ['ge'] }
       ]
     }
   ]

@@ -1,0 +1,33 @@
+/* Skill tree shared by Home and Explore. Text and dots keep their screen size via --k (zoom). */
+.skill-tree{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+.skill-tree.is-panning{cursor:grabbing}
+.g-edge{vector-effect:non-scaling-stroke;stroke:var(--c);stroke-opacity:.38;stroke-width:1;transition:opacity .2s,stroke-width .2s,stroke-opacity .2s}
+.g-edge.to-area{stroke:#9aa3ad;stroke-width:1.5}
+.g-edge.to-topic{stroke-opacity:.6;stroke-width:1.4}
+.skill-tree.is-tracing .g-edge{opacity:.15}
+.skill-tree.is-tracing .g-edge.is-active{opacity:1;stroke-opacity:.95;stroke-width:2}
+.g-node{cursor:pointer;transition:opacity .2s}
+.g-node circle{fill:var(--c);stroke:#fff;stroke-width:calc(1.5px / var(--k,1));transition:stroke .2s,stroke-width .2s}
+.g-node.ev-studied circle{fill:#fff;stroke:var(--c);stroke-width:calc(1.8px / var(--k,1))}
+.g-root circle{fill:var(--ink)}
+.g-node text{font-size:calc(11.5px / var(--k,1));fill:#3d4651;paint-order:stroke;stroke:#fbfcfd;stroke-width:calc(3.5px / var(--k,1));stroke-linejoin:round;pointer-events:none;transition:opacity .2s,fill .2s}
+.g-skill.ev-studied text{fill:#6b7580}
+.g-topic text{font-size:calc(12px / var(--k,1));font-weight:600;fill:var(--c)}
+.g-area text{font-size:calc(15px / var(--k,1));font-weight:700;fill:var(--c)}
+.skill-tree.is-far .g-skill text{opacity:0}
+.skill-tree.is-tracing .g-node{opacity:.22}
+.skill-tree.is-tracing .g-node.is-active{opacity:1}
+.skill-tree.is-tracing .g-node.is-active text{opacity:1}
+.g-node.is-focus text{font-weight:700}
+.g-node.is-pinned circle{stroke:var(--c);stroke-width:calc(3px / var(--k,1))}
+.skill-tree.is-searching .g-node{opacity:.15}
+.skill-tree.is-searching .g-node.is-match{opacity:1}
+.skill-tree.is-searching .g-node.is-match text{opacity:1}
+.g-labels{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.g-edge,.g-node,.g-node text{transition:none}}
+/* Hover card */
+.graph-tip{position:absolute;z-index:5;max-width:260px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 18px #252a301f;pointer-events:none;display:flex;flex-direction:column;gap:2px;font-size:.82rem;line-height:1.35;color:var(--ink)}
+.graph-tip[hidden]{display:none}
+.graph-tip strong{font-size:.92rem;font-weight:600}
+.graph-tip .tip-kind{color:var(--c,#6b7580);font-weight:600;font-size:.76rem}
+.graph-tip .tip-line{color:var(--muted)}

@@ -1,18 +1,18 @@
-// Home: the skill graph in the top band. The point nearest the pointer lights up with its links.
+// Home: the skill tree in the top band. The point nearest the pointer lights up with its branch.
 (() => {
   const band = document.querySelector('.explore-band img');
-  if (!band || !window.SkillGraph) return;
+  if (!band || !window.SkillTree) return;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'band-graph'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', band.alt);
   band.replaceWith(svg);
-  const G = window.SkillGraph(svg, { interactive: false, pad: 70, maxFit: 1 });
+  const G = window.SkillTree(svg, { interactive: false, pad: 10, maxFit: 1.1, skillLabels: false });
   let current = null;
   svg.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    let best = null, bestD = 45;
+    let best = null, bestD = 40;
     G.nodes.forEach(n => {
-      if (!n.el) return;
-      const b = n.el.firstChild.getBoundingClientRect(), d = Math.hypot(b.x + b.width / 2 - e.clientX, b.y + b.height / 2 - e.clientY);
+      if (!n.el || n.kind === 'root') return;
+      const b = n.shape.getBoundingClientRect(), d = Math.hypot(b.x + b.width / 2 - e.clientX, b.y + b.height / 2 - e.clientY);
       if (d < bestD) { bestD = d; best = n.id; }
     });
     if (best !== current) { current = best; G.highlight(best); G.showTip(best && G.byId.get(best)); }
