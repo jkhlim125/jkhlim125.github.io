@@ -28,17 +28,22 @@ window.PORTFOLIO_TOPICS = {
         ] },
         { id: 'training', title: 'Training', description: 'Building, training and comparing models.', children: [
           { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop'], sources: ['rlwrld'] },
-          { id: 'cnn', title: 'CNN architectures', evidence: 'project', source: 'Built the RadioML baseline 1-D CNN (60.36%) and a two-branch variant (61.90%).', projects: ['urop'] },
+          { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
+          { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
           { id: 'ablation', title: 'Ablation studies', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
-          { id: 'sweeps', title: 'Experiment sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each, and wrote scripts to parse the logs.', projects: ['urop'] }
+          { id: 'sweeps', title: 'Experiment sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each.', projects: ['urop'] },
+          { id: 'log-parsing', title: 'Log parsing', evidence: 'project', source: 'Wrote scripts to parse training logs and check pruning consistency.', projects: ['urop'] }
         ] },
         { id: 'diagnosis', title: 'Model diagnosis', description: 'Finding where and why a trained model fails.', children: [
-          { id: 'confusion', title: 'Error analysis', evidence: 'project', source: 'Broke accuracy down by class and signal-to-noise ratio, and traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
-          { id: 'confidence', title: 'Confidence margins', evidence: 'project', source: 'Built margin diagnostics for the RadioML failure analysis.', scope: 'Margin diagnostics, not calibrated uncertainty estimates.', projects: ['urop'] }
+          { id: 'confusion', title: 'Error analysis', evidence: 'project', source: 'Traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
+          { id: 'snr', title: 'Per-SNR analysis', evidence: 'project', source: 'Compared accuracy by class and signal-to-noise ratio.', projects: ['urop'] },
+          { id: 'confidence', title: 'Confidence margins', evidence: 'project', source: 'Built margin diagnostics for the RadioML failure analysis.', scope: 'Margin diagnostics, not calibrated uncertainty estimates.', projects: ['urop'] },
+          { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the accuracy–cost trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] }
         ] },
         { id: 'rf', title: 'Signal classification', description: 'Modulation classification on RadioML IQ data.', children: [
           { id: 'iq', title: 'Modulation classification', evidence: 'project', source: 'Classified modulation types from RadioML IQ samples.', projects: ['urop'] },
-          { id: 'bitplane', title: 'Signal preprocessing', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes for LUT layers, added an instantaneous-frequency input, and compared raw IQ, frequency and two-branch inputs.', projects: ['urop'] }
+          { id: 'bitplane', title: 'Bitplane encoding', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes ([B,2,128] → [B,16,128]) for LUT layers.', projects: ['urop'] },
+          { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ and two-branch inputs.', projects: ['urop'] }
         ] },
         { id: 'matrix-algebra', title: 'Linear algebra', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
         { id: 'signals-systems', title: 'Signals & systems', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
@@ -53,15 +58,18 @@ window.PORTFOLIO_TOPICS = {
         { id: 'rtl', title: 'RTL design', description: 'Small digital designs written in Verilog.', children: [
           { id: 'verilog', title: 'Verilog', evidence: 'project', source: 'Used for the systolic array, the LUT/MAC comparison and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
           { id: 'fsm', title: 'FSM design', evidence: 'project', source: 'A digital-lock FSM in UROP1000 and the systolic array controller.', projects: ['foundation', 'systolic'] },
-          { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a 4 × 4 array from processing elements; the input loader staggers operands to match the array timing.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
+          { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a 4 × 4 array from processing elements.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
+          { id: 'operand-skewing', title: 'Operand skewing', evidence: 'project', source: 'The input loader staggers operands to match the array timing.', projects: ['systolic'] },
           { id: 'lut-mac-datapath', title: 'Datapath design', evidence: 'project', source: 'LUT and MAC inference paths under the same input and control, and a clocked adder in UROP1000.', scope: 'No general speed claim beyond these compact designs.', projects: ['pipeline', 'foundation'] },
           { id: 'valid-pipelines', title: 'Pipelining', evidence: 'project', source: 'Latency follows out_valid; one extra register stage makes MAC one cycle later.', projects: ['pipeline'] }
         ] },
         { id: 'verification', title: 'Verification', description: 'Checking RTL behavior cycle by cycle.', children: [
           { id: 'testbenches', title: 'Testbenches', evidence: 'project', source: 'Wrote testbenches for the systolic array, the LUT/MAC pipeline and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
           { id: 'icarus', title: 'Icarus Verilog', evidence: 'project', source: 'Simulated the RTL projects with iverilog and vvp.', projects: ['systolic', 'pipeline', 'foundation'] },
-          { id: 'gtkwave', title: 'Waveform debugging', evidence: 'project', source: 'Dumped VCD files from the testbenches and inspected them in GTKWave.', projects: ['systolic', 'pipeline', 'foundation'] },
-          { id: 'trace-export', title: 'Cycle traces', evidence: 'project', source: 'The systolic testbench writes a per-cycle trace CSV, plotted with Python and Plotly.', projects: ['systolic'] },
+          { id: 'vcd', title: 'VCD waveforms', evidence: 'project', source: 'Testbenches dump VCD files for waveform inspection.', projects: ['systolic', 'foundation'] },
+          { id: 'gtkwave', title: 'GTKWave', evidence: 'project', source: 'Inspected VCD waveforms in GTKWave.', projects: ['pipeline', 'foundation'] },
+          { id: 'trace-export', title: 'Cycle traces', evidence: 'project', source: 'The systolic testbench writes a per-cycle trace CSV.', projects: ['systolic'] },
+          { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Plotted the systolic trace with Python and Plotly.', projects: ['systolic'] },
           { id: 'event-latency', title: 'Latency measurement', evidence: 'project', source: 'Measured in_valid → out_valid latency across 18 simulations.', projects: ['pipeline'] }
         ] },
         { id: 'fpga-lab', title: 'FPGA', description: 'Hands-on FPGA work in a course lab.', children: [
@@ -119,7 +127,7 @@ window.PORTFOLIO_TOPICS = {
       items: [
         { id: 'design-space', title: 'Trade-off analysis', description: 'Choosing among candidates under constraints.', children: [
           { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'Same results in the browser dashboard and the Python engine.', projects: ['tool'] },
-          { id: 'pareto', title: 'Pareto analysis', evidence: 'project', source: 'Design-space tool: computes the Pareto frontier and dominance strength. UROP: mapped the frontier between accuracy and estimated hardware cost (Spearman ρ = −0.96).', scope: 'UROP hardware cost is an analytical estimate.', projects: ['tool', 'urop'] },
+          { id: 'pareto', title: 'Pareto analysis', evidence: 'project', source: 'Design-space tool: computes the Pareto frontier and dominance strength. UROP: mapped the frontier between accuracy and estimated hardware cost.', scope: 'UROP hardware cost is an analytical estimate.', projects: ['tool', 'urop'] },
           { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
           { id: 'weight-sweep', title: 'Sensitivity analysis', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] }
         ] },
