@@ -33,3 +33,14 @@
 }
 
 .detail-name{font-size:.95rem!important;color:var(--ink);margin:-6px 0 10px}
+
+/* Folding index groups */
+.fold-row{display:flex;align-items:center;gap:2px}
+.fold-row>.index-item,.fold-row>.index-heading{flex:1;min-width:0}
+.fold-row>.index-heading{margin:0}
+.fold-caret{all:unset;box-sizing:border-box;flex:none;width:20px;height:24px;display:grid;place-items:center;cursor:pointer;border-radius:4px}
+.fold-caret:hover{background:#eef1f5}
+.fold-caret:focus-visible{outline:2px solid var(--blue)}
+.fold-caret span{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #6b7580;transition:transform .15s}
+.index-group.is-folded .fold-caret span{transform:rotate(-90deg)}
+.index-group.is-folded>ul{display:none}

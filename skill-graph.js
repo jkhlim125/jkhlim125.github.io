@@ -17,19 +17,19 @@ window.SkillGraph = function (svg, opts = {}) {
     b.items.forEach(item => {
       if (item.children) {
         const topic = add({ ...item, kind: 'topic', area: b.id, color: b.color, children: undefined });
-        links.push({ s: topic, t: area, kind: 'area', len: 90, k: .04 });
-        item.children.forEach(c => { const n = add({ ...c, kind: 'skill', area: b.id, parent: item.id, color: b.color }); links.push({ s: n, t: topic, kind: 'tree', len: 32, k: .3 }); });
+        links.push({ s: topic, t: area, kind: 'area', len: 140, k: .03 });
+        item.children.forEach(c => { const n = add({ ...c, kind: 'skill', area: b.id, parent: item.id, color: b.color }); links.push({ s: n, t: topic, kind: 'tree', len: 52, k: .25 }); });
       } else {
         const n = add({ ...item, kind: 'skill', area: b.id, parent: b.id, color: b.color });
-        links.push({ s: n, t: area, kind: 'area', len: 70, k: .08 });
+        links.push({ s: n, t: area, kind: 'area', len: 110, k: .05 });
       }
     });
   });
   const skills = nodes.filter(n => n.kind === 'skill');
   skills.forEach(n => {
     // A studied skill can still belong to a project (read for it, not used in it): drawn dashed.
-    (n.projects || []).forEach(key => { const p = byId.get('p:' + key); if (p) links.push({ s: n, t: p, kind: n.evidence === 'studied' ? 'studied' : 'used', len: 75, k: .06 }); });
-    (n.sources || []).forEach(key => { const h = byId.get('s:' + key); if (h) links.push({ s: n, t: h, kind: h.kind === 'course' ? 'course' : 'used', len: h.kind === 'course' ? 55 : 75, k: .06 }); });
+    (n.projects || []).forEach(key => { const p = byId.get('p:' + key); if (p) links.push({ s: n, t: p, kind: n.evidence === 'studied' ? 'studied' : 'used', len: 120, k: .05 }); });
+    (n.sources || []).forEach(key => { const h = byId.get('s:' + key); if (h) links.push({ s: n, t: h, kind: h.kind === 'course' ? 'course' : 'used', len: h.kind === 'course' ? 120 : 120, k: .05 }); });
   });
   const neighbours = new Map(nodes.map(n => [n.id, new Set()]));
   links.filter(l => l.kind !== 'area').forEach(l => { neighbours.get(l.s.id).add(l.t.id); neighbours.get(l.t.id).add(l.s.id); });
@@ -44,7 +44,7 @@ window.SkillGraph = function (svg, opts = {}) {
     const used = skillsOf(p.id); if (!used.length) { p.x = 0; p.y = 0; return; } p.x = used.reduce((t, s) => t + s.x, 0) / used.length * .6; p.y = used.reduce((t, s) => t + s.y, 0) / used.length * .6;
   });
   nodes.forEach(n => { n.vx = 0; n.vy = 0; });
-  const charge = n => n.kind === 'project' ? -1100 : n.kind === 'course' ? -500 : n.kind === 'area' ? 0 : n.kind === 'topic' ? -420 : -150;
+  const charge = n => n.kind === 'project' ? -1900 : n.kind === 'course' ? -1200 : n.kind === 'area' ? 0 : n.kind === 'topic' ? -800 : -330;
   let alpha = 1, dragging = null;
   function tick() {
     for (let i = 0; i < nodes.length; i++) {
@@ -52,10 +52,10 @@ window.SkillGraph = function (svg, opts = {}) {
       for (let j = i + 1; j < nodes.length; j++) {
         const b = nodes[j]; let dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
         if (d2 < 1) { dx = rand() - .5; dy = rand() - .5; d2 = 1; }
-        if (d2 > 160000) continue;
+        if (d2 > 360000) continue;
         const f = alpha / d2, fa = charge(b) * f, fb = charge(a) * f;
         a.vx += dx * fa * .5; a.vy += dy * fa * .5; b.vx -= dx * fb * .5; b.vy -= dy * fb * .5;
-        const big = k => k === 'project' || k === 'course', min = big(a.kind) || big(b.kind) ? 34 : 14;
+        const big = k => k === 'project' || k === 'course', min = big(a.kind) && big(b.kind) ? 120 : big(a.kind) || big(b.kind) ? 48 : 24;
         if (a.kind !== 'area' && b.kind !== 'area' && d2 < min * min) { const d = Math.sqrt(d2), push = (min - d) / d * .25; a.vx -= dx * push; a.vy -= dy * push; b.vx += dx * push; b.vy += dy * push; }
       }
     }
@@ -64,7 +64,7 @@ window.SkillGraph = function (svg, opts = {}) {
       l.s.vx += dx * f; l.s.vy += dy * f; l.t.vx -= dx * f; l.t.vy -= dy * f;
     });
     nodes.forEach(n => {
-      n.vx -= n.x * .012 * alpha; n.vy -= n.y * .016 * alpha;
+      n.vx -= n.x * .007 * alpha; n.vy -= n.y * .010 * alpha;
       if (n === dragging) { n.vx = n.vy = 0; return; }
       n.vx *= .6; n.vy *= .6; n.x += n.vx; n.y += n.vy;
     });
@@ -113,7 +113,7 @@ window.SkillGraph = function (svg, opts = {}) {
     if (hub(n)) { n.text.setAttribute('x', 0); n.text.setAttribute('y', r + 15 / view.k); n.text.removeAttribute('dy'); }
     else n.text.setAttribute('x', r + 5 / view.k);
   });
-  const apply = () => { sized(); zoomLayer.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`); svg.style.setProperty('--k', view.k); svg.classList.toggle('is-close', view.k >= 1.5); opts.onZoom?.(view.k); };
+  const apply = () => { sized(); requestAnimationFrame(declutter); zoomLayer.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`); svg.style.setProperty('--k', view.k); svg.classList.toggle('is-close', view.k >= 1.5); opts.onZoom?.(view.k); };
   const toGraph = (cx, cy) => { const r = svg.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.k, y: (cy - r.top - view.y) / view.k }; };
   function zoomAt(k, cx, cy) {
     const r = svg.getBoundingClientRect(); cx ??= r.left + r.width / 2; cy ??= r.top + r.height / 2;
@@ -133,8 +133,19 @@ window.SkillGraph = function (svg, opts = {}) {
     const step = now => { const t = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - t, 3); view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; apply(); if (t < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
+  // Labels that would sit on top of a more important label are hidden until that point is active.
+  const rank = n => n.kind === 'project' ? 3 : n.kind === 'course' ? 2 : n.kind === 'topic' ? 1 : 0;
+  function declutter() {
+    const shown = [];
+    nodes.filter(n => n.el && n.kind !== 'skill').sort((a, b) => rank(b) - rank(a)).forEach(n => {
+      n.el.classList.remove('is-crowded');
+      const b = n.text.getBoundingClientRect(), pad = 3;
+      const hit = shown.some(o => b.left < o.right + pad && b.right > o.left - pad && b.top < o.bottom + pad && b.bottom > o.top - pad);
+      if (hit) n.el.classList.add('is-crowded'); else shown.push(b);
+    });
+  }
   let running = false;
-  function loop() { tick(); draw(); if (alpha > .004 || dragging) requestAnimationFrame(loop); else { running = false; if (!touched) fit(); } }
+  function loop() { tick(); draw(); if (alpha > .004 || dragging) requestAnimationFrame(loop); else { running = false; if (!touched) fit(); declutter(); } }
   function reheat(a = .3) { alpha = Math.max(alpha, a); if (!running) { running = true; requestAnimationFrame(loop); } }
 
   let pan = null, moved = false;

@@ -30,3 +30,5 @@
 .g-course text{font-size:calc(11.5px / var(--k,1));font-weight:600;fill:#56616d}
 line.g-course{stroke:#9aa3ad;stroke-opacity:.55}
 line.g-studied{stroke:var(--c);stroke-opacity:.5;stroke-dasharray:4 4}
+.g-node.is-crowded text{opacity:0}
+.skill-graph.is-tracing .g-node.is-crowded.is-active text,.g-node.is-crowded.is-focus text{opacity:1}

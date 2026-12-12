@@ -68,8 +68,22 @@
   }
 
   // ---------- index (collapsible), search, area chips ----------
-  const tree = document.querySelector('#indexTree'), search = document.querySelector('#skillSearch'), filters = document.querySelector('#areaFilters');
+  const tree = document.querySelector('#indexTree'), search = document.querySelector('#skillSearch');
   const indexItems = new Map();
+  // Each index group folds: a caret toggles its list; areas start folded.
+  function setFold(group, open, remember = true) {
+    group.classList.toggle('is-folded', !open);
+    const caret = group.querySelector('.fold-caret'); if (caret) caret.setAttribute('aria-expanded', String(open));
+    if (remember) group.dataset.open = String(open);
+  }
+  function foldRow(label, list, open) {
+    const row = el('div', 'fold-row'), caret = el('button', 'fold-caret');
+    caret.type = 'button'; caret.setAttribute('aria-label', 'Show or hide'); caret.append(el('span'));
+    caret.addEventListener('click', () => { const g = row.parentElement; setFold(g, g.classList.contains('is-folded')); });
+    row.append(caret, label);
+    queueMicrotask(() => setFold(row.parentElement, open));
+    return row;
+  }
   function indexButton(n) {
     const b = el('button', `index-item index-${hub(n) ? 'topic' : n.kind}${n.evidence ? ' evidence-' + n.evidence : ''}`);
     b.type = 'button'; b.style.setProperty('--branch', n.color); b.dataset.node = n.id;
@@ -80,28 +94,24 @@
     b.addEventListener('pointerleave', () => { preview = null; render(); });
     indexItems.set(n.id, b); return b;
   }
-  [['Experience', projectNodes], ['Courses', courses]].forEach(([heading, list]) => {
+  [['Experience', [...projectNodes, ...courses]]].forEach(([heading, list]) => {
     if (!list.length) return;
-    const box = el('div', 'index-group'); box.append(el('p', 'index-heading', heading));
+    const box = el('div', 'index-group');
     const ul = el('ul'); list.forEach(p => { const li = el('li'); li.append(indexButton(p)); ul.append(li); });
-    box.append(ul); tree.append(box);
+    box.append(foldRow(el('p', 'index-heading', heading), ul, true), ul); tree.append(box);
   });
   window.PORTFOLIO_TOPICS.branches.forEach(b => {
-    const area = byId.get(b.id), box = el('div', 'index-group'); box.append(indexButton(area));
-    const list = el('ul');
+    const area = byId.get(b.id), box = el('div', 'index-group');
+    const list = el('ul'); box.append(foldRow(indexButton(area), list, false));
     G.nodes.filter(n => (n.kind === 'topic' && n.area === b.id) || (n.kind === 'skill' && n.parent === b.id)).forEach(child => {
       const li = el('li'); li.append(indexButton(child));
       if (child.kind === 'topic') { const sub = el('ul'); skills.filter(s => s.parent === child.id).forEach(s => { const sl = el('li'); sl.append(indexButton(s)); sub.append(sl); }); li.append(sub); }
       list.append(li);
     });
     box.append(list); tree.append(box);
-    const chip = el('button', 'area-chip', b.title); chip.type = 'button'; chip.dataset.node = b.id; chip.style.setProperty('--branch', b.color);
-    chip.addEventListener('click', () => (pinned === b.id ? clear() : select(b.id, false))); filters.append(chip);
   });
-  const allChip = el('button', 'area-chip', 'All'); allChip.type = 'button'; allChip.dataset.node = ''; allChip.addEventListener('click', clear); filters.prepend(allChip);
   function syncIndex(id, active) {
     indexItems.forEach((b, key) => { b.classList.toggle('is-active', Boolean(id) && active.has(key)); b.setAttribute('aria-pressed', String(pinned === key)); });
-    filters.querySelectorAll('.area-chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.node ? pinned === c.dataset.node : !pinned)));
   }
   // Index toggle: hides the column and gives the graph the room.
   const layout = document.querySelector('.explore-layout'), indexToggle = document.querySelector('#indexToggle');
@@ -114,6 +124,7 @@
     if (q) G.nodes.forEach(n => { if (n.kind !== 'area' && [title(n), n.source || '', n.description || ''].join(' ').toLowerCase().includes(q)) hit.add(n.id); });
     G.mark(q ? hit : null);
     tree.querySelectorAll('li').forEach(li => { li.hidden = Boolean(q) && ![...li.querySelectorAll('button')].some(b => hit.has(b.dataset.node)); });
+    tree.querySelectorAll('.index-group').forEach(g => { const open = q ? [...g.querySelectorAll('.index-item')].some(b => hit.has(b.dataset.node)) : g.dataset.open === 'true'; setFold(g, open, false); });
     status.textContent = q ? `${hit.size} match${hit.size === 1 ? '' : 'es'} for “${search.value.trim()}”` : 'All skills and projects';
   });
   search.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const first = G.nodes.find(n => n.el?.classList.contains('is-match')); if (first) select(first.id); });

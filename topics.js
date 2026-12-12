@@ -10,6 +10,7 @@ window.PORTFOLIO_TOPICS = {
   },
   // The internship and other experience that skills also come from (no page of their own).
   sources: {
+    coursework: { kind: 'course', title: 'Coursework', name: 'HKUST courses and course labs', description: 'Things learned in HKUST courses, with labs where there was hands-on work.' },
     rlwrld: { kind: 'work', title: 'RLWRLD internship', name: 'Technical Strategist intern, RLWRLD (Jun to Dec 2026)', description: 'Robot foundation-model company. Worked on human demonstration data for robot learning.' },
     ge: { kind: 'exercise', title: 'GE Aerospace job simulation', name: 'GE Aerospace job simulation on Forage (Jan 2026)', description: 'Virtual job simulation on electrical distribution systems.' }
   },
@@ -29,7 +30,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'lut-operator', title: 'Custom LUT operator', evidence: 'project', source: 'Adapted LUTConv1d to 1-D IQ input for the RadioML port.', projects: ['urop'] }
         ] },
         { id: 'training', title: 'Training & evaluation', description: 'Building, training and comparing models.', children: [
-          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code.', projects: ['urop'] },
+          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop'], sources: ['rlwrld'] },
           { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
           { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
           { id: 'ablation', title: 'Ablation design', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
@@ -43,7 +44,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] },
           { id: 'log-parsing', title: 'Run log parsing', evidence: 'project', source: 'Wrote scripts to parse training logs and check pruning consistency.', projects: ['urop'] }
         ] },
-        { id: 'matrix-algebra', title: 'Matrix algebra', evidence: 'studied', source: 'MATH2111 course.' }
+        { id: 'matrix-algebra', title: 'Matrix algebra', evidence: 'studied', source: 'Learned in a matrix algebra course.', sources: ['coursework'] }
       ]
     },
     {
@@ -56,8 +57,8 @@ window.PORTFOLIO_TOPICS = {
           { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ.', projects: ['urop'] },
           { id: 'input-representation', title: 'Input representation comparison', evidence: 'project', source: 'Compared raw IQ, instantaneous frequency and two-branch inputs.', projects: ['urop'] }
         ] },
-        { id: 'signals-systems', title: 'Signals and systems', evidence: 'studied', source: 'ELEC2100 course.' },
-        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'ELEC1200 course.' }
+        { id: 'signals-systems', title: 'Signals and systems', evidence: 'studied', source: 'Learned in a signals and systems course.', sources: ['coursework'] },
+        { id: 'communication-systems', title: 'Communication systems', evidence: 'studied', source: 'Learned in an introductory communications course.', sources: ['coursework'] }
       ]
     },
     {
@@ -82,22 +83,22 @@ window.PORTFOLIO_TOPICS = {
           { id: 'event-latency', title: 'Event-based latency', evidence: 'project', source: 'Measured in_valid → out_valid latency across 18 simulations.', projects: ['pipeline'] },
           { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Plotted the systolic trace with Python and Plotly.', projects: ['systolic'] }
         ] },
-        { id: 'fpga-lab', title: 'FPGA lab', description: 'Hands-on FPGA work in the ELEC3310 course lab.', children: [
-          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'ELEC3310 lab: wrote an LED control circuit and its testbench in VHDL.' },
-          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'ELEC3310 lab: built and ran the design as a Vivado project.' },
-          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'ELEC3310 lab: synthesized and placed-and-routed for an Artix-7 FPGA.' },
-          { id: 'board-test', title: 'Bitstream & board test', evidence: 'lab', source: 'ELEC3310 lab: generated the bitstream and checked each lab on the board.' },
-          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'ELEC3310 mini project: minimized a state table and simulated the FSM.' }
+        { id: 'fpga-lab', title: 'FPGA lab', description: 'Hands-on FPGA work in a course lab.', children: [
+          { id: 'vhdl', title: 'VHDL', evidence: 'lab', source: 'FPGA course lab: wrote an LED control circuit and its testbench in VHDL.', sources: ['coursework'] },
+          { id: 'vivado', title: 'Vivado', evidence: 'lab', source: 'FPGA course lab: built and ran the design as a Vivado project.', sources: ['coursework'] },
+          { id: 'fpga-implementation', title: 'Synthesis & implementation', evidence: 'lab', source: 'FPGA course lab: synthesized and placed-and-routed for an Artix-7 FPGA.', sources: ['coursework'] },
+          { id: 'board-test', title: 'Bitstream & board test', evidence: 'lab', source: 'FPGA course lab: generated the bitstream and checked each lab on the board.', sources: ['coursework'] },
+          { id: 'state-minimization', title: 'State minimization', evidence: 'lab', source: 'FPGA course mini project: minimized a state table and simulated the FSM.', sources: ['coursework'] }
         ] },
         { id: 'ic-circuits', title: 'IC & circuits', description: 'Studied in courses and in the UROP1000 report.', children: [
           { id: 'rtl-to-gds', title: 'RTL-to-GDS flow', evidence: 'studied', source: 'Studied in UROP1000; synthesis and place-and-route were planned as next steps.', projects: ['foundation'] },
           { id: 'tiny-tapeout', title: 'Tiny Tapeout', evidence: 'studied', source: 'The open-source tapeout route chosen in UROP1000.', projects: ['foundation'] },
           { id: 'logic-basics', title: 'Logic design basics', evidence: 'studied', source: 'Logic gates, Karnaugh maps and flip-flops, studied in UROP1000.', projects: ['foundation'] },
-          { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'ELEC2400 course.' },
-          { id: 'ic-devices', title: 'IC devices', evidence: 'studied', source: 'ELEC3500 course.' },
-          { id: 'electro-robot', title: 'Electro-robot design', evidence: 'studied', source: 'ELEC1100 course.' }
+          { id: 'electronic-circuits', title: 'Electronic circuits', evidence: 'studied', source: 'Learned in an electronic circuits course.', sources: ['coursework'] },
+          { id: 'ic-devices', title: 'IC devices', evidence: 'studied', source: 'Learned in an integrated circuit devices course.', sources: ['coursework'] },
+          { id: 'electro-robot', title: 'Electro-robot design', evidence: 'studied', source: 'Course with a robot-car lab project.', sources: ['coursework'] }
         ] },
-        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'ELEC2350 course.' },
+        { id: 'computer-organization', title: 'Computer organization', evidence: 'studied', source: 'Learned in a computer organization course.', sources: ['coursework'] },
         { id: 'troubleshooting', title: 'Verification & troubleshooting procedures', evidence: 'exercise', source: 'GE Aerospace job simulation: wrote verification and troubleshooting procedures for electrical distribution systems.', sources: ['ge'] }
       ]
     },
@@ -125,8 +126,8 @@ window.PORTFOLIO_TOPICS = {
           { id: 'js-dashboard', title: 'Browser dashboard (JavaScript)', evidence: 'project', source: 'Feasibility, Pareto fronts and CSV parsing run in the browser, with no server.', projects: ['tool'] },
           { id: 'benchmark-join', title: 'Benchmark data join', evidence: 'project', source: 'Joined HW-NAS-Bench device costs with NASLib accuracy for 15,625 cells.', projects: ['tool'] }
         ] },
-        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'COMP2011 course.' },
-        { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'COMP1021 course.' },
+        { id: 'cpp', title: 'C++', evidence: 'studied', source: 'Learned in a C++ programming course.', sources: ['coursework'] },
+        { id: 'intro-cs', title: 'Intro to computer science', evidence: 'studied', source: 'Learned in an introductory computer science course.', sources: ['coursework'] },
         { id: 'ml-self-study', title: 'ML fundamentals', evidence: 'studied', source: 'Self-study through AI Engineering from Scratch, started November 2026.' }
       ]
     },
