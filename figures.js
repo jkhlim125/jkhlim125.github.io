@@ -257,7 +257,7 @@
         const g = el('g', {class: 'fig-col'}, svg);
         for (let pe = 0; pe < 16; pe++) {
           const on = Boolean(f.mask & (1 << pe));
-          el('rect', {x: m.l + i * cw + 1, y: m.t + pe * ch + 1, width: cw - 2, height: ch - 2, fill: on ? C.blue : C.canvas, opacity: on ? (i === sel ? 1 : 0.55) : 1}, g);
+          el('rect', {x: m.l + i * cw + 1, y: m.t + pe * ch + 1, width: cw - 2, height: ch - 2, fill: on ? (i === sel ? '#007439' : '#3f8a5f') : C.canvas}, g);
         }
         text(g, m.l + i * cw + cw / 2, h - m.b + 16, String(f.cycle), {'text-anchor': 'middle', class: 'fig-tick'});
         const lx0 = m.l + i * cw + 2;

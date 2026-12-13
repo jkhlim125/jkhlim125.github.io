@@ -15,7 +15,7 @@
 .systolic-story .trace-work .pe-grid{width:100%;max-width:560px}
 .systolic-story .trace-work .pe strong{font-size:clamp(1.4rem,3vw,2rem)}
 .systolic-story .pe{background:#e4e4e4;border:2px solid #0c0d12;border-radius:0}
-.systolic-story .pe.active{background:#2b2c33}
+.systolic-story .pe.active{background:#007439}
 .systolic-story #waveFig .fig-col rect[fill="#2f3037"]{fill:#2b2c33}
 .systolic-story .trace-intro button{border:2px solid #0c0d12;border-radius:0}
 @media(max-width:900px){.systolic-story .part .trace-work{grid-template-columns:1fr;gap:28px}.systolic-cell-lesson{grid-template-columns:1fr;gap:30px}.systolic-cell-copy{max-width:66ch}.systolic-cell-copy p{max-width:66ch}.systolic-pe-figure{justify-self:start;max-width:440px}.systolic-build{grid-template-columns:1fr;gap:22px}.systolic-build h2{max-width:none}}

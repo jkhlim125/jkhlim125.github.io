@@ -1,7 +1,7 @@
 // Reconstructed architecture and recorded per-layer counts. No inference or fabricated activations.
 (() => {
   const D=window.UROP_NETWORK;if(!D)return;
-  const C={ink:'#0c0d12',muted:'#666666',line:'#bcbcbc',pale:'#e4e4e4',accent:'#2f3037',light:'#616269'};
+  const C={ink:'#0c0d12',muted:'#666666',line:'#bcbcbc',pale:'#e4e4e4',accent:'#0c0d12',green:'#007439',light:'#616269'};
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const n=v=>v.toLocaleString('en-US');const pct=v=>(100*v).toFixed(1)+'%';
   const text=(x,y,s,size=15,fill=C.ink,anchor='start',weight=400)=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${esc(s)}</text>`;
@@ -36,7 +36,7 @@
       if(i<5)body+=path(`M${x+bw+8} ${cy}H${x+dx-7}`,C.ink,arrow);
       // Same layer order under the graph: bars show final removed input slots.
       const by=compact?369:333,bh=compact?25:21;
-      body+=rect(x,by,bw,bh,C.pale)+rect(x+bw*(1-l.fraction_removed),by,bw*l.fraction_removed,bh,C.accent);
+      body+=rect(x,by,bw,bh,C.pale)+rect(x+bw*(1-l.fraction_removed),by,bw*l.fraction_removed,bh,C.green);
       body+=text(x+bw/2,by+bh+25,pct(l.fraction_removed),compact?18:16,C.ink,'middle',active?600:400);
       body+='</g>';
       // Residuals: from each preceding convolution to the addition after this one.
@@ -55,7 +55,7 @@
     body+=path(`M${end} ${cy}H${hx-9}`,C.ink,arrow)+rect(hx,cy-25,compact?53:59,50,C.ink)+text(hx+(compact?26.5:29.5),cy+7,'11',24,'white','middle',600);
     body+=text(hx+(compact?26.5:29.5),cy+69,'classes',compact?18:16,C.ink,'middle');
     body+=text(hx+(compact?26.5:29.5),cy+91,'pool · linear',compact?16:15,C.muted,'middle');
-    body+=rect(x0,compact?317:292,12,12,C.accent)+text(x0+20,compact?328:303,'Pruned LUT inputs, by layer',compact?19:16,C.ink);
+    body+=rect(x0,compact?317:292,12,12,C.green)+text(x0+20,compact?328:303,'Pruned LUT inputs, by layer',compact?19:16,C.ink);
     body+=text(x0,compact?478:416,`${n(D.totals.pruned_inputs)} / ${n(D.totals.original_inputs)} input slots removed`,compact?19:16,C.muted);
     return `<svg xmlns="http://www.w3.org/2000/svg" class="un-svg" viewBox="0 0 ${W} ${H}" role="${compact?'img':'group'}" aria-label="RadioML LUT model: two input quantizers, six residual LUT convolutions and a linear classifier; recorded pruning fractions by layer"><style>.un-svg text{font-family:Helvetica,Arial,sans-serif}.un-svg path,.un-svg rect,.un-svg circle{stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}.un-svg .un-selection{stroke-width:3}.un-svg .un-layer{cursor:pointer}.un-svg .un-layer:focus{outline:none}.un-svg .un-layer:focus>rect:first-child{stroke:#0c0d12;stroke-width:3}</style><rect width="${W}" height="${H}" fill="#ffffff"/>${body}</svg>`;
   }
