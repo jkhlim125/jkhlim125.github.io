@@ -40,7 +40,7 @@
     host.dataset.selectedPart=part;
     host.querySelectorAll('[data-pipeline-part]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pipelinePart===part)));
     host.querySelectorAll('[data-register-group]').forEach(group=>{
-      group.setAttribute('opacity',part==='valid'||group.dataset.registerGroup===part?'1':'0.18');
+      group.setAttribute('opacity',part==='valid'||group.dataset.registerGroup===part?'1':'0.4');
     });
     host.querySelector('svg').setAttribute('aria-label',{
       shared:'Selected: shared input and feature registers',

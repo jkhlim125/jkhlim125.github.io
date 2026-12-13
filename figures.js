@@ -1,7 +1,7 @@
 // Interactive project figures. Each block runs only when its container is on the page.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const C = {ink: '#0c0d12', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#2f3037', accent: '#09793d', canvas: '#f3f3f3', faint: '#b8b8b8'};
+  const C = {ink: '#0c0d12', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#2f3037', accent: '#09793d', canvas: '#f3f3f3', faint: '#8c8c8c'};
   if(document.body.classList.contains('systolic-story')) C.blue='#2b2c33';
   if(document.body.classList.contains('pipeline-project')) {C.blue='#2b2c33';C.accent='#0c0d12';}
   if(document.body.classList.contains('ic-project')) {C.blue='#09793d';C.accent='#0c0d12';}
@@ -329,7 +329,7 @@
           const v = S[r.key][s0 + k] === 1;
           const yy = v ? hi : lo;
           d += `${k === -PRE ? 'M' : 'L'}${cx(k).toFixed(1)},${yy}L${(cx(k) + cw).toFixed(1)},${yy}`;
-          if (v) el('rect', {x: cx(k), y: hi, width: cw, height: lo - hi, fill: k === step ? C.blue : C.faint, opacity: k === step ? 0.75 : 0.15}, svg);
+          if (v) el('rect', {x: cx(k), y: hi, width: cw, height: lo - hi, fill: k === step ? C.blue : C.faint, opacity: k === step ? 0.75 : 0.35}, svg);
         }
         el('path', {d, fill: 'none', stroke: color, 'stroke-width': 2}, svg);
         if (r.key === 'out_valid_lut' || r.key === 'out_valid_mac') {
@@ -524,7 +524,7 @@
         const a = P(f), b = P(t), on = f === active;
         if (f === t) {
           const lx = a.x + rx * 0.5, ly = a.y + ry * 0.8;
-          el('path', {d: `M${lx - 14},${ly}C${lx - 22},${ly + 34} ${lx + 34},${ly + 34} ${lx + 18},${ly - 4}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': on ? 2 : 1.3, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
+          el('path', {d: `M${lx - 14},${ly}C${lx - 22},${ly + 34} ${lx + 34},${ly + 34} ${lx + 18},${ly - 4}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': 2, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
           const t2 = text(svg, lx + 34, ly + 26, cond, {class: 'fig-legend', fill: on ? C.blue : C.muted});
           t2.setAttribute('paint-order', 'stroke'); t2.style.stroke = '#ffffff'; t2.style.strokeWidth = '4px';
           return;
@@ -535,7 +535,7 @@
         let sx = a.x + ux * rx * 0.95, sy = a.y + uy * ry * 1.3, ex = b.x - ux * rx * 0.95, ey = b.y - uy * ry * 1.3;
         if (bend) { sx = a.x + ux * rx * 0.4; sy = a.y - ry; ex = b.x - ux * rx * 0.4; ey = b.y - ry - 2; }
         const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend;
-        el('path', {d: `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': on ? 2 : 1.3, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
+        el('path', {d: `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': 2, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
         const vertical = Math.abs(dx) < 1, off = bend ? 12 : (vertical ? 4 : -8);
         const lbl = text(svg, mx, my + off, cond, {'text-anchor': 'middle', class: 'fig-legend', fill: on ? C.blue : C.muted});
         lbl.setAttribute('paint-order', 'stroke'); lbl.style.stroke = '#ffffff'; lbl.style.strokeWidth = '4px';
