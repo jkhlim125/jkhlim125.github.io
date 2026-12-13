@@ -392,10 +392,10 @@
   if (typeof document === 'undefined') return;
   const CORE = window.DASH_CORE;
   const NS = 'http://www.w3.org/2000/svg';
-  const C = {ink: '#272727', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#007f75', accent: '#a04d78', canvas: '#f3f3f3', faint: '#b8b8b8'};
+  const C = {ink: '#0c0d12', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#2f3037', accent: '#09793d', canvas: '#f3f3f3', faint: '#b8b8b8'};
   const storyTheme=document.body.classList.contains('tool-story');
-  if(storyTheme){C.blue='#888888';C.accent='#272727';}
-  const frontColor=storyTheme?'#C14C39':'#00594f';
+  if(storyTheme){C.blue='#888888';C.accent='#0c0d12';}
+  const frontColor=storyTheme?'#1b8245':'#0c0d12';
   const STEPS = 1000;
 
   function el(tag, attrs = {}, parent) {
@@ -722,7 +722,7 @@
       drawLayer(1, P.l1[0], small ? P.l1[2] : P.l1[1]);
       ctx.globalAlpha = 1;
       // Pareto points as circles
-      ctx.fillStyle = P.par; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1;
+      ctx.fillStyle = P.par; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1;
       if (spec.pareto) {
         for (const i of spec.pareto) {
           if (xs[i] === null || ys[i] === null) continue;
@@ -757,7 +757,7 @@
         el('path', {d, fill: 'none', stroke: frontColor, 'stroke-width': 1.2, 'stroke-opacity': 0.75}, svg);
       }
       if (spec.sel >= 0 && grid_has(this, spec.sel)) {
-        el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: small ? 9 : 7, fill: 'none', stroke: C.accent, 'stroke-width': 2.2}, svg);
+        el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: small ? 9 : 7, fill: 'none', stroke: C.accent, 'stroke-width': 2}, svg);
         el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: 2, fill: C.accent}, svg);
       }
       host.setAttribute('aria-label', spec.aria);
@@ -1113,10 +1113,10 @@
       const mx = x1 + (x2 - x1) * t, my = y1 + (y2 - y1) * t;
       const text = OP_SHORT[op];
       const wd = text.length * 6.4 + 8;
-      parts.push(`<rect x="${mx - wd / 2}" y="${my - 8}" width="${wd}" height="15" fill="#fff" stroke="${C.line}" stroke-width=".7"/><text x="${mx}" y="${my + 3.5}" text-anchor="middle" font-size="10.5" fill="${col}">${text}</text>`);
+      parts.push(`<rect x="${mx - wd / 2}" y="${my - 8}" width="${wd}" height="15" fill="#ffffff" stroke="${C.line}" stroke-width=".7"/><text x="${mx}" y="${my + 3.5}" text-anchor="middle" font-size="10.5" fill="${col}">${text}</text>`);
     });
     nodes.forEach(([x, y], k) => {
-      parts.push(`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="${C.ink}" stroke-width="1.2"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" fill="${C.ink}">${lab[k]}</text>`);
+      parts.push(`<circle cx="${x}" cy="${y}" r="11" fill="#ffffff" stroke="${C.ink}" stroke-width="1.2"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" fill="${C.ink}">${lab[k]}</text>`);
     });
     return `<svg class="dash-cell" viewBox="0 0 220 144" role="img" aria-label="Cell structure, edge operations ${edges.map(([a, b], k) => `${a} to ${b} ${OP_SHORT[+code[k]]}`).join(', ')}">${parts.join('')}</svg>`;
   }
@@ -1140,7 +1140,7 @@
     for (const k of later) if (ac[k] > ac[bk]) bk = k;
     const bx = X(ep[bk]), by = Y(ac[bk]);
     const anchor = bx > W - 80 ? 'end' : 'start', tx = anchor === 'end' ? bx - 6 : bx + 6;
-    const mark = `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${C.accent}" stroke="#fff" stroke-width="1"/><text x="${tx.toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="${C.accent}">best ${ac[bk]}%</text>`;
+    const mark = `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.4" fill="${C.accent}" stroke="#ffffff" stroke-width="1"/><text x="${tx.toFixed(1)}" y="${(by - 6).toFixed(1)}" text-anchor="${anchor}" font-size="10" fill="${C.accent}">best ${ac[bk]}%</text>`;
     const spanTxt = spans.map((sp) => `${ep[sp[0]]}\u2013${ep[sp[sp.length - 1]]}`).join(' and ');
     return `<svg class="dash-spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="Logged test accuracy in ${spans.length} spans, epochs ${spanTxt}, whole percents, range ${lo} to ${hi} percent. Best of the later span ${ac[bk]} percent at epoch ${ep[bk]}.">${paths}${mark}</svg><div class="dash-spark-axis"><span>epoch ${e0}</span><span>${lo}\u2013${hi}% accuracy</span><span>epoch ${e1}</span></div><p class="dash-note">Logged test accuracy in two spans (epochs 80\u2013110 and 211 onward, whole percents). The headline value is the best of the later span.</p>`;
   }

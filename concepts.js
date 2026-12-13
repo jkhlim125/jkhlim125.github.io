@@ -26,7 +26,7 @@
     }
     return {svg, part};
   }
-  const box = (g, x, y, w, h, attrs = {}) => el('rect', {x, y, width: w, height: h, rx: 3, fill: '#fff', stroke: C.ink, 'stroke-width': 1.2, ...attrs}, g);
+  const box = (g, x, y, w, h, attrs = {}) => el('rect', {x, y, width: w, height: h, rx: 3, fill: '#ffffff', stroke: C.ink, 'stroke-width': 1.2, ...attrs}, g);
   const line = (g, x1, y1, x2, y2, attrs = {}) => el('line', {x1, y1, x2, y2, stroke: C.ink, 'stroke-width': 1.2, ...attrs}, g);
   const arrowDefs = (svg) => {
     const defs = el('defs', {}, svg);
@@ -41,7 +41,7 @@
     if (!d) return;
     const {svg, part} = d;
     const table = (g, x, y, size, dimCols = 0) => {
-      box(g, x, y, size, size, {fill: '#fff'});
+      box(g, x, y, size, size, {fill: '#ffffff'});
       const n = 8, c = size / n;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
         const on = ((i * 7 + j * 3) % 5) < 2;
@@ -93,7 +93,7 @@
     for (let i = 0; i < 4; i++) {
       for (let k = 0; k < 2; k++) {
         const x = x0 - 50 - (k + i) * 30, y = y0 + i * (s + gap) + s / 2;
-        el('rect', {x, y: y - 11, width: 24, height: 22, rx: 3, fill: '#fff', stroke: C.muted}, ga);
+        el('rect', {x, y: y - 11, width: 24, height: 22, rx: 3, fill: '#ffffff', stroke: C.muted}, ga);
         text(ga, x + 12, y + 4, `a${i}${k}`, {'text-anchor': 'middle', class: 'fig-tick', fill: C.ink});
       }
       line(ga, x0 - 18, y0 + i * (s + gap) + s / 2, x0 - 4, y0 + i * (s + gap) + s / 2, {stroke: C.muted, 'marker-end': ah});
@@ -104,7 +104,7 @@
     for (let j = 0; j < 4; j++) {
       for (let k = 0; k < 2; k++) {
         const x = x0 + j * (s + gap) + s / 2, y = y0 - 38 - (k + j) * 24;
-        el('rect', {x: x - 13, y, width: 26, height: 20, rx: 3, fill: '#fff', stroke: C.muted}, gb);
+        el('rect', {x: x - 13, y, width: 26, height: 20, rx: 3, fill: '#ffffff', stroke: C.muted}, gb);
         text(gb, x, y + 14, `b${k}${j}`, {'text-anchor': 'middle', class: 'fig-tick', fill: C.ink});
       }
       line(gb, x0 + j * (s + gap) + s / 2, y0 - 12, x0 + j * (s + gap) + s / 2, y0 - 2, {stroke: C.muted, 'marker-end': ah});
@@ -144,7 +144,7 @@
     const dots = (g, x, n, filled) => {
       for (let k = 0; k < n; k++) {
         const cx = x + 16 + (k % 9) * 13.5, cy = 50 + Math.floor(k / 9) * 13.5;
-        el('circle', {cx, cy, r: 4, fill: filled(k) ? C.blue : '#fff', stroke: C.blue, 'stroke-width': 1.1}, g);
+        el('circle', {cx, cy, r: 4, fill: filled(k) ? C.blue : '#ffffff', stroke: C.blue, 'stroke-width': 1.1}, g);
       }
     };
     col(10, `${fmt(cells.length)} cells`, `NAS-Bench-201 cells with a working output, each with CIFAR-10 accuracy and latency or energy on six devices (HW-NAS-Bench).`, (g, x) => dots(g, x, 99, () => true));
@@ -179,25 +179,25 @@
     stages.forEach((st, i) => {
       const x = 8 + i * (w + gap), y = 20;
       const g = part(el('g', {}, svg), st.msg);
-      el('rect', {x, y, width: w, height: 104, rx: 6, fill: st.done ? '#fff' : C.canvas, stroke: st.done ? C.blue : C.line, 'stroke-width': 1.4}, g);
+      el('rect', {x, y, width: w, height: 104, rx: 6, fill: st.done ? '#ffffff' : C.canvas, stroke: st.done ? C.blue : C.line, 'stroke-width': 1.4}, g);
       const cx = x + w / 2, cy = y + 50;
       if (i === 0) {
         [0, 1, 2, 3, 4].forEach((k) => line(g, x + 18 + (k % 2) * 10, y + 22 + k * 13, x + 18 + (k % 2) * 10 + [70, 50, 64, 40, 58][k], y + 22 + k * 13, {stroke: k % 2 ? C.blue : C.ink, 'stroke-width': 3, 'stroke-linecap': 'round'}));
       } else if (i === 1) {
-        const gate = (gx, gy) => el('path', {d: `M${gx},${gy - 10}h10a10,10 0 0 1 0,20h-10z`, fill: '#fff', stroke: C.ink, 'stroke-width': 1.3}, g);
+        const gate = (gx, gy) => el('path', {d: `M${gx},${gy - 10}h10a10,10 0 0 1 0,20h-10z`, fill: '#ffffff', stroke: C.ink, 'stroke-width': 1.3}, g);
         const ax = cx - 34, bx = cx + 6;
         gate(ax, cy - 18); gate(ax, cy + 18); gate(bx, cy);
         el('path', {d: `M${ax + 20},${cy - 18}h6v12h${bx - ax - 26}M${ax + 20},${cy + 18}h6v-12h${bx - ax - 26}`, fill: 'none', stroke: C.blue, 'stroke-width': 1.3}, g);
         [cy - 23, cy - 13, cy + 13, cy + 23].forEach((yy) => line(g, ax - 10, yy, ax, yy));
         line(g, bx + 20, cy, bx + 30, cy);
       } else if (i === 2) {
-        for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) el('rect', {x: x + 18 + c * 22, y: y + 22 + r * 22, width: 16, height: 14, fill: '#fff', stroke: C.faint}, g);
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) el('rect', {x: x + 18 + c * 22, y: y + 22 + r * 22, width: 16, height: 14, fill: '#ffffff', stroke: C.faint}, g);
         el('path', {d: `M${x + 26},${y + 36}v8h44v22h22`, fill: 'none', stroke: C.blue, 'stroke-width': 2}, g);
         el('path', {d: `M${x + 48},${y + 58}v-14h22`, fill: 'none', stroke: C.accent, 'stroke-width': 2}, g);
       } else {
         [[0, '#e3e3e3'], [8, '#e3e3e3'], [16, '#dddddd']].forEach(([o, f]) => el('rect', {x: x + 24 + o, y: y + 24 + o, width: 56, height: 44, fill: f, stroke: C.muted, opacity: 0.9}, g));
       }
-      el('circle', {cx: x + 16, cy: y + 124 + 22, r: 6, fill: st.done ? C.blue : '#fff', stroke: C.blue, 'stroke-width': 2}, g);
+      el('circle', {cx: x + 16, cy: y + 124 + 22, r: 6, fill: st.done ? C.blue : '#ffffff', stroke: C.blue, 'stroke-width': 2}, g);
       text(g, x + 28, y + 124 + 26, st.name, {class: 'fig-legend', 'font-weight': st.done ? 600 : 400});
       if (i < stages.length - 1) line(svg, x + w + 6, y + 52, x + w + gap - 6, y + 52, {stroke: C.muted, 'marker-end': ah});
     });

@@ -4,15 +4,16 @@
 window.SkillTree = function (svg, opts = {}) {
   const { projects, branches, sources = {} } = window.PORTFOLIO_TOPICS;
   const PROJECT_LABEL = { urop: 'UROP: LUT neural networks', foundation: 'UROP: Digital IC flow' };
-  const R = { area: 56, topic: 175, inner: 260, leaf: 385 };
+  // Explore draws topic names along their spokes, so its rings sit wider apart to keep those names clear of the skill ring.
+  const R = opts.topicsOutside ? { area: 56, topic: 175, inner: 260, leaf: 385 } : { area: 56, topic: 250, inner: 335, leaf: 485 };
   const GAP = 1.6; // empty leaf slots between areas
 
   // ---------- data ----------
   const nodes = [], byId = new Map();
   const add = n => { nodes.push(n); byId.set(n.id, n); return n; };
-  const root = add({ id: 'root', title: 'Skills', kind: 'root', color: '#272727', depth: 0 });
-  Object.entries(projects).forEach(([key, p]) => add({ ...p, id: 'p:' + key, key, kind: 'project', label: PROJECT_LABEL[key] || p.title, color: '#272727' }));
-  Object.entries(sources).forEach(([key, src]) => add({ ...src, id: 's:' + key, key, kind: src.kind === 'course' ? 'course' : 'project', sourceKind: src.kind, label: src.title, color: src.kind === 'course' ? '#6b7580' : '#272727' }));
+  const root = add({ id: 'root', title: 'Skills', kind: 'root', color: '#0c0d12', depth: 0 });
+  Object.entries(projects).forEach(([key, p]) => add({ ...p, id: 'p:' + key, key, kind: 'project', label: PROJECT_LABEL[key] || p.title, color: '#0c0d12' }));
+  Object.entries(sources).forEach(([key, src]) => add({ ...src, id: 's:' + key, key, kind: src.kind === 'course' ? 'course' : 'project', sourceKind: src.kind, label: src.title, color: src.kind === 'course' ? '#6b7580' : '#0c0d12' }));
   const leaves = [];
   branches.forEach(b => {
     add({ id: b.id, title: b.title, description: b.description, kind: 'area', color: b.color, parent: 'root', depth: 1 });
@@ -76,6 +77,11 @@ window.SkillTree = function (svg, opts = {}) {
     // Long area names break onto two lines so they stay clear of the topic names.
     const words = n.title.split(' ');
     if (n.kind === 'area' && words.length > 1) words.forEach((w, i) => { const t = svgEl('tspan', { dy: i ? '1.1em' : '-.2em' }); t.textContent = w; n.text.append(t); });
+    // On Explore, long topic names wrap onto two lines so they end before the ring of skills.
+    else if (n.kind === 'topic' && !opts.topicsOutside && n.title.length > 12 && words.length > 1) {
+      const cut = words.reduce((b, _, i) => Math.abs(words.slice(0, i).join(' ').length - n.title.length / 2) < Math.abs(words.slice(0, b).join(' ').length - n.title.length / 2) ? i : b, 1);
+      [words.slice(0, cut).join(' '), words.slice(cut).join(' ')].forEach((w, i) => { const t = svgEl('tspan', { dy: i ? '1.1em' : '-.55em' }); t.textContent = w; n.text.append(t); });
+    }
     else n.text.textContent = n.title;
     n.tag = svgEl('g', { class: cls, transform: `translate(${n.x} ${n.y})` }); n.tag.style.setProperty('--c', n.color); n.tag.append(n.text);
     if (n.kind !== 'root' && !(n.kind === 'skill' && opts.skillLabels === false)) labelLayer.append(n.tag);
@@ -136,7 +142,7 @@ window.SkillTree = function (svg, opts = {}) {
       const left = Math.cos(rad(n.angle)) < 0;
       n.tag.setAttribute('transform', `translate(${n.x} ${n.y}) rotate(${left ? n.angle + 180 : n.angle})`);
       n.text.setAttribute('text-anchor', left ? 'end' : 'start');
-      n.text.setAttribute('x', (left ? -1 : 1) * (r + 5 / k));
+      const tx = (left ? -1 : 1) * (r + 5 / k); n.text.setAttribute('x', tx); n.text.querySelectorAll('tspan').forEach(t => t.setAttribute('x', tx));
     });
   }
   const apply = () => {

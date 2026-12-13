@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450"><rect width="720" height="450" fill="white"/><g font-family="Helvetica,Arial,sans-serif" fill="#272727">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450"><rect width="720" height="450" fill="#ffffff"/><g font-family="Helvetica,Arial,sans-serif" fill="#0c0d12">
 <text x="36" y="46" font-size="28" font-weight="500">A clocked adder</text>
 <text x="36" y="78" font-size="19" fill="#737373">c captures a + b at the rising edge</text>
 <text x="45" y="160" font-size="29">a = 3</text><text x="45" y="240" font-size="29">b = 5</text>
-<path d="M130,151L204,192M130,231L204,192" fill="none" stroke="#007f75" stroke-width="2.5"/>
-<circle cx="235" cy="192" r="31" fill="white" stroke="#007f75" stroke-width="2"/><text x="235" y="204" font-size="37" fill="#007f75" text-anchor="middle">+</text>
-<path d="M266,192H356" stroke="#007f75" stroke-width="3"/><text x="310" y="174" font-size="28" fill="#007f75" text-anchor="middle">8</text>
-<rect x="356" y="133" width="215" height="127" rx="4" fill="white" stroke="#272727" stroke-width="2"/>
+<path d="M130,151L204,192M130,231L204,192" fill="none" stroke="#2f3037" stroke-width="2"/>
+<circle cx="235" cy="192" r="31" fill="#ffffff" stroke="#2f3037" stroke-width="2"/><text x="235" y="204" font-size="37" fill="#2f3037" text-anchor="middle">+</text>
+<path d="M266,192H356" stroke="#2f3037" stroke-width="3"/><text x="310" y="174" font-size="28" fill="#2f3037" text-anchor="middle">8</text>
+<rect x="356" y="133" width="215" height="127" rx="4" fill="#ffffff" stroke="#0c0d12" stroke-width="2"/>
 <text x="464" y="164" text-anchor="middle" font-size="24" fill="#737373">c</text>
-<text x="409" y="218" text-anchor="middle" font-size="40" fill="#737373">0</text><text x="462" y="214" text-anchor="middle" font-size="29" fill="#737373">→</text><text x="516" y="218" text-anchor="middle" font-size="40" fill="#007f75">8</text>
-<path d="M356,231l14,9l-14,9M571,192H663" stroke="#272727" fill="none" stroke-width="2"/>
-<text x="45" y="330" font-size="22" fill="#737373">clk</text><path d="M108,333H356V300H500V333H665" stroke="#272727" fill="none" stroke-width="2.5"/>
-<path d="M356,277V370" stroke="#007f75" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
-<text x="356" y="399" font-size="23" fill="#007f75" text-anchor="middle">Output updates here</text>
+<text x="409" y="218" text-anchor="middle" font-size="40" fill="#737373">0</text><text x="462" y="214" text-anchor="middle" font-size="29" fill="#737373">→</text><text x="516" y="218" text-anchor="middle" font-size="40" fill="#2f3037">8</text>
+<path d="M356,231l14,9l-14,9M571,192H663" stroke="#0c0d12" fill="none" stroke-width="2"/>
+<text x="45" y="330" font-size="22" fill="#737373">clk</text><path d="M108,333H356V300H500V333H665" stroke="#0c0d12" fill="none" stroke-width="2"/>
+<path d="M356,277V370" stroke="#2f3037" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="356" y="399" font-size="23" fill="#2f3037" text-anchor="middle">Output updates here</text>
 <text x="36" y="434" font-size="16" fill="#737373">Behavioural illustration; initial 0 is an example, not an RTL reset.</text></g></svg>

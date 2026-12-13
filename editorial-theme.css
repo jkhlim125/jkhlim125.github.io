@@ -1,0 +1,89 @@
+/* Hallmark Editorial colours on a white ground: cool-tilted black ink, grey steps for data, one printer's green (<5% of a screen). Type unchanged. */
+:root{
+ --e-ink:oklch(16% 0.012 280);--e-ink-2:oklch(29% 0.011 280);--e-muted:oklch(48% 0.010 75);
+ --e-rule:oklch(87% 0.006 85);--e-rule-2:oklch(64% 0.010 80);--e-well:oklch(97% 0.005 86);
+ --e-green:oklch(49% 0.130 152);
+ --ink:var(--e-ink);--muted:var(--e-muted);--line:var(--e-rule);--blue:var(--e-ink);--accent:var(--e-green)}
+html,body{background:#fff}
+body{color:var(--e-ink-2)}
+h1,h2,h3,h4{color:var(--e-ink)}
+:where(p,li,dd,dt,td,th,figcaption,label,summary) :where(strong,b){color:var(--e-ink)}
+a{color:var(--e-ink);text-decoration-color:var(--e-rule-2)}
+a:hover{color:var(--e-green);text-decoration-color:var(--e-green)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--e-green);outline-offset:3px}
+::selection{background:color-mix(in oklab,var(--e-green) 18%,transparent)}
+*{box-shadow:none!important}
+.fig-panel,.dash,.dash-plot,.graph-viewport,.atlas,.work-card img,button,select,input{border-radius:0!important}
+input[type=range],input[type=checkbox]{accent-color:var(--e-ink)}
+button[aria-pressed=true]:not(.dash-tabs button){background:var(--e-ink)!important;border-color:var(--e-ink)!important;color:#fff!important}
+summary{color:var(--e-ink)}summary:hover{color:var(--e-green)}
+.cv-actions .cv-primary{background:var(--e-ink);border-color:var(--e-ink);color:#fff}
+.cv-actions .cv-primary:hover,.cv-actions .cv-primary:focus-visible{background:var(--e-green);border-color:var(--e-green);color:#fff}
+@media (max-width:600px){.band-graph .g-topic text{display:none}}
+/* dashboard: underline tabs keep their own style; chips get room; cell ids in ink (green stays rare) */
+.dash-tabs{gap:0 28px}
+.dash-tabs button{padding:6px 0 8px}
+.dash-tabs button[aria-pressed=true]{border-bottom-color:var(--e-ink)}
+.dash-kind{padding:2px 8px;line-height:1.4;margin-left:2px}
+.dash-kind.is-est{border-color:var(--e-rule-2);color:var(--e-ink-2)}
+.dash-prow span:first-child{color:var(--e-ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--e-rule-2);text-underline-offset:3px}
+.dash-prow:hover span:first-child{color:var(--e-green)}
+/* ---------- layout pass: wider reading columns, captions under their figure, balanced text+figure pairs ---------- */
+:root{--measure:76ch}
+@media(min-width:901px){
+  /* section heading left, copy right: give the copy most of the row */
+  .part-head,.systolic-build,.tool-implementation,.page-end,.radio-training-intro{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:56px}
+  .part-copy p,.systolic-build p,.tool-implementation p,.radio-training-intro p,.notes-list dd{max-width:80ch}
+  /* captions of full-width figures start at the figure's left edge */
+  .part>.fig figcaption,.part>.artifact figcaption{margin-left:0;max-width:96ch}
+  /* text + figure pairs: copy one part, figure about one and a half; figure fills its column */
+  .systolic-cell-lesson,.tool-example,.radio-adaptation{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+  .systolic-cell-copy p,.tool-example-copy p,.radio-copy p{max-width:none}
+  .systolic-pe-figure,.tool-record,.radio-model-overview{max-width:none;width:100%;justify-self:stretch}
+  .systolic-pe-figure img,.tool-record img,.radio-model-overview img{width:100%;height:auto}
+  .ic-project .ic-lock-pair{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px}
+  .ic-project .ic-state-copy{max-width:none}
+  .ic-project .ic-section-head{max-width:none}
+  .ic-project .ic-section-head p{max-width:80ch}
+  .pipeline-project .pipeline-arithmetic{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:56px}
+  .pipeline-project .pipeline-principle{max-width:none}
+  .pipeline-project #pipelineRegisters{max-width:none}
+  #lookup{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:18px 56px}
+  #lookup .lut-steps p{max-width:none}
+  #conceptLut,#lookup>.lp-address-details{max-width:none}
+}
+@media(min-width:901px){
+  .systolic-cell-lesson{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #lockFig{margin-left:0}
+  .ic-project .ic-lock-pair>.fig .fig-svg{max-height:440px}
+  .systolic-pe-figure figcaption,.tool-record figcaption,.radio-model-overview figcaption{max-width:none}
+  .systolic-story .part .trace-work{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:start}
+}
+@media(min-width:901px){.systolic-story .trace-work .trace-intro{align-self:center}}
+/* Notes and limits: heading above, list across the full width (no empty left column) */
+@media(min-width:901px){
+  .part.notes .part-head{grid-template-columns:1fr;gap:20px}
+  .notes-list>div{grid-template-columns:220px minmax(0,1fr);gap:32px}
+  .notes-list dd{max-width:92ch}
+}
+@media(min-width:901px){.notes-list dd{max-width:none}.page-end{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+/* small sub-sections (h3): heading above its paragraph, not split into two columns */
+@media(min-width:901px){.radio-training-intro{grid-template-columns:1fr;gap:12px}.radio-training-intro p{max-width:92ch}}
+/* same at every width above phone size */
+@media(min-width:621px){
+  .part.notes .part-head{grid-template-columns:1fr;gap:20px}
+  .notes-list{width:100%}
+  .notes-list>div{grid-template-columns:200px minmax(0,1fr);gap:32px}
+  .notes-list dd{max-width:none}
+}
+/* ---------- pass 4: no half-empty two-column splits ----------
+   Section heading above its copy everywhere; parallel lists keep two columns sized to content. */
+@media(min-width:621px){
+  .part-head,.systolic-build,.tool-implementation,.about-block{grid-template-columns:1fr;gap:16px}
+  .part-head h2,.systolic-build h2,.tool-implementation h2{max-width:none}
+  .systolic-build h2 br,.tool-implementation h2 br{display:none}
+  .part-copy p,.systolic-build p,.tool-implementation p,.about-block p{max-width:92ch}
+  .notes-list>div{grid-template-columns:170px minmax(0,1fr);gap:24px}
+  .page-end{grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:80px}
+  .page-end>div:first-child{max-width:380px}
+}

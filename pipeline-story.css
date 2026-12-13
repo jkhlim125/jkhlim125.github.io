@@ -1,24 +1,24 @@
 /* Arithmetic, source registers, then the recorded control signals. */
-.pipeline-project{--blue:#5665A5;--accent:#5665A5}
+.pipeline-project{--blue:#2b2c33;--accent:#2b2c33}
 .pipeline-project .pipeline-arithmetic{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(0,1.65fr);gap:40px;align-items:start;margin:8px 0 64px}
 .pipeline-project .pipeline-principle{padding-top:6px;max-width:43ch}
 .pipeline-project .pipeline-principle h2{font-size:clamp(1.6rem,2.2vw,2rem);margin-bottom:20px}
 .pipeline-project .scoring-visual{width:100%;max-width:720px}
-.pipeline-project .pipeline-caution{max-width:72ch;margin-top:18px;padding-left:18px;border-left:3px solid #5665A5}
+.pipeline-project .pipeline-caution{max-width:72ch;margin-top:18px;padding-left:18px;border-left:3px solid #2b2c33}
 .pipeline-project #pipelineRegisters{max-width:1000px}
 .pipeline-project .pipeline-register-controls{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-.pipeline-project .pipeline-register-controls button{font:inherit;padding:8px 13px;border:1px solid #bcbcbc;background:white;color:#272727}
-.pipeline-project .pipeline-register-controls button[aria-pressed=true]{background:#5665A5;color:#fff;border-color:#5665A5}
-.pipeline-project .pipeline-register-scroll{overflow-x:auto;border-block:1px solid #ddd;padding:14px 0}
+.pipeline-project .pipeline-register-controls button{font:inherit;padding:8px 13px;border:1px solid #bcbcbc;background:#ffffff;color:#0c0d12}
+.pipeline-project .pipeline-register-controls button[aria-pressed=true]{background:#2b2c33;color:#ffffff;border-color:#2b2c33}
+.pipeline-project .pipeline-register-scroll{overflow-x:auto;border-block:1px solid #dddddd;padding:14px 0}
 .pipeline-project #pipelineRegisters svg{display:block;width:100%;min-width:950px}
 .pipeline-project .pipeline-register-note{font-size:.95rem;line-height:1.6;max-width:82ch;min-height:4.8em;padding-top:18px}
-.pipeline-project .scoring-svg [fill="#007f75"],.pipeline-project .fig-svg [fill="#007f75"]{fill:#5665A5}
-.pipeline-project .scoring-svg [stroke="#007f75"],.pipeline-project .fig-svg [stroke="#007f75"]{stroke:#5665A5}
-.pipeline-project .scoring-svg [style*="#007f75"],.pipeline-project .fig-svg [style*="#007f75"]{fill:#5665A5!important}
-.pipeline-project #conceptLutmac .scoring-svg path,.pipeline-project #conceptLutmac .scoring-svg line,.pipeline-project #conceptLutmac .scoring-svg circle{stroke-width:2.5px;vector-effect:non-scaling-stroke}
+.pipeline-project .scoring-svg [fill="#2f3037"],.pipeline-project .fig-svg [fill="#2f3037"]{fill:#2b2c33}
+.pipeline-project .scoring-svg [stroke="#2f3037"],.pipeline-project .fig-svg [stroke="#2f3037"]{stroke:#2b2c33}
+.pipeline-project .scoring-svg [style*="#2f3037"],.pipeline-project .fig-svg [style*="#2f3037"]{fill:#2b2c33!important}
+.pipeline-project #conceptLutmac .scoring-svg path,.pipeline-project #conceptLutmac .scoring-svg line,.pipeline-project #conceptLutmac .scoring-svg circle{stroke-width:2px;vector-effect:non-scaling-stroke}
 @media(max-width:1000px){.pipeline-project .pipeline-arithmetic{grid-template-columns:1fr;gap:24px}.pipeline-project .pipeline-principle{max-width:66ch;padding-top:0}}
 @media(max-width:719px){.pipeline-project .pipeline-register-note{min-height:0}.pipeline-project .pipeline-principle h2{font-size:1.5rem}}
 
 .pipeline-project .pipeline-register-controls button{cursor:pointer}
-.pipeline-project .pipeline-register-controls button:focus-visible{outline:3px solid #272727;outline-offset:3px}
-.pipeline-project #pipelineRegisters[data-selected-part="valid"] .pipeline-extra-stage rect{stroke:#272727;stroke-width:5;fill:#5665A5}
+.pipeline-project .pipeline-register-controls button:focus-visible{outline:3px solid #0c0d12;outline-offset:3px}
+.pipeline-project #pipelineRegisters[data-selected-part="valid"] .pipeline-extra-stage rect{stroke:#0c0d12;stroke-width:5;fill:#2b2c33}

@@ -2,8 +2,8 @@
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
-    urop: { title: 'LUT neural networks', href: 'project-lut.html', image: 'assets/study-lut.svg', alt: 'CIFAR-10 accuracy versus estimated input-pin reduction', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
-    systolic: { title: 'Systolic array', href: 'project-systolic.html', image: 'assets/study-systolic.svg', alt: 'Cycle trace of a 4 by 4 systolic array', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
+    urop: { title: 'LUT neural networks', href: 'project-lut.html', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
+    systolic: { title: 'Systolic array', href: 'project-systolic.html', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
     pipeline: { title: 'LUT vs MAC', href: 'project-pipeline.html', description: 'A controlled RTL comparison of LUT and MAC inference pipelines.' },
     tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A design-space dashboard for feasibility checks and Pareto fronts across devices. It runs on HW-NAS-Bench (15,625 cells, six devices), the UROP runs, or your own CSV.' },
     foundation: { title: 'Digital IC flow', href: 'project-ic.html', description: 'UROP1000 Verilog exercises and study of the Tiny Tapeout workflow.' }
@@ -16,7 +16,7 @@ window.PORTFOLIO_TOPICS = {
   },
   branches: [
     {
-      id: 'ml', title: 'Machine learning', color: '#007F75',
+      id: 'ml', title: 'Machine learning', color: '#2b519c',
       description: 'LUT-based neural networks, training and evaluation, and finding where a trained model fails.',
       items: [
         { id: 'lut-nn', title: 'LUT neural networks', description: 'Networks whose operators map onto FPGA lookup tables, studied in UROP1100.', children: [
@@ -52,7 +52,7 @@ window.PORTFOLIO_TOPICS = {
       ]
     },
     {
-      id: 'hardware', title: 'Hardware', color: '#A04D78',
+      id: 'hardware', title: 'Hardware', color: '#007439',
       description: 'RTL design and verification, FPGA work in a course lab, and chip-flow study.',
       items: [
         { id: 'rtl', title: 'RTL design', description: 'Small digital designs written in Verilog.', children: [
@@ -94,7 +94,7 @@ window.PORTFOLIO_TOPICS = {
       ]
     },
     {
-      id: 'software', title: 'Software', color: '#5665A5',
+      id: 'software', title: 'Software', color: '#a83825',
       description: 'The Python stack behind the analysis, the tools and environments around it, and data pipelines.',
       items: [
         { id: 'python-stack', title: 'Python & data', description: 'Python and the libraries used across the projects.', children: [
@@ -126,7 +126,7 @@ window.PORTFOLIO_TOPICS = {
       ]
     },
     {
-      id: 'systems', title: 'Systems', color: '#C14C39',
+      id: 'systems', title: 'Systems', color: '#0c0d12',
       description: 'Specifying what is needed, judging options against it, and checking that it works.',
       items: [
         { id: 'design-space', title: 'Trade-off analysis', description: 'Choosing among candidates under constraints.', children: [

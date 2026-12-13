@@ -10,7 +10,7 @@
 .work-list>h2,.work-list-heading{font-size:1.4rem;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:32px}
 .work-list-heading{margin-top:80px}
 .work-card{display:block;color:var(--ink);text-decoration:none}
-.work-card img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;border:1px solid var(--line);display:block}
+.work-card img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#ffffff;border:1px solid var(--line);display:block}
 .work-card h3{font-size:1.35rem;margin:4px 0 0}
 .work-card:hover h3{text-decoration:underline;text-underline-offset:5px}
 .work-card p{color:var(--muted);margin-top:8px;font-size:.98rem;line-height:1.5}

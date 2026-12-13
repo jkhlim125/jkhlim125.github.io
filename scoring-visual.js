@@ -40,7 +40,7 @@
     text(left,10,22,'16 addresses · class 0',{'font-size':13,fill:C.muted});
     table.forEach((score,i) => {
       const x=10+(i%4)*71,y=44+Math.floor(i/4)*54,on=i===address;
-      el('rect',{x,y,width:65,height:48,rx:3,fill:'#fff',stroke:on?C.blue:C.line,'stroke-width':on?2.5:1},left);
+      el('rect',{x,y,width:65,height:48,rx:3,fill:'#ffffff',stroke:on?C.blue:C.line,'stroke-width':on?2.5:1},left);
       text(left,x+7,y+14,i.toString(2).padStart(4,'0'),{'font-size':10,fill:on?C.blue:C.muted});
       text(left,x+46,y+36,score,{'font-size':23,'text-anchor':'middle',fill:on?C.blue:C.ink,'font-weight':on?600:400});
       if(on) el('circle',{cx:x+12,cy:y+32,r:4,fill:C.blue},left);

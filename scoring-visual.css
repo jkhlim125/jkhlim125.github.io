@@ -2,7 +2,7 @@
 .scoring-input{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .scoring-input p{font-size:.9rem;color:var(--muted);margin-bottom:10px}
 .scoring-bits{display:flex;gap:10px}
-.scoring-bits button{font:500 1.35rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;width:48px;height:44px;border:1px solid #aaa;border-radius:3px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.scoring-bits button{font:500 1.35rem/1 "Helvetica Neue",Helvetica,Arial,sans-serif;width:48px;height:44px;border:1px solid #aaaaaa;border-radius:3px;background:#ffffff;color:var(--ink);font-variant-numeric:tabular-nums}
 .scoring-bits button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);border-width:2px}
 .scoring-bits button:hover{background:var(--canvas)}
 .scoring-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}

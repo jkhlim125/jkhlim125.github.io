@@ -1,10 +1,10 @@
 // Interactive project figures. Each block runs only when its container is on the page.
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const C = {ink: '#272727', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#007f75', accent: '#a04d78', canvas: '#f3f3f3', faint: '#b8b8b8'};
-  if(document.body.classList.contains('systolic-story')) C.blue='#5665A5';
-  if(document.body.classList.contains('pipeline-project')) {C.blue='#5665A5';C.accent='#272727';}
-  if(document.body.classList.contains('ic-project')) {C.blue='#A04D78';C.accent='#272727';}
+  const C = {ink: '#0c0d12', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#2f3037', accent: '#09793d', canvas: '#f3f3f3', faint: '#b8b8b8'};
+  if(document.body.classList.contains('systolic-story')) C.blue='#2b2c33';
+  if(document.body.classList.contains('pipeline-project')) {C.blue='#2b2c33';C.accent='#0c0d12';}
+  if(document.body.classList.contains('ic-project')) {C.blue='#09793d';C.accent='#0c0d12';}
 
   function el(tag, attrs = {}, parent) {
     const node = document.createElementNS(NS, tag);
@@ -88,7 +88,7 @@
     const tip = tooltip(plot);
     let metric = 'pin';
     const ratios = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
-    const shade = (pr) => ['#70afa6', '#579b91', '#3e877d', '#267267', '#105e54', '#00483f'][ratios.indexOf(pr)] || C.blue;
+    const shade = (pr) => ['#6c6d75', '#53545c', '#3c3d44', '#25252c', '#101117', '#0c0d12'][ratios.indexOf(pr)] || C.blue;
     const label = {pin: 'Estimated pin reduction (%)', slice: 'Estimated slice reduction (%)'};
 
     function bestAtLeast(set, target) {
@@ -108,7 +108,7 @@
     function draw() {
       const H = narrow(plot.clientWidth) ? 330 : 400;
       const {svg, w, h} = makeSvg(plot, H);
-      const m = {l: 46, r: 18, t: 30, b: 44};
+      const m = {l: 46, r: 18, t: narrow(w) ? 54 : 30, b: 44};
       const x = scale(0, 100, m.l, w - m.r), y = scale(15, 62, h - m.b, m.t);
       const target = Number(slider.value);
       axes(svg, x, y, {xTicks: ticks(0, 100, 20), yTicks: ticks(20, 60, 10), xLabel: label[metric], yLabel: 'Max test accuracy (%)', w, h, m});
@@ -117,8 +117,8 @@
 
       const packed = rows.filter((r) => !r.base), base = rows.filter((r) => r.base);
       const line = (set) => set.map((r, i) => `${i ? 'L' : 'M'}${x(r[metric]).toFixed(1)},${y(r.acc).toFixed(1)}`).join('');
-      el('path', {d: line([...base].sort((a, b) => a[metric] - b[metric])), fill: 'none', stroke: C.faint, 'stroke-width': 1.5}, svg);
-      el('path', {d: line(frontier(packed)), fill: 'none', stroke: C.blue, 'stroke-width': 1.6, opacity: 0.55}, svg);
+      el('path', {d: line([...base].sort((a, b) => a[metric] - b[metric])), fill: 'none', stroke: C.faint, 'stroke-width': 2}, svg);
+      el('path', {d: line(frontier(packed)), fill: 'none', stroke: C.blue, 'stroke-width': 2, opacity: 0.55}, svg);
 
       const bp = bestAtLeast(packed, target), bb = bestAtLeast(base, target);
       const points = [...base, ...packed];
@@ -128,16 +128,16 @@
         if (r.base) {
           el('path', {d: `M${cx - 4},${cy - 4}L${cx + 4},${cy + 4}M${cx - 4},${cy + 4}L${cx + 4},${cy - 4}`, stroke: dim ? C.faint : C.muted, 'stroke-width': 2}, g);
         } else {
-          el('circle', {cx, cy, r: 3 + r.gs * 3, fill: shade(r.pr), opacity: dim ? 0.28 : 0.9, stroke: '#fff', 'stroke-width': 1}, g);
+          el('circle', {cx, cy, r: 3 + r.gs * 3, fill: shade(r.pr), opacity: dim ? 0.28 : 0.9, stroke: '#ffffff', 'stroke-width': 1}, g);
         }
-        if (r === bp || r === bb) el('circle', {cx, cy, r: 11, fill: 'none', stroke: r.base ? C.muted : C.blue, 'stroke-width': 1.6}, g);
+        if (r === bp || r === bb) el('circle', {cx, cy, r: 11, fill: 'none', stroke: r.base ? C.muted : C.blue, 'stroke-width': 2}, g);
         el('circle', {cx, cy, r: 12, fill: 'transparent'}, g);
         const show = () => tip.show(describe(r), cx, cy);
         g.addEventListener('pointerenter', show); g.addEventListener('focus', show);
         g.addEventListener('pointerleave', tip.hide); g.addEventListener('blur', tip.hide);
       });
 
-      const legendY = m.t - 14;
+      const legendY = narrow(w) ? m.t - 36 : m.t - 14;
       const lx = w - m.r - (narrow(w) ? 210 : 260);
       el('circle', {cx: lx, cy: legendY - 4, r: 4.5, fill: C.blue}, svg);
       text(svg, lx + 9, legendY, 'With packing', {class: 'fig-legend'});
@@ -186,7 +186,7 @@
       marks.forEach((k, i) => {
         el('rect', {x: x(k.from), y: m.t, width: x(k.to) - x(k.from), height: h - m.b - m.t, fill: C.canvas}, svg);
         if (!narrow(w) || i !== 1) {
-          const t = text(svg, x(k.from) + 4, m.t - 8, k.label, {class: 'fig-legend fig-muted'});
+          const t = text(svg, x(k.from) + 4, narrow(w) && i === 0 ? m.t - 26 : m.t - 8, k.label, {class: 'fig-legend fig-muted'});
           if (x(k.from) + 4 + t.getComputedTextLength() > w - m.r) { t.setAttribute('x', w - m.r); t.setAttribute('text-anchor', 'end'); }
         }
       });
@@ -194,12 +194,12 @@
       runs.forEach((r, i) => {
         const vals = r[series];
         const d = vals.map((v, j) => `${j ? 'L' : 'M'}${x(j + 1).toFixed(1)},${y(Math.max(Math.min(v, series === 'acc' ? 65 : 2.5), series === 'acc' ? 20 : 1)).toFixed(1)}`).join('');
-        el('path', {d, fill: 'none', stroke: colors[i], 'stroke-width': 1.5, opacity: 0.9}, svg);
+        el('path', {d, fill: 'none', stroke: colors[i], 'stroke-width': 2, opacity: 0.9}, svg);
       });
       const lx = w - m.r - 290;
       runs.forEach((r, i) => {
         const ox = lx + i * 140;
-        el('line', {x1: ox, x2: ox + 16, y1: 14, y2: 14, stroke: colors[i], 'stroke-width': 2.5}, svg);
+        el('line', {x1: ox, x2: ox + 16, y1: 14, y2: 14, stroke: colors[i], 'stroke-width': 2}, svg);
         text(svg, ox + 22, 18, r.label, {class: 'fig-legend'});
       });
       if (hover) {
@@ -268,7 +268,7 @@
         const hit = el('rect', {x: m.l + i * cw, y: m.t - 24, width: cw, height: 16 * ch + 48, fill: 'transparent', class: 'fig-scrub'}, g);
         hit.addEventListener('click', () => { slider.value = i; slider.dispatchEvent(new Event('input')); });
       });
-      el('rect', {x: m.l + sel * cw, y: m.t - 2, width: cw, height: 16 * ch + 4, fill: 'none', stroke: C.ink, 'stroke-width': 1.5}, svg);
+      el('rect', {x: m.l + sel * cw, y: m.t - 2, width: cw, height: 16 * ch + 4, fill: 'none', stroke: C.ink, 'stroke-width': 2}, svg);
       text(svg, (m.l + w - m.r) / 2, h - 2, 'Recorded cycle', {'text-anchor': 'middle', class: 'fig-axis'});
     }
     slider.addEventListener('input', draw);
@@ -331,7 +331,7 @@
           d += `${k === -PRE ? 'M' : 'L'}${cx(k).toFixed(1)},${yy}L${(cx(k) + cw).toFixed(1)},${yy}`;
           if (v) el('rect', {x: cx(k), y: hi, width: cw, height: lo - hi, fill: k === step ? C.blue : C.faint, opacity: k === step ? 0.75 : 0.15}, svg);
         }
-        el('path', {d, fill: 'none', stroke: color, 'stroke-width': 1.6}, svg);
+        el('path', {d, fill: 'none', stroke: color, 'stroke-width': 2}, svg);
         if (r.key === 'out_valid_lut' || r.key === 'out_valid_mac') {
           const L = r.key === 'out_valid_lut' ? lutL : macL;
           if (L !== null && L <= SPAN) text(svg, cx(L) + cw + 6, y0 + 16, `${L} cycles`, {class: 'fig-legend', fill: color, 'font-weight': 600});
@@ -407,7 +407,7 @@
         const cx = x(c.latency_cycles), cy = y(c.accuracy);
         const g = el('g', {class: 'fig-point', tabindex: 0, role: 'img', 'aria-label': `${c.config_id}: ${c.accuracy}% accuracy, ${c.latency_cycles} cycles, ${ok ? 'feasible' : 'fails a constraint'}${c === pick ? ', recommended' : ''}`}, svg);
         if (c === pick) el('circle', {cx, cy, r: 12, fill: 'none', stroke: C.blue, 'stroke-width': 2}, g);
-        el('circle', {cx, cy, r: 6, fill: ok ? C.blue : '#fff', stroke: ok ? C.blue : C.faint, 'stroke-width': 1.5}, g);
+        el('circle', {cx, cy, r: 6, fill: ok ? C.blue : '#ffffff', stroke: ok ? C.blue : C.faint, 'stroke-width': 2}, g);
         const right = cx > w - m.r - 90;
         text(g, right ? cx - 10 : cx + 10, cy - 8, c.config_id, {class: 'fig-legend', fill: ok ? C.ink : C.muted, 'text-anchor': right ? 'end' : 'start'});
         el('circle', {cx, cy, r: 14, fill: 'transparent'}, g);
@@ -461,15 +461,15 @@
         const x0 = m.l + i * cw;
         const yy = m.t + 4;
         d += s.edge ? `M${x0},${yy + 20}L${x0},${yy}L${x0 + cw / 2},${yy}L${x0 + cw / 2},${yy + 20}L${x0 + cw},${yy + 20}` : `M${x0},${yy + 20}L${x0 + cw},${yy + 20}`;
-        if (s.edge) el('path', {d: `M${x0 - 4},${yy + 12}L${x0},${yy + 6}L${x0 + 4},${yy + 12}`, fill: 'none', stroke: C.blue, 'stroke-width': 1.4}, svg);
+        if (s.edge) el('path', {d: `M${x0 - 4},${yy + 12}L${x0},${yy + 6}L${x0 + 4},${yy + 12}`, fill: 'none', stroke: C.blue, 'stroke-width': 2}, svg);
         ['a', 'b', 'c'].forEach((k, j) => {
           const y0 = m.t + 42 * (j + 1);
           const changed = i > 0 && hist[i - 1][k] !== s[k];
           el('rect', {x: x0 + 1, y: y0, width: cw - 2, height: 24, fill: k === 'c' ? (changed ? C.blue : '#f0f0f0') : C.canvas, rx: 2}, svg);
-          text(svg, x0 + cw / 2, y0 + 16, String(s[k]), {'text-anchor': 'middle', class: 'fig-tick', fill: k === 'c' && changed ? '#fff' : C.ink});
+          text(svg, x0 + cw / 2, y0 + 16, String(s[k]), {'text-anchor': 'middle', class: 'fig-tick', fill: k === 'c' && changed ? '#ffffff' : C.ink});
         });
       });
-      el('path', {d, fill: 'none', stroke: C.ink, 'stroke-width': 1.4}, svg);
+      el('path', {d, fill: 'none', stroke: C.ink, 'stroke-width': 2}, svg);
       const last = hist[hist.length - 1];
       readout.innerHTML = last.edge
         ? `Rising edge: c_reg takes a + b = <strong>${last.c}</strong>.`
@@ -526,7 +526,7 @@
           const lx = a.x + rx * 0.5, ly = a.y + ry * 0.8;
           el('path', {d: `M${lx - 14},${ly}C${lx - 22},${ly + 34} ${lx + 34},${ly + 34} ${lx + 18},${ly - 4}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': on ? 2 : 1.3, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
           const t2 = text(svg, lx + 34, ly + 26, cond, {class: 'fig-legend', fill: on ? C.blue : C.muted});
-          t2.setAttribute('paint-order', 'stroke'); t2.style.stroke = '#fff'; t2.style.strokeWidth = '4px';
+          t2.setAttribute('paint-order', 'stroke'); t2.style.stroke = '#ffffff'; t2.style.strokeWidth = '4px';
           return;
         }
         const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
@@ -538,13 +538,13 @@
         el('path', {d: `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': on ? 2 : 1.3, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
         const vertical = Math.abs(dx) < 1, off = bend ? 12 : (vertical ? 4 : -8);
         const lbl = text(svg, mx, my + off, cond, {'text-anchor': 'middle', class: 'fig-legend', fill: on ? C.blue : C.muted});
-        lbl.setAttribute('paint-order', 'stroke'); lbl.style.stroke = '#fff'; lbl.style.strokeWidth = '4px';
+        lbl.setAttribute('paint-order', 'stroke'); lbl.style.stroke = '#ffffff'; lbl.style.strokeWidth = '4px';
       });
       Object.keys(states).forEach((s) => {
         const p = P(s), on = s === active;
         const g = el('g', {class: 'fig-point', tabindex: 0, role: 'button', 'aria-pressed': String(on), 'aria-label': `${s}: ${states[s].note}`}, svg);
-        el('ellipse', {cx: p.x, cy: p.y, rx, ry, fill: on ? C.blue : '#fff', stroke: on ? C.blue : C.faint, 'stroke-width': 1.5}, g);
-        text(g, p.x, p.y + 5, narrow(w) ? s.replace('_PASSCODE', '') : s, {'text-anchor': 'middle', class: 'fig-tick', fill: on ? '#fff' : C.ink, 'font-weight': 600});
+        el('ellipse', {cx: p.x, cy: p.y, rx, ry, fill: on ? C.blue : '#ffffff', stroke: on ? C.blue : C.faint, 'stroke-width': 2}, g);
+        text(g, p.x, p.y + 5, narrow(w) ? s.replace('_PASSCODE', '') : s, {'text-anchor': 'middle', class: 'fig-tick', fill: on ? '#ffffff' : C.ink, 'font-weight': 600});
         const pick = () => { active = s; draw(); plot.querySelector('[aria-pressed="true"]')?.focus(); };
         g.addEventListener('click', pick);
         g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });

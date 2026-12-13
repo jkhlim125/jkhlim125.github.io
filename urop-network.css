@@ -15,9 +15,9 @@
 #uropNetwork .un-total-line span{font-size:.85rem;color:var(--muted)}
 #uropNetwork .un-count-bar{height:28px;display:flex;background:#e4e4e4}
 #uropNetwork .un-count-bar span{background:#e4e4e4}
-#uropNetwork .un-count-bar b{background:#007f75}
+#uropNetwork .un-count-bar b{background:#2f3037}
 #uropNetwork .un-count-labels{display:flex;justify-content:space-between;gap:16px;font-size:.85rem;margin:9px 0 16px;font-variant-numeric:tabular-nums}
-#uropNetwork .un-count-labels span:last-child{color:#007f75}
+#uropNetwork .un-count-labels span:last-child{color:#2f3037}
 #uropNetwork .un-evidence{font-size:.78rem;color:var(--muted);max-width:100ch;border-top:1px solid var(--line);padding-top:16px}
 #uropNetwork .un-curve-link{display:inline-block;font-size:.9rem;margin-top:14px}
 @media(max-width:719px){#uropNetwork .un-inspector{grid-template-columns:1fr;gap:20px}#uropNetwork .un-intro{display:block}#uropNetwork .un-scope{max-width:none;margin-top:10px}}

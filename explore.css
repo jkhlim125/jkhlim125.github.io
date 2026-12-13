@@ -29,7 +29,7 @@
 .node-topic{font-size:17px;font-weight:600}.node-topic .node-label{max-width:118px}.node-topic .node-dot{width:14px;height:14px}
 .node-area{font-size:20px;font-weight:600}.node-area .node-dot{width:18px;height:18px}
 .node-area .node-label{left:50%;top:-10px;transform:translate(-50%,-100%);width:190px;max-width:none;text-align:center}
-.node-root{width:82px;height:82px;color:white;font-size:16px;font-weight:600}.node-root .node-dot{width:82px;height:82px}.node-root .node-label{left:50%;top:50%;transform:translate(-50%,-50%);width:70px;text-align:center}
+.node-root{width:82px;height:82px;color:#ffffff;font-size:16px;font-weight:600}.node-root .node-dot{width:82px;height:82px}.node-root .node-label{left:50%;top:50%;transform:translate(-50%,-50%);width:70px;text-align:center}
 .atlas-node:hover,.atlas-node:focus-visible{z-index:3}
 .atlas-stage.is-tracing .atlas-edge{opacity:.08}.atlas-stage.is-tracing .atlas-edge.is-active{opacity:.95;stroke-width:2.7}
 .atlas-stage.is-tracing .atlas-node:not(.is-active) .node-dot{opacity:.23}.atlas-stage.is-tracing .atlas-node:not(.is-active):not(.node-root){color:#89929c}
