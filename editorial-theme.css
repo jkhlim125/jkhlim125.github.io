@@ -87,3 +87,5 @@ summary{color:var(--e-ink)}summary:hover{color:var(--e-green)}
   .page-end{grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:80px}
   .page-end>div:first-child{max-width:380px}
 }
+/* Home research cards: same image column and text start for both */
+@media(min-width:901px){.work-card.compact.medium{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:44px}.work-card.compact.medium img{aspect-ratio:16/10}}
