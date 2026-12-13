@@ -10,48 +10,48 @@
 <section class="work-list" id="projects" aria-labelledby="research-title">
 <h2 id="research-title">Research</h2>
 <a class="work-card featured" href="project-lut.html">
-<img src="assets/lut-network-overview.svg" alt="LUT-network input pruning and shared input sets in the analytical packing model" loading="lazy">
+<img src="assets/urop-radioml-model.svg" alt="RadioML LUT model with six convolution layers, tensor dimensions and recorded per-layer pruning fractions" loading="lazy">
 <div>
 <p class="work-type">UROP1100 · Prof. Wei Zhang</p>
 <h3>LUT neural networks</h3>
-<p>Can FPGA lookup tables replace multipliers in a neural network, and what does shrinking them cost?</p>
-<p class="work-result">Pruning fix: 682 → 691. RadioML: 40% with pruning first, 29% without (one pair of runs).</p>
+<p>Pruning and packing experiments on CIFAR-10, extended to radio-signal classification.</p>
+<p class="work-result">RadioML final test: 40% with pruning first, 29% in the control; one seed each.</p>
 <p class="work-tools">Python · PyTorch · pandas</p>
 </div>
 </a>
 <a class="work-card compact medium" href="project-ic.html">
-<img src="assets/clocked-adder-overview.svg" alt="A clocked adder captures 3 plus 5 at the rising edge; the initial output zero is illustrative" loading="lazy">
+<img src="assets/ic-project.svg" alt="A 32-bit adder feeding a 33-bit clocked register, above the intended four-state digital-lock topology" loading="lazy">
 <div>
 <p class="work-type">UROP1000</p>
-<h3>First steps in digital IC design</h3>
-<p>How is a clocked circuit described in RTL, and which steps take it to a chip layout?</p>
-<p class="work-result">A clocked adder and a digital lock in Verilog, with testbenches. Synthesis and layout were studied, not run.</p>
+<h3>Digital logic in Verilog</h3>
+<p>A registered adder and a four-state digital lock in Verilog.</p>
+<p class="work-result">RTL exercises; synthesis and layout covered as study topics.</p>
 <p class="work-tools">Verilog · Icarus Verilog · Tiny Tapeout</p>
 </div>
 </a>
 <h2 class="work-list-heading">Projects</h2>
 <div class="work-row">
 <a class="work-card" href="project-systolic.html">
-<img src="assets/study-systolic.svg" alt="Recorded MAC activity across the sixteen processing elements" loading="lazy">
+<img src="assets/systolic-project.svg" alt="Recorded cycle 6: partial sums and active cells in a 4 by 4 array, beside staggered loader input windows" loading="lazy">
 <p class="work-type">RTL implementation</p>
-<h3>Inside a systolic array</h3>
-<p>How a grid of multiply&#8211;accumulate cells computes a matrix product.</p>
-<p class="work-result">13 cycles per product; 3N baseline is 12.</p>
+<h3>4 × 4 systolic array</h3>
+<p>Matrix multiplication in Verilog using multiply–accumulate cells.</p>
+<p class="work-result">4 × 4 array; four reference products pass in simulation.</p>
 <p class="work-tools">Verilog · Icarus Verilog · Python</p>
 </a>
 <a class="work-card" href="project-pipeline.html">
-<img src="assets/scoring-rule-overview.svg" alt="The same four input bits select a stored class score or produce a weighted sum" loading="lazy">
-<p class="work-type">Controlled comparison</p>
+<img src="assets/pipeline-project.svg" alt="Class-0 LUT selects score 2 at input 1011; MAC computes score 3 with registered products and score" loading="lazy">
+<p class="work-type">RTL scoring study</p>
 <h3>LUT vs MAC</h3>
-<p>What happens to latency if only the scoring stage switches from lookup to multiply&#8211;accumulate?</p>
-<p class="work-result">LUT 4 cycles, MAC 5, in all 18 runs.</p>
+<p>Lookup-table and pipelined multiply–accumulate scoring in Verilog.</p>
+<p class="work-result">Output-valid offsets: 4 and 5 cycles; result alignment remains unverified.</p>
 <p class="work-tools">Verilog · Icarus Verilog</p>
 </a>
 <a class="work-card" href="project-tool.html">
-<img src="assets/study-tool.svg?v=2" alt="Sampled HW-NAS-Bench network cells by FPGA latency estimate and accuracy" loading="lazy">
+<img src="assets/tool-project.svg" alt="Saved Edge GPU benchmark points: a 90% accuracy constraint leaves 8,677 cells and a 15-cell Pareto front" loading="lazy">
 <p class="work-type">Interactive tool</p>
-<h3>Choosing within constraints</h3>
-<p>Which network designs fit a hardware budget, and is the best one on one device still the best on another?</p>
+<h3>Hardware-aware model selection</h3>
+<p>A browser dashboard for comparing network designs by accuracy and device cost.</p>
 <p class="work-result">15,625 cells on six devices.</p>
 <p class="work-tools">JavaScript · Python · HW-NAS-Bench</p>
 </a>

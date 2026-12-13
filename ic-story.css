@@ -1,0 +1,31 @@
+/* Completed RTL exercises lead; physical-design study stays subordinate. */
+.ic-project{--blue:#A04D78;--accent:#A04D78}
+.ic-project .ic-exercise{margin:12px 0 72px;scroll-margin-top:24px}
+.ic-project .ic-section-head{margin-bottom:28px;max-width:76ch}
+.ic-project .ic-section-head h2,.ic-project .ic-state-copy h2{font-size:clamp(1.6rem,2.2vw,2rem);line-height:1.15;margin-bottom:20px}
+.ic-project .ic-adder-pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;align-items:start}
+.ic-project .ic-adder-pair>.artifact,.ic-project .ic-adder-pair>.fig{margin:0;min-width:0}
+.ic-project .ic-adder-pair .figure-open{background:#252525;padding:16px}
+.ic-project .ic-lock-pair{display:grid;grid-template-columns:minmax(250px,.7fr) minmax(0,1.3fr);gap:42px;align-items:start}
+.ic-project .ic-state-copy{max-width:47ch}
+.ic-project .ic-state-sequence{margin:24px 0}
+.ic-project .ic-state-sequence>div{padding:10px 0;border-top:1px solid #ddd}
+.ic-project .ic-state-sequence dt{font-size:.82rem;font-weight:600;margin:0 0 4px}
+.ic-project .ic-state-sequence dd{font-size:.95rem;line-height:1.5;margin:0}
+.ic-project .ic-source-caveat{font-size:.85rem;line-height:1.55;color:#666}
+.ic-project .ic-lock-pair>.fig{margin:0;min-width:0}
+.ic-project .ic-study{margin:0 0 52px;border-top:1px solid #ddd}
+.ic-project .ic-study details{padding:18px 0;border-bottom:1px solid #ddd}
+.ic-project .ic-study summary{cursor:pointer;font-size:1rem;font-weight:500}
+.ic-project .ic-study details>p{margin-top:18px;max-width:75ch;font-size:.95rem}
+.ic-project .ic-study .concept{max-width:720px;margin-top:20px}
+.ic-project .ic-study .concept-note{min-height:0}
+.ic-project .ic-hero{margin:22px 0 0;width:100%;max-width:660px}
+.ic-project .ic-hero img{display:block;width:100%;height:auto}
+.ic-project .ic-hero figcaption{font-size:.85rem;line-height:1.55;max-width:78ch;color:#666;margin-top:14px}
+.ic-project .fig-svg [fill="#007f75"],.ic-project .fig-svg [fill="#a04d78"]{fill:#A04D78}
+.ic-project .fig-svg [stroke="#007f75"],.ic-project .fig-svg [stroke="#a04d78"]{stroke:#A04D78}
+.ic-project .fig-svg [style*="#007f75"]{fill:#A04D78!important}
+.ic-project .fig-svg path,.ic-project .fig-svg line,.ic-project .fig-svg rect,.ic-project .fig-svg ellipse,.ic-project .concept-svg path,.ic-project .concept-svg rect,.ic-project .concept-svg circle{stroke-width:2.5px;vector-effect:non-scaling-stroke}
+@media(max-width:900px){.ic-project .ic-adder-pair,.ic-project .ic-lock-pair{grid-template-columns:1fr;gap:28px}.ic-project .ic-adder-pair>.artifact{max-width:520px}.ic-project .ic-state-copy{max-width:72ch}}
+@media(max-width:719px){.ic-project .ic-exercise{margin-bottom:52px}.ic-project .ic-study summary{font-size:.95rem}}

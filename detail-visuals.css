@@ -1,0 +1,48 @@
+/* The original three-panel content stays intact; explanation follows the same three stages. */
+.framework-source{font-size:.88rem;line-height:1.6;color:var(--muted);max-width:88ch;margin:0 0 44px}
+#lookup{display:grid;grid-template-columns:clamp(220px,21vw,260px) minmax(0,1fr);gap:18px 32px;align-items:start}
+#lookup>.part-head{display:block;margin:0}
+#lookup>.part-head h2{font-size:clamp(1.65rem,2.2vw,2rem);line-height:1.15;margin-bottom:22px}
+#lookup .lut-steps p{font-size:.94rem;line-height:1.6;max-width:44ch}
+#lookup .lut-steps strong{font-weight:600}
+#conceptLut{width:100%;max-width:860px;min-width:0;margin:0}
+#conceptLut>.fig-plot{overflow-x:auto;overscroll-behavior-x:contain}
+#conceptLut .concept-svg{display:block;width:100%;min-width:720px}
+#conceptLut .concept-svg rect,#conceptLut .concept-svg line,#conceptLut .concept-svg path,#conceptLut .concept-svg circle{stroke-width:2.5px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#conceptLut .concept-svg text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#conceptLut .concept-svg text[style*="#a04d78"]{fill:#272727!important}
+#conceptLut .concept-note{min-height:3.5em;max-width:85ch;margin-top:14px;font-size:.86rem;line-height:1.55}
+#conceptLut figcaption{max-width:85ch;font-size:.8rem;color:var(--muted);margin-top:8px}
+.lut-scroll-hint{display:none;font-size:.8rem;color:var(--muted);margin-top:10px}
+#lookup>.lp-address-details{grid-column:2;max-width:860px;margin-top:0}
+.lp-address-details summary{font-size:.9rem}
+.lp-address-details .lp-demo{margin-top:14px}
+.radio-adaptation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start}
+.radio-copy h2{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:22px}
+.radio-copy p{max-width:48ch}
+.radio-model-overview{margin:0;max-width:560px;min-width:0}
+.radio-model-overview img{display:block;width:100%;height:auto}
+.radio-model-overview figcaption{font-size:.82rem;line-height:1.55;color:var(--muted);max-width:72ch;margin-top:12px}
+.radio-training-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:48px;align-items:start;margin:34px 0 24px}
+.radio-training-intro h3{font-size:1.4rem;line-height:1.2;max-width:22ch}
+.radio-training-intro p{max-width:66ch}
+.radio-finding{font-size:.94rem;max-width:75ch;margin:18px 0}
+.radio-layer-details{margin:24px 0 0;border-top:1px solid var(--line);max-width:1000px}
+.radio-layer-details summary{font-size:.94rem;padding:12px 0}
+.radio-layer-details #uropNetwork{margin:12px 0 0;max-width:1000px}
+@media(max-width:1079px){
+ #lookup{grid-template-columns:1fr}
+ #lookup>.part-head{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.65fr);gap:28px;margin-bottom:10px}
+ #lookup>.part-head h2{margin:0}
+ #lookup .lut-steps p{max-width:66ch}
+ #conceptLut{max-width:720px}
+ #lookup>.lp-address-details{grid-column:1;max-width:720px}
+}
+@media(max-width:900px){
+ .radio-adaptation,.radio-training-intro{grid-template-columns:1fr;gap:22px}
+ .radio-copy p{max-width:66ch}
+ .radio-model-overview{max-width:520px}
+ .radio-training-intro h3{max-width:32ch}
+}
+@media(max-width:775px){.lut-scroll-hint{display:block}}
+@media(max-width:719px){#lookup>.part-head{display:block}#lookup>.part-head h2{margin-bottom:20px}.framework-source{margin-bottom:30px}}

@@ -2,6 +2,9 @@
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const C = {ink: '#272727', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#007f75', accent: '#a04d78', canvas: '#f3f3f3', faint: '#b8b8b8'};
+  if(document.body.classList.contains('systolic-story')) C.blue='#5665A5';
+  if(document.body.classList.contains('pipeline-project')) {C.blue='#5665A5';C.accent='#272727';}
+  if(document.body.classList.contains('ic-project')) {C.blue='#A04D78';C.accent='#272727';}
 
   function el(tag, attrs = {}, parent) {
     const node = document.createElementNS(NS, tag);

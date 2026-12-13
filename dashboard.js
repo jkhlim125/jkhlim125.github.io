@@ -393,6 +393,9 @@
   const CORE = window.DASH_CORE;
   const NS = 'http://www.w3.org/2000/svg';
   const C = {ink: '#272727', muted: '#666666', line: '#dddddd', grid: '#eeeeee', blue: '#007f75', accent: '#a04d78', canvas: '#f3f3f3', faint: '#b8b8b8'};
+  const storyTheme=document.body.classList.contains('tool-story');
+  if(storyTheme){C.blue='#888888';C.accent='#272727';}
+  const frontColor=storyTheme?'#C14C39':'#00594f';
   const STEPS = 1000;
 
   function el(tag, attrs = {}, parent) {
@@ -751,7 +754,7 @@
           else if (a !== lastX || b !== lastY) d += `H${a.toFixed(1)}V${b.toFixed(1)}`;
           lastX = a; lastY = b;
         }
-        el('path', {d, fill: 'none', stroke: '#00594f', 'stroke-width': 1.2, 'stroke-opacity': 0.75}, svg);
+        el('path', {d, fill: 'none', stroke: frontColor, 'stroke-width': 1.2, 'stroke-opacity': 0.75}, svg);
       }
       if (spec.sel >= 0 && grid_has(this, spec.sel)) {
         el('circle', {cx: sx(xs[spec.sel]), cy: sy(ys[spec.sel]), r: small ? 9 : 7, fill: 'none', stroke: C.accent, 'stroke-width': 2.2}, svg);
@@ -764,9 +767,9 @@
   // A ring is drawn only for a point that is visible (not hidden) and has a value on both axes.
   function grid_has(sc, i) { const sp = sc.spec; return sp.vmask[i] === 1 && sp.xs[i] !== null && sp.ys[i] !== null; }
 
-  const PAL_MAIN = {l0: [C.faint, 0.4, 0.8], l1: [C.blue, 0.3, 0.6], par: '#00594f', r: [3.6, 4.5]};
+  const PAL_MAIN = {l0: [C.faint, 0.4, 0.8], l1: [C.blue, 0.3, 0.6], par: frontColor, r: [3.6, 4.5]};
   // Comparison plot: the front is dark and larger, everything else is a light grey.
-  const PAL_CMP = {l0: ['#dde1e6', 0.55, 0.7], l1: ['#a4adb9', 0.5, 0.8], par: '#00594f', r: [5.2, 6]};
+  const PAL_CMP = {l0: ['#dde1e6', 0.55, 0.7], l1: ['#a4adb9', 0.5, 0.8], par: frontColor, r: [5.2, 6]};
   const plotH = (host, tall, short) => { const w = host.clientWidth; return w < 480 ? short : tall; };
   const main = new Scatter($('dashMain'), {
     height: () => plotH($('dashMain'), 480, 320),
