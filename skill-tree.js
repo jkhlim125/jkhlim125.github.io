@@ -86,9 +86,14 @@ window.SkillTree = function (svg, opts = {}) {
     n.tag = svgEl('g', { class: cls, transform: `translate(${n.x} ${n.y})` }); n.tag.style.setProperty('--c', n.color); n.tag.append(n.text);
     if (n.kind !== 'root' && !(n.kind === 'skill' && opts.skillLabels === false)) labelLayer.append(n.tag);
     g.dataset.node = n.id; n.el = g; nodeLayer.append(g);
-    g.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { opts.onHover?.(n.id); showTip(n); } });
-    g.addEventListener('pointerleave', () => { opts.onHover?.(null); showTip(null); });
-    g.addEventListener('click', e => { e.stopPropagation(); if (!moved) opts.onClick?.(n.id); });
+    // On Explore the name is a target too, not only the small dot.
+    const targets = [g];
+    if (opts.interactive && n.kind !== 'root') { n.text.style.pointerEvents = 'visiblePainted'; n.tag.style.cursor = 'pointer'; targets.push(n.tag); }
+    targets.forEach(el => {
+      el.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { opts.onHover?.(n.id); showTip(n); } });
+      el.addEventListener('pointerleave', () => { opts.onHover?.(null); showTip(null); });
+      el.addEventListener('click', e => { e.stopPropagation(); if (!moved) opts.onClick?.(n.id); });
+    });
   });
 
   // Hover card: name, where it sits, and where it was used.
