@@ -16,3 +16,5 @@
 .tool-story #dashboard>.part-head{margin-bottom:28px}
 @media(max-width:900px){.tool-example{grid-template-columns:1fr;gap:24px}.tool-example-copy p{max-width:66ch}.tool-record{max-width:560px}.tool-implementation{grid-template-columns:1fr;gap:20px}.tool-implementation h2{max-width:28ch}}
 @media(max-width:620px){.tool-example,.tool-implementation{margin-bottom:48px}}
+.tool-system{margin:28px 0 40px}.tool-system img{display:block;width:100%;height:auto}.tool-system figcaption{font-size:.9rem;line-height:1.5;color:var(--muted);margin-top:12px}
+@media(max-width:620px){.tool-system{overflow-x:auto}.tool-system img{min-width:760px}}
