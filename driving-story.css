@@ -27,3 +27,9 @@
 @media (max-width:620px){.driving-story .cond-list li{grid-template-columns:1fr;gap:2px}.driving-story .dt-svg text{font-size:15px}}
 .driving-story .fig-plot svg{max-width:100%;height:auto}
 .driving-story .dt-media p{max-width:none}
+.driving-story .clip.plain img{background:#fff;border:0}
+.driving-story .sub-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:56px;align-items:start;margin:64px 0 8px}
+.driving-story .sub-intro h3{font-size:1.4rem;line-height:1.2;max-width:22ch;margin:0}
+.driving-story .sub-intro p{max-width:80ch}
+@media(max-width:900px){.driving-story .sub-intro{grid-template-columns:1fr;gap:12px}}
+@media(max-width:620px){.driving-story .clip.plain{overflow-x:auto}.driving-story .clip.plain img{min-width:760px}}
