@@ -116,7 +116,7 @@ window.SkillTree = function (svg, opts = {}) {
   // ---------- view: pan and zoom; text and dots keep their size on screen ----------
   let view = { x: 0, y: 0, k: 1 }, touched = false;
   function sized() {
-    const k = view.k;
+    const k = view.k, placed = [];
     drawn.forEach(n => {
       const r = n.r / k; n.shape.setAttribute('r', r);
       if (n.kind === 'root') return;
@@ -132,10 +132,21 @@ window.SkillTree = function (svg, opts = {}) {
       }
       // Small view (Home): topic names sit level, just outside the ring of skills, like labels around a dial.
       if (n.kind === 'topic' && opts.topicsOutside) {
-        const c = Math.cos(rad(n.angle)), sn = Math.sin(rad(n.angle)), out = R.leaf + 16 / k;
+        const c = Math.cos(rad(n.angle)), sn = Math.sin(rad(n.angle));
+        const anchor = Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end', dy = Math.abs(c) < .3 ? (sn > 0 ? 8 / k : -4 / k) : 0;
+        // A name that would overlap one already placed moves one line further out (estimated text box).
+        const w = n.title.length * 7 / k, h = 15 / k;
+        let out = R.leaf + 16 / k, box;
+        for (let i = 0; i < 6; i++) {
+          const x = c * out, y = sn * out + dy, x1 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+          box = { x1, x2: x1 + w, y1: y - h, y2: y + 3 / k };
+          if (!placed.some(p => p.x1 < box.x2 && box.x1 < p.x2 && p.y1 < box.y2 && box.y1 < p.y2)) break;
+          out += h;
+        }
+        placed.push(box);
         n.tag.setAttribute('transform', `translate(${c * out} ${sn * out})`);
-        n.text.setAttribute('text-anchor', Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end');
-        n.text.setAttribute('x', 0); n.text.setAttribute('y', Math.abs(c) < .3 ? (sn > 0 ? 8 / k : -4 / k) : 0);
+        n.text.setAttribute('text-anchor', anchor);
+        n.text.setAttribute('x', 0); n.text.setAttribute('y', dy);
         return;
       }
       // Topic and skill names run along their spoke, flipped on the left so they read left to right.

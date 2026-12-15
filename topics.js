@@ -2,6 +2,7 @@
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
+    driving: { title: 'Recovery data for driving', href: 'project-driving.html', description: 'Four ways of adding the same 10,000 frames to a camera-only driving model, compared on recovery after drifting in the DonkeySim simulator. Predictions and verdict rules were fixed before each test.' },
     urop: { title: 'LUT neural networks', href: 'project-lut.html', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
     systolic: { title: 'Systolic array', href: 'project-systolic.html', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
     pipeline: { title: 'LUT vs MAC', href: 'project-pipeline.html', description: 'A controlled RTL comparison of LUT and MAC inference pipelines.' },
@@ -17,7 +18,7 @@ window.PORTFOLIO_TOPICS = {
   branches: [
     {
       id: 'ml', title: 'Machine learning', color: '#2b519c',
-      description: 'LUT-based neural networks, training and evaluation, and finding where a trained model fails.',
+      description: 'LUT-based neural networks, imitation learning, training and evaluation, and finding where a trained model fails.',
       items: [
         { id: 'lut-nn', title: 'LUT neural networks', description: 'Networks whose operators map onto FPGA lookup tables, studied in UROP1100.', children: [
           { id: 'lut-operator', title: 'LUT-based layers', evidence: 'project', source: 'Analyzed the inherited LUT-CNN training pipeline and adapted LUTConv1d to 1-D IQ input for the RadioML port.', scope: 'The framework existed before the project; this is analysis and extension, not a new framework.', projects: ['urop'] },
@@ -27,23 +28,34 @@ window.PORTFOLIO_TOPICS = {
           { id: 'hardening', title: 'LUT hardening', evidence: 'project', source: 'Separated conv-LUT hardening from activation hardening in the RadioML port.', projects: ['urop'] }
         ] },
         { id: 'training', title: 'Training', description: 'Building, training and comparing models.', children: [
-          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop'], sources: ['rlwrld'] },
+          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code and the driving models. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop', 'driving'], sources: ['rlwrld'] },
           { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
+          { id: 'cnn-2d', title: 'Image CNN', evidence: 'project', source: 'Trained PilotNet (five convolutional and four fully connected layers) to turn one 160 × 120 camera frame into a steering value.', projects: ['driving'] },
           { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
           { id: 'ablation', title: 'Ablation studies', evidence: 'project', source: 'Compared pruning-first with a no-prune control under full hardening (40% vs 29%).', projects: ['urop'] },
-          { id: 'sweeps', title: 'Experiment sweeps', evidence: 'project', source: 'Ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each.', projects: ['urop'] },
+          { id: 'sweeps', title: 'Experiment sweeps', evidence: 'project', source: 'UROP: ran 40 logged training runs across sparsity and packing settings, 38 with accuracy recorded, one seed each. Driving: trained each data method with five seeds.', projects: ['urop', 'driving'] },
           { id: 'log-parsing', title: 'Log parsing', evidence: 'project', source: 'Wrote scripts to parse training logs and check pruning consistency.', projects: ['urop'] }
         ] },
         { id: 'diagnosis', title: 'Model diagnosis', description: 'Finding where and why a trained model fails.', children: [
           { id: 'confusion', title: 'Error analysis', evidence: 'project', source: 'Traced the AM-SSB sink (72%) and WBFM → AM-DSB confusion (63.6%).', projects: ['urop'] },
           { id: 'snr', title: 'Per-SNR analysis', evidence: 'project', source: 'Compared accuracy by class and signal-to-noise ratio.', projects: ['urop'] },
           { id: 'confidence', title: 'Confidence margins', evidence: 'project', source: 'Built margin diagnostics for the RadioML failure analysis.', scope: 'Margin diagnostics, not calibrated uncertainty estimates.', projects: ['urop'] },
-          { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the accuracy–cost trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] }
+          { id: 'rank-correlation', title: 'Rank correlation', evidence: 'project', source: 'Measured the accuracy–cost trade-off along the frontier with Spearman ρ = −0.96.', projects: ['urop'] },
+          { id: 'saliency', title: 'Saliency maps', evidence: 'project', source: 'Compared what each driving model responds to with VisualBackProp: all react to lane and road edges, but steer differently.', scope: 'Exploratory, after the verdicts.', projects: ['driving'] }
         ] },
         { id: 'rf', title: 'Signal classification', description: 'Modulation classification on RadioML IQ data.', children: [
           { id: 'iq', title: 'Modulation classification', evidence: 'project', source: 'Classified modulation types from RadioML IQ samples.', projects: ['urop'] },
           { id: 'bitplane', title: 'Bitplane encoding', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes ([B,2,128] → [B,16,128]) for LUT layers.', projects: ['urop'] },
           { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ and two-branch inputs.', projects: ['urop'] }
+        ] },
+        { id: 'imitation', title: 'Imitation learning', description: 'Learning to act from an expert, and the states the expert never visits.', children: [
+          { id: 'behaviour-cloning', title: 'Behaviour cloning', evidence: 'project', source: 'Trained a camera-only model to copy a scripted expert. Its steering error on held-out frames was one sixth of always predicting zero, yet it came back from only 56% of lane-edge starts.', projects: ['driving'] },
+          { id: 'pd-expert', title: 'PD control', evidence: 'project', source: 'The scripted expert: a PD controller on the distance from the centre line, which labels every saved frame.', projects: ['driving'] },
+          { id: 'recovery-data', title: 'Recovery data', evidence: 'project', source: 'Compared four ways of adding 10,000 frames. Inside the practised range, recovery rose from 59.6% with more normal driving to 91–100% with off-centre data.', scope: 'One simulator and one scripted expert; no method helped on unseen tracks.', projects: ['driving'] },
+          { id: 'dart', title: 'DART', evidence: 'project', source: 'Added noise to the expert’s steering during collection so the car wandered and the expert corrected. Recovered from 98.7% of starts outside the practised range.', projects: ['driving'] },
+          { id: 'dagger', title: 'DAgger', evidence: 'project', source: 'Let the model drive while the expert labelled, in two rounds of 5,000 frames.', projects: ['driving'] },
+          { id: 'closed-loop', title: 'Closed-loop evaluation', evidence: 'project', source: 'Scored models by letting them drive in the simulator. The models with the lowest held-out steering error recovered worst.', projects: ['driving'] },
+          { id: 'robustness', title: 'Robustness tests', evidence: 'project', source: 'Tested starts outside the training range, steering pulses and bias while driving, and two unseen tracks.', projects: ['driving'] }
         ] },
         { id: 'matrix-algebra', title: 'Linear algebra', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
         { id: 'signals-systems', title: 'Signals & systems', evidence: 'studied', source: 'Learned in coursework.', sources: ['coursework'] },
@@ -98,21 +110,29 @@ window.PORTFOLIO_TOPICS = {
       description: 'The Python stack behind the analysis, the tools and environments around it, and data pipelines.',
       items: [
         { id: 'python-stack', title: 'Python & data', description: 'Python and the libraries used across the projects.', children: [
-          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots and the design-space tool. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool'], sources: ['rlwrld'] },
-          { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
+          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots, the design-space tool and the driving experiments. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool', 'driving'], sources: ['rlwrld'] },
+          { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis, the design-space tool and the driving experiments.', projects: ['urop', 'tool', 'driving'] },
           { id: 'pandas', title: 'pandas', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
-          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures.', projects: ['urop'] },
+          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures and driving result figures.', projects: ['urop', 'driving'] },
           { id: 'seaborn', title: 'seaborn', evidence: 'project', source: 'UROP heatmaps.', projects: ['urop'] }
         ] },
         { id: 'apps', title: 'Apps & dashboards', description: 'Interfaces for exploring results.', children: [
           { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts and systolic trace plots.', projects: ['tool', 'systolic'] },
           { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Local interface of the tested Python engine; the public version is a browser dashboard.', projects: ['tool'] },
-          { id: 'js-dashboard', title: 'JavaScript', evidence: 'project', source: 'The public dashboard runs feasibility checks, Pareto fronts and CSV parsing in the browser, with no server.', projects: ['tool'] }
+          { id: 'js-dashboard', title: 'JavaScript', evidence: 'project', source: 'The public dashboard runs feasibility checks, Pareto fronts and CSV parsing in the browser, with no server.', projects: ['tool'] },
+          { id: 'ffmpeg', title: 'FFmpeg', evidence: 'project', source: 'Rendered driving episodes into side-by-side videos with the model and expert steering overlaid.', projects: ['driving'] }
+        ] },
+        { id: 'simulation', title: 'Simulation', description: 'Running experiments inside a simulator.', children: [
+          { id: 'gymnasium', title: 'Gymnasium', evidence: 'project', source: 'Drove DonkeySim through gym-donkeycar; computed the distance from the centre line from the track map, because the simulator’s value is wrong after the car is placed.', projects: ['driving'] },
+          { id: 'sim-collection', title: 'Simulator data collection', evidence: 'project', source: 'Collected camera frames with the expert’s steering automatically, with no human driving.', projects: ['driving'] }
         ] },
         { id: 'dev-env', title: 'Dev environment', description: 'Where the code runs and how it is kept.', children: [
-          { id: 'git', title: 'Git', evidence: 'project', source: 'Every project is published as a Git repository; used daily at the RLWRLD internship.', projects: ['urop', 'systolic', 'pipeline', 'tool'], sources: ['rlwrld'] },
+          { id: 'git', title: 'Git', evidence: 'project', source: 'Every project is published as a Git repository; used daily at the RLWRLD internship.', projects: ['urop', 'systolic', 'pipeline', 'tool', 'driving'], sources: ['rlwrld'] },
           { id: 'linux', title: 'Linux', evidence: 'project', source: 'UROP training ran on the lab’s Linux GPU server; Linux was the daily environment at the RLWRLD internship.', projects: ['urop'], sources: ['rlwrld'] },
-          { id: 'gpu-env', title: 'GPU environment setup', evidence: 'work', source: 'Set up the CUDA and PyTorch environment for NVIDIA’s video-to-data pipeline on a 16 GB GPU and resolved conflicts between dependency versions.', sources: ['rlwrld'] }
+          { id: 'gpu-env', title: 'GPU environment setup', evidence: 'work', source: 'Set up the CUDA and PyTorch environment for NVIDIA’s video-to-data pipeline on a 16 GB GPU and resolved conflicts between dependency versions.', sources: ['rlwrld'] },
+          { id: 'shell', title: 'Shell scripting', evidence: 'project', source: 'Bash queues that ran the driving collection, training and evaluation unattended, up to about 30 hours per queue, one simulator at a time.', projects: ['driving'] },
+          { id: 'pytest', title: 'pytest', evidence: 'project', source: '44 tests for the design-space engine, covering missing values, ties and empty results.', projects: ['tool'] },
+          { id: 'ci', title: 'GitHub Actions', evidence: 'project', source: 'Runs the design-space tool’s tests on every push.', projects: ['tool'] }
         ] },
         { id: 'human-data', title: 'Data pipelines', description: 'Getting data into a usable, checked form.', children: [
           { id: 'video-to-robot', title: 'Video-to-robot pipeline', evidence: 'work', source: 'Ran NVIDIA’s public video-to-data pipeline (depth, object tracking, hand and object pose) on our own videos, and traced its 1.5 to 2 times scale error to the focal-length estimate.', sources: ['rlwrld'] },
@@ -127,13 +147,19 @@ window.PORTFOLIO_TOPICS = {
     },
     {
       id: 'systems', title: 'Systems', color: '#0c0d12',
-      description: 'Specifying what is needed, judging options against it, and checking that it works.',
+      description: 'Specifying what is needed, judging options against it, designing fair tests, and checking that it works.',
       items: [
         { id: 'design-space', title: 'Trade-off analysis', description: 'Choosing among candidates under constraints.', children: [
           { id: 'constraint-filtering', title: 'Constraint filtering', evidence: 'project', source: 'Rejects candidates that break stated limits and records why.', scope: 'Same results in the browser dashboard and the Python engine.', projects: ['tool'] },
           { id: 'pareto', title: 'Pareto analysis', evidence: 'project', source: 'Design-space tool: computes the Pareto frontier and dominance strength. UROP: mapped the frontier between accuracy and estimated hardware cost.', scope: 'UROP hardware cost is an analytical estimate.', projects: ['tool', 'urop'] },
           { id: 'weighted-scoring', title: 'Weighted scoring', evidence: 'project', source: 'Ranks candidates with normalized weighted scores.', scope: 'In the local Streamlit app only.', projects: ['tool'] },
           { id: 'weight-sweep', title: 'Sensitivity analysis', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] }
+        ] },
+        { id: 'experiment-design', title: 'Experiment design', description: 'Deciding how a result will be judged before seeing it.', children: [
+          { id: 'preregistration', title: 'Pre-registration', evidence: 'project', source: 'Committed predictions and verdict rules (correct, wrong or no verdict) before each driving test.', projects: ['driving'] },
+          { id: 'blocked-eval', title: 'Blocked evaluation', evidence: 'project', source: 'The simulator background changes on every launch, so each block runs all models on the same starts in one launch.', projects: ['driving'] },
+          { id: 'power-analysis', title: 'Power analysis', evidence: 'project', source: 'Set the number of blocks from pilot variance; stopped a first pilot that could not detect the planned difference.', projects: ['driving'] },
+          { id: 'bootstrap', title: 'Bootstrap intervals', evidence: 'project', source: 'Paired bootstrap over blocks, with Bonferroni-corrected intervals for the comparisons.', projects: ['driving'] }
         ] },
         { id: 'specs', title: 'Specs & sourcing', description: 'Writing down what is needed and comparing who can supply it.', children: [
           { id: 'capture-spec', title: 'Requirements specification', evidence: 'work', source: 'Wrote the capture specification, collection SOP and acceptance criteria for multi-view hand-object data from external vendors.', sources: ['rlwrld'] },
