@@ -53,6 +53,7 @@ p{max-width:var(--measure)}
 .page-end .figure-details summary{padding:10px 0}
 .page-end .figure-details[open]{padding-bottom:20px}
 .other-work{margin:56px 0 48px}
+@media(min-width:901px){.other-work p{width:auto;max-width:none;margin-right:auto}}
 
 @media(max-width:900px){
   :root{--gap-section:64px}
