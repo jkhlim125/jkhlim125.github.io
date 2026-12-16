@@ -2,7 +2,7 @@
    Rates and intervals are copied from the repository's judgement files (results/blocks/*judgement*.json). */
 (function () {
   const NS = "http://www.w3.org/2000/svg";
-  const SHADE = { normal: "#8a8f98", recovery: "#257de0", dagger: "#00b894", dart: "#f47230", base: "#c9ccd1" };   // same colours as the videos and repository figures
+  const SHADE = { normal: "#8c8c8c", recovery: "#2b519c", dagger: "#007439", dart: "#a83825", base: "#cfcfcf" };   // same colours as the videos and repository figures
   const NAME = { normal: "+10k normal", recovery: "+10k recovery starts", dagger: "+10k DAgger", dart: "+10k DART", pd: "PD expert" };
   const el = (tag, attrs, parent) => {
     const n = document.createElementNS(NS, tag);
@@ -29,7 +29,7 @@
     { id: "pulse", label: "Steering pulse", metric: "back in the lane",
       desc: "Steering forced to full lock for 0.2–0.4 s, three times per lap. Counts the 64 pulses the expert got back from.",
       rows: [["normal", 32.8, "control"], ["recovery", 60.9, "correct", "+28.1 [10.2, 50.6]"], ["dagger", 70.9, "correct", "+38.1 [12.1, 69.8]"], ["dart", 97.0, "correct", "+64.2 [34.6, 91.1]"]],
-      clip: "pulse", cap: "0.4 s at full lock (orange band). In evaluation for this pulse: normal 1/20, DART 20/20, expert 4/4." },
+      clip: "pulse", cap: "0.4 s at full lock (ochre banner). In evaluation for this pulse: normal 1/20, DART 20/20, expert 4/4." },
     { id: "bias", label: "Steering bias", metric: "lap completed",
       desc: "0.2–0.5 added to every steering command for a whole lap. Counts the 26 laps the expert completed.",
       rows: [["normal", 10.8, "control"], ["recovery", 65.0, "correct", "+54.2 [10.8, 85.7]"], ["dagger", 42.8, "no verdict", "+31.9 [−11.4, 75.0]"], ["dart", 90.8, "correct", "+80.0 [41.1, 100]"]],
@@ -78,8 +78,8 @@
       current = t;
       bars(t);
       readout.textContent = `${t.label}, share ${t.metric}. ${t.desc}`;
-      video.poster = `assets/driving/${t.clip}-poster.jpg`;
-      video.src = `assets/driving/${t.clip}.mp4`;
+      video.poster = `assets/driving/${t.clip}-poster.jpg?v=2`;
+      video.src = `assets/driving/${t.clip}.mp4?v=2`;
       video.play().catch(() => {});
       cap.textContent = "Single demonstration run, not evaluation. " + t.cap;
     }
