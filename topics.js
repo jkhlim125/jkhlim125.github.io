@@ -2,6 +2,7 @@
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
+    lewm: { title: 'Quantizing a world model', href: 'project-lewm.html', description: 'Why the same 4-bit LeWM world model plans well with one calibration range and fails with another, traced to small negative values in one action-conditioning input and tested by removing and restoring them.' },
     driving: { title: 'Recovery data for driving', href: 'project-driving.html', description: 'Four ways of adding the same 10,000 frames to a camera-only driving model, compared on recovery after drifting in the DonkeySim simulator. Predictions and verdict rules were fixed before each test.' },
     urop: { title: 'LUT neural networks', href: 'project-lut.html', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
     systolic: { title: 'Systolic array', href: 'project-systolic.html', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
@@ -18,7 +19,7 @@ window.PORTFOLIO_TOPICS = {
   branches: [
     {
       id: 'ml', title: 'Machine learning', color: '#2b519c',
-      description: 'LUT-based neural networks, imitation learning, training and evaluation, and finding where a trained model fails.',
+      description: 'LUT-based neural networks, imitation learning, model quantization, training and evaluation, and finding where a trained model fails.',
       items: [
         { id: 'lut-nn', title: 'LUT neural networks', description: 'Networks whose operators map onto FPGA lookup tables, studied in UROP1100.', children: [
           { id: 'lut-operator', title: 'LUT-based layers', evidence: 'project', source: 'Analyzed the inherited LUT-CNN training pipeline and adapted LUTConv1d to 1-D IQ input for the RadioML port.', scope: 'The framework existed before the project; this is analysis and extension, not a new framework.', projects: ['urop'] },
@@ -28,7 +29,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'hardening', title: 'LUT hardening', evidence: 'project', source: 'Separated conv-LUT hardening from activation hardening in the RadioML port.', projects: ['urop'] }
         ] },
         { id: 'training', title: 'Training', description: 'Building, training and comparing models.', children: [
-          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code and the driving models. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop', 'driving'], sources: ['rlwrld'] },
+          { id: 'pytorch', title: 'PyTorch', evidence: 'project', source: 'Main framework for the UROP training and analysis code, the driving models and the LeWM quantization study. At RLWRLD, set up and debugged PyTorch builds for NVIDIA’s video-to-data pipeline.', projects: ['urop', 'driving', 'lewm'], sources: ['rlwrld'] },
           { id: 'cnn-1d', title: '1-D CNN', evidence: 'project', source: 'Built the RadioML baseline CNN (60.36%).', projects: ['urop'] },
           { id: 'cnn-2d', title: 'Image CNN', evidence: 'project', source: 'Trained PilotNet (five convolutional and four fully connected layers) to turn one 160 × 120 camera frame into a steering value.', projects: ['driving'] },
           { id: 'two-branch', title: 'Two-branch CNN', evidence: 'project', source: 'Built a two-branch RadioML variant (61.90%).', projects: ['urop'] },
@@ -47,6 +48,12 @@ window.PORTFOLIO_TOPICS = {
           { id: 'iq', title: 'Modulation classification', evidence: 'project', source: 'Classified modulation types from RadioML IQ samples.', projects: ['urop'] },
           { id: 'bitplane', title: 'Bitplane encoding', evidence: 'project', source: 'Unpacked 8-bit IQ into bitplanes ([B,2,128] → [B,16,128]) for LUT layers.', projects: ['urop'] },
           { id: 'ifreq', title: 'Instantaneous frequency', evidence: 'project', source: 'Added an instantaneous-frequency input and compared it with raw IQ and two-branch inputs.', projects: ['urop'] }
+        ] },
+        { id: 'quantization', title: 'Model quantization', description: 'Rounding a trained model to fewer bits, and finding what the rounding breaks.', children: [
+          { id: 'ptq', title: 'Post-training quantization', evidence: 'project', source: 'Fake-quantized a world model to 4 bits (W4A4) with static per-tensor ranges, part by part and whole.', scope: 'Simulated in floating point; no 4-bit kernels or speed measurement.', projects: ['lewm'] },
+          { id: 'range-calibration', title: 'Range calibration', evidence: 'project', source: 'Compared min/max, percentile, MSE, per-channel and symmetric ranges. On 16 samples that all collapsed with min/max, percentile 99.9% and MSE ranges collapsed on none.', projects: ['lewm'] },
+          { id: 'interventions', title: 'Causal interventions', evidence: 'project', source: 'Removed and restored the negative values of one tensor: success fell from 80.7% to 23.3% and rose from 26.0% to 74.0%.', projects: ['lewm'] },
+          { id: 'world-model-planning', title: 'World-model planning', evidence: 'project', source: 'Evaluated LeWM with a CEM planner on PushT, TwoRoom and Reacher, 150 episodes per condition.', projects: ['lewm'] }
         ] },
         { id: 'imitation', title: 'Imitation learning', description: 'Learning to act from an expert, and the states the expert never visits.', children: [
           { id: 'behaviour-cloning', title: 'Behaviour cloning', evidence: 'project', source: 'Trained a camera-only model to copy a scripted expert. Its steering error on held-out frames was one sixth of always predicting zero, yet it came back from only 56% of lane-edge starts.', projects: ['driving'] },
@@ -110,7 +117,7 @@ window.PORTFOLIO_TOPICS = {
       description: 'The Python stack behind the analysis, the tools and environments around it, and data pipelines.',
       items: [
         { id: 'python-stack', title: 'Python & data', description: 'Python and the libraries used across the projects.', children: [
-          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots, the design-space tool and the driving experiments. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool', 'driving'], sources: ['rlwrld'] },
+          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots, the design-space tool, the driving experiments and the LeWM quantization study. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool', 'driving', 'lewm'], sources: ['rlwrld'] },
           { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis, the design-space tool and the driving experiments.', projects: ['urop', 'tool', 'driving'] },
           { id: 'pandas', title: 'pandas', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
           { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures and driving result figures.', projects: ['urop', 'driving'] },
@@ -156,7 +163,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'weight-sweep', title: 'Sensitivity analysis', evidence: 'project', source: 'Shows how the recommendation changes as one weight moves.', scope: 'In the local Streamlit app only.', projects: ['tool'] }
         ] },
         { id: 'experiment-design', title: 'Experiment design', description: 'Deciding how a result will be judged before seeing it.', children: [
-          { id: 'preregistration', title: 'Pre-registration', evidence: 'project', source: 'Committed predictions and verdict rules (correct, wrong or no verdict) before each driving test.', projects: ['driving'] },
+          { id: 'preregistration', title: 'Pre-registration', evidence: 'project', source: 'Committed predictions and verdict rules (correct, wrong or no verdict) before each driving test; wrote predictions and pass criteria before the main LeWM runs.', projects: ['driving', 'lewm'] },
           { id: 'blocked-eval', title: 'Blocked evaluation', evidence: 'project', source: 'The simulator background changes on every launch, so each block runs all models on the same starts in one launch.', projects: ['driving'] },
           { id: 'power-analysis', title: 'Power analysis', evidence: 'project', source: 'Set the number of blocks from pilot variance; stopped a first pilot that could not detect the planned difference.', projects: ['driving'] },
           { id: 'bootstrap', title: 'Bootstrap intervals', evidence: 'project', source: 'Paired bootstrap over blocks, with Bonferroni-corrected intervals for the comparisons.', projects: ['driving'] }
