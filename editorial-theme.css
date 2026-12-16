@@ -87,3 +87,20 @@ summary{color:var(--e-ink)}summary:hover{color:var(--e-green)}
   .page-end{grid-template-columns:minmax(200px,auto) minmax(0,1fr);gap:80px}
   .page-end>div:first-child{max-width:380px}
 }
+/* ---------- pass 5: one reading width, no stray breaks ----------
+   Body copy, captions and notes share one line length (about 820px), headings wrap evenly,
+   and panels do not leave a half-empty column. */
+.work-page :where(h1,h2,h3,h4){text-wrap:balance}
+.work-page :where(p,figcaption,dd,li){text-wrap:pretty}
+@media(min-width:901px){
+  .work-page .part figcaption,.work-page .fig figcaption,.work-page .artifact figcaption,.driving-story .clip figcaption,
+  .work-page .radio-finding,.work-page .framework-source,.ic-project .ic-section-head,.ic-project .ic-section-head p,
+  .pipeline-project .pipeline-caution,.pipeline-project .pipeline-register-note{max-width:820px}
+  .systolic-pe-figure figcaption,.tool-record figcaption,.radio-model-overview figcaption{max-width:none}
+  .systolic-story .part .trace-work{grid-template-columns:280px minmax(0,1fr);gap:48px}
+  .systolic-story .trace-work .trace-intro{align-self:start}
+  .systolic-story .trace-work .pe-grid{max-width:640px}
+  .driving-story .dt-media{max-width:none}
+  .driving-story .sub-intro h3,.tool-example-copy h2,.tool-implementation h2{max-width:none}
+  .notes-list>div{grid-template-columns:200px minmax(0,1fr);gap:28px}
+}
