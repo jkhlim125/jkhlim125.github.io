@@ -20,3 +20,24 @@
 .systolic-story .trace-intro button{border:2px solid #0c0d12;border-radius:0}
 @media(max-width:900px){.systolic-story .part .trace-work{grid-template-columns:1fr;gap:28px}.systolic-cell-lesson{grid-template-columns:1fr;gap:30px}.systolic-cell-copy{max-width:66ch}.systolic-cell-copy p{max-width:66ch}.systolic-pe-figure{justify-self:start;max-width:440px}.systolic-build{grid-template-columns:1fr;gap:22px}.systolic-build h2{max-width:none}}
 @media(max-width:620px){.systolic-cell-lesson{margin-bottom:48px}.systolic-cell-copy{display:block}.systolic-cell-copy h2{margin-bottom:22px}.systolic-cell-copy p+p{margin-top:1rem}.systolic-build{padding:24px 0;margin-bottom:52px}.systolic-story .part .trace-work{padding:16px}.systolic-pe-figure figcaption{font-size:.85rem}}
+/* Extended page (array to SoC): same look as the driving and LeWM pages. */
+.driving-story.systolic-story{--blue:#2f3037;--canvas:#f3f3f3}
+.systolic-story .trace-work{margin-top:28px}
+.systolic-story .data-table{border-collapse:collapse;width:100%;max-width:820px;margin-top:28px;font-size:.95rem;background:#fff}
+.systolic-story .data-table caption{text-align:left;color:var(--muted);font-size:.9rem;padding:0 0 10px}
+.systolic-story .data-table th,.systolic-story .data-table td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;font-variant-numeric:tabular-nums}
+.systolic-story .data-table thead th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+.systolic-story .data-table tbody th{font-weight:400;color:var(--muted)}
+.systolic-story .gate-note{font-size:.9rem;line-height:1.5;color:var(--muted);margin-top:14px;max-width:96ch}
+.systolic-story .demo-grid{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:28px;align-items:start}
+.systolic-story .demo-pad{width:280px;height:280px;background:#000;touch-action:none;cursor:crosshair;display:block}
+.systolic-story .demo-view{width:112px;height:112px;background:#000;image-rendering:pixelated;display:block}
+.systolic-story .demo-label{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.systolic-story .demo-samples-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.systolic-story .demo-samples{display:flex;flex-wrap:wrap;border:1px solid var(--line)}
+.systolic-story .demo-samples .fig-btn{min-width:32px}
+.systolic-story .demo-samples .fig-btn+.fig-btn{border-left:1px solid var(--line)}
+.systolic-story #costFig .fig-controls{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.systolic-story .demo-grid{grid-template-columns:auto auto;gap:16px}.systolic-story .demo-grid .fig-plot{grid-column:1/-1}.systolic-story .demo-pad{width:220px;height:220px}}
+.systolic-story .clip.portrait video{max-width:560px}
+.systolic-story .clip.portrait{max-width:560px}
