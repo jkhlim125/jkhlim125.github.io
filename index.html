@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Kiheon Lim, Electronic Engineering at HKUST. Experiments in machine learning and digital hardware."><title>Kiheon Lim | Engineering portfolio</title><link rel="stylesheet" href="work.css?v=20261212-colour"><link rel="stylesheet" href="layout.css?v=3">
-<link rel="stylesheet" href="skill-tree.css?v=20261212-colour"><link rel="stylesheet" href="home.css?v=20261216-rows"><link rel="stylesheet" href="portfolio-theme.css?v=20261212-colour"><link rel="stylesheet" href="editorial-theme.css?v=7">
+<link rel="stylesheet" href="skill-tree.css?v=20261212-colour"><link rel="stylesheet" href="home.css?v=20261216-list"><link rel="stylesheet" href="portfolio-theme.css?v=20261212-colour"><link rel="stylesheet" href="editorial-theme.css?v=7">
 </head><body><a class="skip-link" href="#main">Skip to content</a><nav class="work-nav" aria-label="Main navigation"><a class="name" href="index.html">Kiheon Lim</a><div><a href="index.html#projects">Work</a><a href="explore.html">Explore</a><a href="index.html#about">About / CV</a></div></nav><main id="main" class="home-page"><header class="home-introduction"><p class="context">Electronic Engineering at HKUST</p><h1>Kiheon Lim</h1><p class="lede">Electronic engineering student, interested in how computing works from models down to circuits. Currently studying model quantization on my own.</p></header><a class="explore-band" href="explore.html">
 <img src="assets/study-tree.svg?v=20261216-lewm" alt="Radial skill map: four areas branching into topics and skills, with filled points for skills used in projects and open points for skills only studied">
 <div>
@@ -10,7 +10,8 @@
 </a>
 <section class="work-list" id="projects" aria-labelledby="research-title">
 <h2 id="research-title">Research</h2>
-<a class="work-card featured" href="project-lut.html">
+<div class="work-stack">
+<a class="work-card" href="project-lut.html">
 <img src="assets/urop-radioml-model.svg" alt="RadioML LUT model with six convolution layers, tensor dimensions and recorded per-layer pruning fractions" loading="lazy">
 <div>
 <p class="work-type">UROP1100 · Prof. Wei Zhang</p>
@@ -20,7 +21,7 @@
 <p class="work-tools">Python · PyTorch · pandas</p>
 </div>
 </a>
-<a class="work-card compact medium" href="project-ic.html">
+<a class="work-card" href="project-ic.html">
 <img src="assets/ic-thumb.svg" alt="A 32-bit adder feeding a 33-bit clocked register, above the intended four-state digital-lock topology" loading="lazy">
 <div>
 <p class="work-type">UROP1000</p>
@@ -30,47 +31,58 @@
 <p class="work-tools">Verilog · Icarus Verilog · Tiny Tapeout</p>
 </div>
 </a>
+</div>
 <h2 class="work-list-heading">Projects</h2>
-<div class="work-row">
+<div class="work-stack">
 <a class="work-card" href="project-driving.html">
 <img src="assets/driving-thumb.svg?v=2" alt="From one start at the lane edge, the model trained on more normal driving leaves the track while three models trained on off-centre data return to the centre" loading="lazy">
+<div>
 <p class="work-type">Imitation learning study</p>
 <h3>Recovery data for driving</h3>
 <p>Four ways of adding training data for a camera-only driving model, tested beyond its training range.</p>
 <p class="work-result">Out-of-range recovery: 18% with more normal driving, 99% with DART; no gain on unseen tracks.</p>
 <p class="work-tools">Python · PyTorch · DonkeySim</p>
+</div>
 </a>
 <a class="work-card" href="project-lewm.html">
 <img src="assets/lewm-thumb.svg?v=2" alt="Removing one input's small negatives drops PushT success from 80.7% to 23.3%; restoring them lifts a collapsed range from 26.0% to 74.0%" loading="lazy">
+<div>
 <p class="work-type">Quantization study</p>
 <h3>Quantizing a world model</h3>
 <p>Why the same 4-bit world model plans well with one calibration range and fails with another.</p>
 <p class="work-result">Removing one input's small negatives: 80.7% → 23.3%; restoring them: 26.0% → 74.0%.</p>
 <p class="work-tools">Python · PyTorch · LeWM</p>
+</div>
 </a>
 <a class="work-card" href="project-tool.html">
 <img src="assets/tool-thumb.svg" alt="Saved Edge GPU benchmark points: a 90% accuracy constraint leaves 8,677 cells and a 15-cell Pareto front" loading="lazy">
+<div>
 <p class="work-type">Interactive tool</p>
 <h3>Hardware-aware model selection</h3>
 <p>A browser dashboard for comparing network designs by accuracy and device cost.</p>
 <p class="work-result">15,625 cells on six devices.</p>
 <p class="work-tools">JavaScript · Python · HW-NAS-Bench</p>
+</div>
 </a>
 <a class="work-card" href="project-systolic.html">
 <img src="assets/systolic-project.svg" alt="Recorded cycle 6: partial sums and active cells in a 4 by 4 array, beside staggered loader input windows" loading="lazy">
+<div>
 <p class="work-type">RTL implementation</p>
 <h3>4 × 4 systolic array</h3>
 <p>Matrix multiplication in Verilog using multiply–accumulate cells.</p>
 <p class="work-result">4 × 4 array; four reference products pass in simulation.</p>
 <p class="work-tools">Verilog · Icarus Verilog · Python</p>
+</div>
 </a>
 <a class="work-card" href="project-pipeline.html">
 <img src="assets/pipeline-project.svg" alt="Class-0 LUT selects score 2 at input 1011; MAC computes score 3 with registered products and score" loading="lazy">
+<div>
 <p class="work-type">RTL scoring study</p>
 <h3>LUT vs MAC</h3>
 <p>Lookup-table and pipelined multiply–accumulate scoring in Verilog.</p>
 <p class="work-result">Output-valid offsets: 4 and 5 cycles; result alignment remains unverified.</p>
 <p class="work-tools">Verilog · Icarus Verilog</p>
+</div>
 </a>
 </div>
 </section>
