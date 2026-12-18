@@ -5,7 +5,7 @@ window.PORTFOLIO_TOPICS = {
     lewm: { title: 'Quantizing a world model', href: 'project-lewm.html', description: 'Why the same 4-bit LeWM world model plans well with one calibration range and fails with another, traced to small negative values in one action-conditioning input and tested by removing and restoring them.' },
     driving: { title: 'Recovery data for driving', href: 'project-driving.html', description: 'Four ways of adding the same 10,000 frames to a camera-only driving model, compared on recovery after drifting in the DonkeySim simulator. Predictions and verdict rules were fixed before each test.' },
     urop: { title: 'LUT neural networks', href: 'project-lut.html', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
-    systolic: { title: 'Systolic array', href: 'project-systolic.html', description: 'A 4 × 4 Verilog array with a cycle-level trace to inspect the wavefront and latency.' },
+    systolic: { title: 'Systolic array SoC', href: 'project-systolic.html', description: 'A Verilog systolic array costed on three FPGAs and driven by a RISC-V CPU running an 8-bit MNIST network; DMA-fed, 15.3× optimized C in cycle-accurate simulation.' },
     pipeline: { title: 'LUT vs MAC', href: 'project-pipeline.html', description: 'A controlled RTL comparison of LUT and MAC inference pipelines.' },
     tool: { title: 'Design-space tool', href: 'project-tool.html', description: 'A design-space dashboard for feasibility checks and Pareto fronts across devices. It runs on HW-NAS-Bench (15,625 cells, six devices), the UROP runs, or your own CSV.' },
     foundation: { title: 'Digital IC flow', href: 'project-ic.html', description: 'UROP1000 Verilog exercises and study of the Tiny Tapeout workflow.' }
@@ -78,7 +78,7 @@ window.PORTFOLIO_TOPICS = {
           { id: 'verilog', title: 'Verilog', evidence: 'project', source: 'Used for the systolic array, the LUT/MAC comparison and UROP1000 exercises.', projects: ['systolic', 'pipeline', 'foundation'] },
           { id: 'systemverilog', title: 'SystemVerilog', evidence: 'project', source: 'The UROP1000 digital lock and its testbench use always_ff and logic.', projects: ['foundation'] },
           { id: 'fsm', title: 'FSM design', evidence: 'project', source: 'A digital-lock FSM in UROP1000 and the systolic array controller.', projects: ['foundation', 'systolic'] },
-          { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a 4 × 4 array from processing elements.', scope: 'Simulation only; no timing closure or board measurement.', projects: ['systolic'] },
+          { id: 'systolic-array', title: 'Systolic arrays', evidence: 'project', source: 'Built a parameterized array (N = 2 to 16), synthesized it on three FPGAs and used a 4 × 4 array as the accelerator of a RISC-V SoC.', scope: 'Simulation and place-and-route only; no board measurement.', projects: ['systolic'] },
           { id: 'operand-skewing', title: 'Operand skewing', evidence: 'project', source: 'The input loader staggers operands to match the array timing.', projects: ['systolic'] },
           { id: 'lut-mac-datapath', title: 'Datapath design', evidence: 'project', source: 'LUT and MAC inference paths under the same input and control, and a clocked adder in UROP1000.', scope: 'No general speed claim beyond these compact designs.', projects: ['pipeline', 'foundation'] },
           { id: 'shift-registers', title: 'Shift registers', evidence: 'project', source: 'UROP1000: a 4-bit pattern generator that shifts its pattern each clock and flags a match, with a testbench.', projects: ['foundation'] },
@@ -90,8 +90,8 @@ window.PORTFOLIO_TOPICS = {
           { id: 'icarus', title: 'Icarus Verilog', evidence: 'project', source: 'Simulated the RTL projects with iverilog and vvp.', projects: ['systolic', 'pipeline', 'foundation'] },
           { id: 'vcd', title: 'VCD waveforms', evidence: 'project', source: 'Testbenches dump VCD files for waveform inspection.', projects: ['systolic', 'foundation'] },
           { id: 'gtkwave', title: 'GTKWave', evidence: 'project', source: 'Inspected VCD waveforms in GTKWave.', projects: ['pipeline', 'foundation'] },
-          { id: 'trace-export', title: 'Cycle traces', evidence: 'project', source: 'The systolic testbench writes a per-cycle trace CSV.', projects: ['systolic'] },
-          { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Plotted the systolic trace with Python and Plotly.', projects: ['systolic'] },
+          { id: 'trace-export', title: 'Cycle traces', evidence: 'project', source: 'The systolic testbenches write per-cycle traces of the array and of every accelerator start in the SoC.', projects: ['systolic'] },
+          { id: 'trace-visualization', title: 'Trace visualization', evidence: 'project', source: 'Turned the systolic traces into a wavefront video and a CPU-fed vs DMA video with Python and Matplotlib.', projects: ['systolic'] },
           { id: 'event-latency', title: 'Latency measurement', evidence: 'project', source: 'Measured in_valid → out_valid latency across 18 simulations.', projects: ['pipeline'] }
         ] },
         { id: 'fpga-lab', title: 'FPGA', description: 'Hands-on FPGA work in a course lab.', children: [
@@ -117,14 +117,14 @@ window.PORTFOLIO_TOPICS = {
       description: 'The Python stack behind the analysis, the tools and environments around it, and data pipelines.',
       items: [
         { id: 'python-stack', title: 'Python & data', description: 'Python and the libraries used across the projects.', children: [
-          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, systolic trace plots, the design-space tool, the driving experiments and the LeWM quantization study. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool', 'driving', 'lewm'], sources: ['rlwrld'] },
+          { id: 'python', title: 'Python', evidence: 'project', source: 'UROP code, the systolic SoC’s integer model and checks, the design-space tool, the driving experiments and the LeWM quantization study. At RLWRLD, read and ran the Python code of NVIDIA’s video-to-data pipeline.', projects: ['urop', 'systolic', 'tool', 'driving', 'lewm'], sources: ['rlwrld'] },
           { id: 'numpy', title: 'NumPy', evidence: 'project', source: 'UROP analysis, the design-space tool and the driving experiments.', projects: ['urop', 'tool', 'driving'] },
           { id: 'pandas', title: 'pandas', evidence: 'project', source: 'UROP analysis and the design-space tool.', projects: ['urop', 'tool'] },
-          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures and driving result figures.', projects: ['urop', 'driving'] },
+          { id: 'matplotlib', title: 'Matplotlib', evidence: 'project', source: 'UROP figures, driving result figures and the systolic videos.', projects: ['urop', 'driving', 'systolic'] },
           { id: 'seaborn', title: 'seaborn', evidence: 'project', source: 'UROP heatmaps.', projects: ['urop'] }
         ] },
         { id: 'apps', title: 'Apps & dashboards', description: 'Interfaces for exploring results.', children: [
-          { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts and systolic trace plots.', projects: ['tool', 'systolic'] },
+          { id: 'plotly', title: 'Plotly', evidence: 'project', source: 'Design-space tool charts.', projects: ['tool'] },
           { id: 'streamlit', title: 'Streamlit', evidence: 'project', source: 'Local interface of the tested Python engine; the public version is a browser dashboard.', projects: ['tool'] },
           { id: 'js-dashboard', title: 'JavaScript', evidence: 'project', source: 'The public dashboard runs feasibility checks, Pareto fronts and CSV parsing in the browser, with no server.', projects: ['tool'] },
           { id: 'ffmpeg', title: 'FFmpeg', evidence: 'project', source: 'Rendered driving episodes into side-by-side videos with the model and expert steering overlaid.', projects: ['driving'] }
