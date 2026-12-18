@@ -125,3 +125,28 @@ summary{color:var(--e-ink)}summary:hover{color:var(--e-green)}
   #radioFig{margin-bottom:0}
   .notes-list>div{grid-template-columns:230px minmax(0,1fr)}
 }
+/* ---------- pass 7: one centred column ----------
+   Text, captions, figures and notes share one width, so no block ends short of the others. */
+@media(min-width:1081px){
+  main.work-page{width:min(100% - 96px,960px)}
+  .work-page p,.work-page figcaption,.work-page .sub-intro>div,.work-page .ic-section-head{max-width:none!important}
+  .work-page .part figcaption,.work-page .fig figcaption,.work-page .artifact figcaption,
+  .driving-story .clip figcaption{max-width:none}
+  .work-page .part>figure,.work-page .part>.fig,.work-page .part>figure.clip,
+  .work-page #cifarFig,.work-page #radioFig,.work-page #dvFig,.work-page #deFig{max-width:none}
+  .driving-story:not(.systolic-story) .part>figure.clip:has(video),
+  .driving-story:not(.systolic-story) .part>figure.clip:has(img){max-width:none}
+  .work-page .part>figure.clip.portrait{max-width:560px}
+  .driving-story .part>figure.clip:is(:has(video[src*="lap-"]),:has(img[src*="interventions.svg"]),:has(img[src*="delta.svg"])){max-width:none}
+  .pipeline-project #conceptLutmac{max-width:none}
+  .notes-list>div{grid-template-columns:200px minmax(0,1fr)}
+}
+@media(min-width:1081px){
+  .driving-story .part>figure.clip:is(:has(video[src*="lap-"]),:has(img[src*="interventions.svg"]),:has(img[src*="delta.svg"])){max-width:none!important}
+  .driving-story .sub-intro{grid-template-columns:1fr!important;gap:14px}
+  #lookup{grid-template-columns:1fr!important;gap:20px}
+  #lookup .lut-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  #lookup>*{grid-column:1!important}
+  #lookup .lut-steps p{margin:0}
+  #conceptLut,#lookup>.lp-address-details{max-width:none}
+}
