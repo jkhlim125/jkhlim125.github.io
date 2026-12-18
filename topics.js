@@ -2,7 +2,7 @@
 // evidence: 'project' = used in a portfolio project, 'lab' = hands-on course lab, 'studied' = course or report study only.
 window.PORTFOLIO_TOPICS = {
   projects: {
-    lewm: { title: 'Quantizing a world model', href: 'project-lewm.html', description: 'Why the same 4-bit LeWM world model plans well with one calibration range and fails with another, traced to small negative values in one action-conditioning input and tested by removing and restoring them.' },
+    lewm: { title: 'Quantizing LeWM', href: 'project-lewm.html', description: 'Why the same 4-bit LeWM world model plans well with one calibration range and fails with another, traced to small negative values in one action-conditioning input and tested by removing and restoring them.' },
     driving: { title: 'Recovery data for driving', href: 'project-driving.html', description: 'Four ways of adding the same 10,000 frames to a camera-only driving model, compared on recovery after drifting in the DonkeySim simulator. Predictions and verdict rules were fixed before each test.' },
     urop: { title: 'LUT neural networks', href: 'project-lut.html', description: 'UROP1100: pruning and packing analysis for LUT-CNNs, a threshold-tie correction, and a RadioML port. Hardware costs are analytical estimates, not board measurements.' },
     systolic: { title: 'Systolic array SoC', href: 'project-systolic.html', description: 'A Verilog systolic array costed on three FPGAs and driven by a RISC-V CPU running an 8-bit MNIST network; DMA-fed, 15.3× optimized C in cycle-accurate simulation.' },

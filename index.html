@@ -15,7 +15,7 @@
 <a class="work-card" href="project-lut.html">
 <div>
 <p class="work-type">UROP1100 · Prof. Wei Zhang</p>
-<h3>LUT neural networks</h3>
+<h3>LUT-based CNNs: pruning, packing and RadioML</h3>
 <p>Pruning and packing experiments on CIFAR-10, extended to radio-signal classification.</p>
 <p class="work-result">RadioML final test: 40% with pruning first, 29% in the control; one seed each.</p>
 <p class="work-tools">Python · PyTorch · pandas</p>
@@ -41,7 +41,7 @@
 <a class="work-card" href="project-driving.html">
 <div>
 <p class="work-type">Imitation learning study</p>
-<h3>Recovery data for driving</h3>
+<h3>Recovery data for a camera-only driving CNN</h3>
 <p>Four ways of adding training data for a camera-only driving model, tested beyond its training range.</p>
 <p class="work-result">Out-of-range recovery: 18% with more normal driving, 99% with DART; no gain on unseen tracks.</p>
 <p class="work-tools">Python · PyTorch · DonkeySim</p>
@@ -53,7 +53,7 @@
 <a class="work-card" href="project-lewm.html">
 <div>
 <p class="work-type">Quantization study</p>
-<h3>Quantizing a world model</h3>
+<h3>Where 4-bit quantization breaks the LeWM world model</h3>
 <p>Why the same 4-bit world model plans well with one calibration range and fails with another.</p>
 <p class="work-result">Removing one input's small negatives: 80.7% → 23.3%; restoring them: 26.0% → 74.0%.</p>
 <p class="work-tools">Python · PyTorch · LeWM</p>
@@ -65,7 +65,7 @@
 <a class="work-card" href="project-tool.html">
 <div>
 <p class="work-type">Interactive tool</p>
-<h3>Hardware-aware model selection</h3>
+<h3>A Pareto dashboard for hardware-aware model choice</h3>
 <p>A browser dashboard for comparing network designs by accuracy and device cost.</p>
 <p class="work-result">15,625 cells on six devices.</p>
 <p class="work-tools">JavaScript · Python · HW-NAS-Bench</p>
@@ -77,25 +77,13 @@
 <a class="work-card" href="project-systolic.html">
 <div>
 <p class="work-type">RTL and SoC</p>
-<h3>From a systolic array to an MNIST SoC</h3>
+<h3>A systolic-array accelerator for a RISC-V MNIST SoC</h3>
 <p>A Verilog systolic array, costed on three FPGAs and driven by a RISC-V CPU running an 8-bit MNIST network.</p>
 <p class="work-result">DMA-fed array 15.3× optimized C in cycle-accurate simulation; bit-exact with the integer model.</p>
 <p class="work-tools">Verilog · Verilator · Yosys · nextpnr · RISC-V</p>
 </div>
 </a>
 <a class="repo-link" href="https://github.com/jkhlim125/Systolic-Array-Accelerator" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-</div>
-<div class="work-row">
-<a class="work-card" href="project-pipeline.html">
-<div>
-<p class="work-type">RTL scoring study</p>
-<h3>LUT vs MAC</h3>
-<p>Lookup-table and pipelined multiply–accumulate scoring in Verilog.</p>
-<p class="work-result">Output-valid offsets: 4 and 5 cycles; result alignment remains unverified.</p>
-<p class="work-tools">Verilog · Icarus Verilog</p>
-</div>
-</a>
-<a class="repo-link" href="https://github.com/jkhlim125/LUT-vs-MAC-Pipeline-RTL-Comparison" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
 </div>
 </div>
 </section>
