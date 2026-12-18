@@ -57,3 +57,8 @@
 .work-card.compact.medium img{aspect-ratio:16/10}
 .work-card.compact.medium h3{font-size:1.4rem}
 @media(max-width:900px){.work-card.compact.medium{grid-template-columns:1fr;gap:20px}}
+
+.work-stack>.work-row>.work-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;align-items:start}
+.work-stack .work-glyph{color:#4a4a4a;margin-top:4px;transition:color .22s}
+.work-stack .work-card:hover .work-glyph,.work-stack .work-card:focus-visible .work-glyph{color:var(--ink)}
+@media(max-width:700px){.work-stack>.work-row>.work-card{grid-template-columns:36px minmax(0,1fr);gap:14px}.work-stack .work-glyph{width:36px;height:36px}}
