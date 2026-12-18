@@ -24,15 +24,20 @@
 .work-card.compact img{aspect-ratio:16/11}
 .work-card.compact .work-type{margin-top:0}
 /* Research and projects: one row each, small thumbnail left, text right. */
-.work-stack>.work-card{display:block;padding:26px 0;border-top:1px solid var(--line)}
-.work-stack>.work-card:first-child{border-top:0;padding-top:0}
+.work-stack>.work-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.work-stack>.work-row:first-child{border-top:0;padding-top:0}
+.work-stack>.work-row>.work-card{display:block}
+.work-stack .repo-link{display:inline-flex;padding:8px;color:var(--muted);border-radius:4px}
+.work-stack .repo-link:hover,.work-stack .repo-link:focus-visible{color:var(--ink);background:#f3f3f3}
 .work-stack>.work-card img{aspect-ratio:16/10}
 .work-stack .work-type{margin-top:0}
 .work-stack h3{font-size:1.3rem}
-.work-stack>.work-card p{max-width:880px}
+.work-stack .work-card p{max-width:880px;margin-top:4px}
+.work-stack .work-card .work-result{margin-top:8px}
+.work-stack .work-card .work-tools{margin-top:6px}
 @media (max-width:900px){
   .explore-band,.work-card.featured{grid-template-columns:1fr;gap:20px}
-  .work-stack>.work-card{padding:22px 0}
+  .work-stack>.work-row{padding:14px 0;gap:12px}
   .work-card.compact{grid-template-columns:120px minmax(0,1fr);gap:18px}
 }
 /* Hover: card lifts, result line deepens, and a small map lights the project's skills. */
