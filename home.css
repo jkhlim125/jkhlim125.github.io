@@ -24,14 +24,15 @@
 .work-card.compact img{aspect-ratio:16/11}
 .work-card.compact .work-type{margin-top:0}
 /* Research and projects: one row each, small thumbnail left, text right. */
-.work-stack>.work-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.work-stack>.work-card{display:block;padding:26px 0;border-top:1px solid var(--line)}
 .work-stack>.work-card:first-child{border-top:0;padding-top:0}
 .work-stack>.work-card img{aspect-ratio:16/10}
 .work-stack .work-type{margin-top:0}
 .work-stack h3{font-size:1.3rem}
+.work-stack>.work-card p{max-width:880px}
 @media (max-width:900px){
   .explore-band,.work-card.featured{grid-template-columns:1fr;gap:20px}
-  .work-stack>.work-card{grid-template-columns:120px minmax(0,1fr);gap:18px}
+  .work-stack>.work-card{padding:22px 0}
   .work-card.compact{grid-template-columns:120px minmax(0,1fr);gap:18px}
 }
 /* Hover: card lifts, result line deepens, and a small map lights the project's skills. */
