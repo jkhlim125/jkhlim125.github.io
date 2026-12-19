@@ -41,3 +41,5 @@
 @media(max-width:760px){.systolic-story .demo-grid{grid-template-columns:auto auto;gap:16px}.systolic-story .demo-grid .fig-plot{grid-column:1/-1}.systolic-story .demo-pad{width:220px;height:220px}}
 .systolic-story .clip.portrait video{max-width:560px}
 .systolic-story .clip.portrait{max-width:560px}
+@media(max-width:620px){.systolic-story .demo-grid{gap:12px}.systolic-story .demo-pad{width:196px;height:196px}.systolic-story .demo-view{width:84px;height:84px}}
+.systolic-story #demoFig .fig-plot{min-height:0}

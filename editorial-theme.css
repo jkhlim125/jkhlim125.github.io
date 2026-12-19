@@ -172,3 +172,21 @@ body:has(.home-introduction) main h2{font-size:1.75rem!important;line-height:1.2
 .notes-list>div:last-child{border-bottom:0!important}
 .page-end .topic-links a{display:inline-block;margin:0 14px 6px 0}
 .work-page #radioFig{margin-bottom:24px!important}
+/* pass 10: sideways-scroll hint on wide mobile figures */
+@media(max-width:620px){
+  .driving-story .clip.plain::before,.tool-system::before,#uropNetwork .un-scroll::before{content:"Scroll sideways \2192";position:sticky;left:0;display:block;width:max-content;font-size:.8rem;color:var(--muted);margin-bottom:8px}
+}
+.bars-m{display:none}
+@media(max-width:620px){
+  .driving-story .clip.plain:has(.bars-m){overflow:visible}
+  .driving-story .clip.plain:has(.bars-m)::before{content:none}
+  .driving-story .clip.plain:has(.bars-m) img{display:none}
+  .bars-m{display:block}
+  .bm-row{margin:0 0 10px}
+  .bm-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+  .bm-key .bm-label{color:var(--ink);font-weight:600}
+  .bm-track{display:flex;align-items:center;gap:8px}
+  .bm-bar{display:block;height:14px;max-width:calc(100% - 48px)}
+  .bm-val{font-size:.85rem;font-variant-numeric:tabular-nums}
+  .bm-axis{font-size:.78rem;color:var(--muted);margin-top:6px}
+}

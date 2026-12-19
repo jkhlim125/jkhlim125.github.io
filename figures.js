@@ -178,9 +178,9 @@
     let hover = null;
 
     function draw() {
-      const H = narrow(plot.clientWidth) ? 300 : 360;
+      const H = narrow(plot.clientWidth) ? 324 : 360;
       const {svg, w, h} = makeSvg(plot, H);
-      const m = {l: 46, r: 18, t: 46, b: 44};
+      const m = {l: 46, r: 18, t: narrow(w) ? 70 : 46, b: 44};
       const x = scale(1, 200, m.l, w - m.r);
       const y = series === 'acc' ? scale(20, 65, h - m.b, m.t) : scale(1.0, 2.5, h - m.b, m.t);
       marks.forEach((k, i) => {
@@ -518,7 +518,7 @@
         const mk = el('marker', {id: `arrow-${k}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse'}, defs);
         el('path', {d: 'M0,0L10,5L0,10z', fill: k === 'a' ? C.blue : C.faint}, mk);
       });
-      const rx = narrow(w) ? 56 : 78, ry = 24;
+      const rx = narrow(w) ? 46 : 78, ry = 24;
       const P = (s) => ({x: rx + 24 + states[s].x * (w - 2 * rx - 48), y: 30 + states[s].y * (h - 60)});
       edges.forEach(([f, t, cond]) => {
         const a = P(f), b = P(t), on = f === active;
@@ -536,8 +536,13 @@
         if (bend) { sx = a.x + ux * rx * 0.4; sy = a.y - ry; ex = b.x - ux * rx * 0.4; ey = b.y - ry - 2; }
         const mx = (sx + ex) / 2 - uy * bend, my = (sy + ey) / 2 + ux * bend;
         el('path', {d: `M${sx},${sy}Q${mx},${my} ${ex},${ey}`, fill: 'none', stroke: on ? C.blue : C.faint, 'stroke-width': 2, 'marker-end': `url(#arrow-${on ? 'a' : 'n'})`}, svg);
-        const vertical = Math.abs(dx) < 1, off = bend ? 12 : (vertical ? 4 : -8);
-        const lbl = text(svg, mx, my + off, cond, {'text-anchor': 'middle', class: 'fig-legend', fill: on ? C.blue : C.muted});
+        const vertical = Math.abs(dx) < 1, horizontal = Math.abs(dy) < 1;
+        let lx = mx, ly = my + (bend ? 12 : -8), anchor = 'middle';
+        if (vertical) { const leftOf = states[f].x === 1 && !narrow(w); lx = mx + (leftOf ? -8 : 8); ly = my + 4; anchor = leftOf ? 'end' : 'start'; }
+        else if (!horizontal && !bend) { lx = sx + (ex - sx) * 0.3 - 10; ly = sy + (ey - sy) * 0.3 + 14; anchor = 'end'; }
+        const lines = vertical && narrow(w) && cond.includes(' = ') && states[f].x === 1 ? [cond.split(' = ')[0] + ' =', cond.split(' = ')[1]] : [cond];
+        const lbl = text(svg, lx, ly - (lines.length - 1) * 7, lines[0], {'text-anchor': anchor, class: 'fig-legend', fill: on ? C.blue : C.muted});
+        if (lines.length > 1) { lbl.textContent = ''; lines.forEach((t, i) => { const ts = el('tspan', {x: lx, dy: i ? 14 : 0}, lbl); ts.textContent = t; }); }
         lbl.setAttribute('paint-order', 'stroke'); lbl.style.stroke = '#ffffff'; lbl.style.strokeWidth = '4px';
       });
       Object.keys(states).forEach((s) => {

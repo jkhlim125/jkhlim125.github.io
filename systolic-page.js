@@ -113,17 +113,18 @@
             const c = el("circle", { cx: X(r.n), cy: Y(r.cells), r: 5, fill: BITS[dw].color, tabindex: 0 }, svg);
             const say = () => { readout.textContent = `N=${r.n}, ${BITS[dw].name}, DSP ${state.dsp ? "on" : "off"} on ${state.dev.label}: ${fmt(r.cells)} placed logic cells, ${r.dspUsed} DSP, Fmax ${r.fmax} MHz` + (r.seedsDone < r.seeds ? ` (only ${r.seedsDone} of ${r.seeds} placement seeds finished within 60 minutes).` : ` (median of ${r.seedsDone} placement seeds).`); };
             c.addEventListener("mouseenter", say); c.addEventListener("focus", say); c.addEventListener("click", say);
-            if (!narrow || r.n === 16) txt(svg, X(r.n) + 8, Y(r.cells) + (dw === 8 ? -8 : 16), fmt(r.cells), "fig-tick");
+            if (!narrow) txt(svg, X(r.n) + 8, Y(r.cells) + (dw === 8 ? -8 : 16), fmt(r.cells), "fig-tick");
+            else if (r.n === 16) txt(svg, X(r.n) - 8, Y(r.cells) - 10, fmt(r.cells), "fig-tick", "end");
           } else {
             el("path", { d: `M${X(r.n) - 5 + k * 12} ${T - 9}l8 8m0 -8l-8 8`, stroke: BITS[dw].color, "stroke-width": 2 }, svg);
             notes.push(`${BITS[dw].name} N=${r.n}`);
           }
         });
       });
-      const legend = narrow ? T + 6 : T + 10;
+      const legend = narrow ? H - B - 14 : T + 10, lx0 = narrow ? L + 12 : W - R - 150;
       [8, 4].forEach((dw, k) => {
-        el("line", { x1: W - R - 150 + k * 78, x2: W - R - 128 + k * 78, y1: legend, y2: legend, stroke: BITS[dw].color, "stroke-width": 3 }, svg);
-        txt(svg, W - R - 124 + k * 78, legend + 4, BITS[dw].name, "fig-tick");
+        el("line", { x1: lx0 + k * 78, x2: lx0 + 22 + k * 78, y1: legend, y2: legend, stroke: BITS[dw].color, "stroke-width": 3 }, svg);
+        txt(svg, lx0 + 26 + k * 78, legend + 4, BITS[dw].name, "fig-tick");
       });
       readout.textContent = `${state.dev.label}, DSP ${state.dsp ? "on" : "off"}. ` +
         (notes.length ? `Does not fit: ${notes.join(", ")}. ` : "Every size fits. ") + "Point at a dot for its numbers.";
@@ -239,7 +240,7 @@
     }
     function bars(res) {
       plot.innerHTML = "";
-      const W = 360, ROW = 24, H = 10 * ROW + 26;
+      const W = 360, ROW = 24, H = res ? 10 * ROW + 26 : 20;
       const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "fig-svg dt-svg", role: "img", "aria-label": "Integer score for each digit" }, plot);
       txt(svg, 0, 12, "integer score (layer 2 output)", "fig-tick");
       if (!res) return;
