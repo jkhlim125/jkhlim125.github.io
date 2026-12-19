@@ -126,7 +126,7 @@
       out.textContent = x.toFixed(2);
       const fmt = s => s >= 1 ? s.toFixed(1) + "%" : s > 0 ? s.toFixed(2) + "%" : "0%";
       readout.textContent = `Frames farther than ${x.toFixed(2)} from the centre: ` +
-        keys.map(k => `${k === "base" ? "base data" : NAME[k]} ${fmt(sets[k].share[i])}`).join(" · ");
+        keys.map(k => `${k === "base" ? "base data" : NAME[k]} ${fmt(sets[k].share[i])}`.replace(/ /g, "\u00a0")).join("\u00a0· ");
     }
     slider.addEventListener("input", update);
     update();
