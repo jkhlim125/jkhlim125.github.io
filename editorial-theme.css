@@ -156,3 +156,12 @@ summary{color:var(--e-ink)}summary:hover{color:var(--e-green)}
   .work-page .other-work p{width:100%;margin:0 0 4px}
 }
 @media(min-width:621px){.page-end:has(>div:only-child){grid-template-columns:1fr}.page-end>div:only-child{max-width:none}}
+/* pass 8: calmer type scale, same on every page */
+.home-introduction h1,.work-heading h1,.explore-heading h1,.cv-heading h1{font-size:clamp(2.1rem,4vw,2.9rem)!important;line-height:1.1!important}
+.home-introduction h1{font-size:clamp(2.4rem,4.6vw,3.4rem)!important}
+.home-introduction .lede,.work-heading .lede,.explore-heading .lede,.cv-heading .lede{font-size:1.125rem!important;line-height:1.6!important}
+.work-heading .lede+.lede{margin-top:12px}
+.work-page .part-head h2,.work-page h2{font-size:1.75rem!important;line-height:1.2!important}
+.work-page .sub-intro h3{font-size:1.25rem!important;line-height:1.3!important}
+.work-page .part-copy p{font-size:1rem!important;line-height:1.65!important}
+body:has(.home-introduction) main h2{font-size:1.75rem!important;line-height:1.2!important}
