@@ -200,3 +200,6 @@ body:has(.home-introduction) main h2{font-size:1.75rem!important;line-height:1.2
 .ic-project .ic-lock-pair{align-items:center}
 }
 .ic-project .ic-study{display:block}
+
+/* pass 12: longer name in the nav */
+@media(max-width:440px){.work-nav{gap:10px}.work-nav a{font-size:.875rem}.work-nav>div{gap:14px}}
