@@ -190,3 +190,13 @@ body:has(.home-introduction) main h2{font-size:1.75rem!important;line-height:1.2
   .bm-val{font-size:.85rem;font-variant-numeric:tabular-nums}
   .bm-axis{font-size:.78rem;color:var(--muted);margin-top:6px}
 }
+/* pass 11 */
+@media(min-width:901px){
+.systolic-story #array{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:start}
+.systolic-story #array>.part-head{display:block;margin-bottom:0}
+.systolic-story #array>.part-head h2{margin-bottom:24px}
+.systolic-story #array>figure.clip.portrait{max-width:none;margin:0}
+.systolic-story #array>figure.clip.portrait video{max-width:100%}
+.ic-project .ic-lock-pair{align-items:center}
+}
+.ic-project .ic-study{display:block}
