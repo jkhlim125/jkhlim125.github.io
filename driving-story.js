@@ -23,7 +23,7 @@
       rows: [["normal", 59.6, "control"], ["recovery", 91.3, "correct", "+31.8 [22.7, 40.7]"], ["dagger", 95.3, "correct", "+35.8 [27.0, 43.9]"], ["dart", 99.9, "correct", "+40.4 [34.0, 47.1]"], ["pd", 100]],
       clip: "same-start", cap: "Same start, 2 right of centre and turned 15° toward it. In evaluation at this start: +10k normal 0/20, the other three 20/20 each." },
     { id: "outside", label: "Outside the range", metric: "recovered",
-      desc: "Starts 2.5–3.5 from the centre and up to 30° off, beyond any recovery-start frame. Counts the 646 starts the expert itself recovered from.",
+      desc: "Starts 2.5–3.5 from the centre and up to 30° off, beyond almost every recovery-start frame. Counts the 646 starts the expert itself recovered from.",
       rows: [["normal", 18.1, "control"], ["recovery", 48.1, "correct", "+30.0 [19.8, 40.9]"], ["dagger", 76.3, "correct", "+58.2 [37.8, 75.7]"], ["dart", 98.7, "correct", "+80.5 [75.7, 85.6]"]],
       clip: "out-of-range", cap: "3 right of centre, heading 20° further right. In evaluation at this start: normal 0/20, recovery starts 9/20, DAgger 17/20, DART 20/20, expert 4/4." },
     { id: "pulse", label: "Steering pulse", metric: "back in the lane",
